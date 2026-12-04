@@ -105,6 +105,7 @@ void main() {
     await tester.tap(find.text('الباقات والأسعار'));
     await tester.pumpAndSettle();
     expect(find.text('ما عندك باقات بعد'), findsOneWidget);
+    await _drainSnackBars(tester); // the "Saved" message would cover the button
     await tester.tap(find.text('إضافة باقة'));
     await tester.pumpAndSettle();
     await _tapField(tester, 'اسم الباقة', 'باقة العرس الذهبية');

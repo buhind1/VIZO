@@ -61,7 +61,9 @@ Future<void> saveAndClose(
   final messenger = ScaffoldMessenger.of(context);
   try {
     await action();
-    messenger.showSnackBar(SnackBar(content: Text(l10n.saved)));
+    messenger
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(l10n.saved)));
     if (context.mounted) context.pop();
   } catch (_) {
     messenger.showSnackBar(SnackBar(content: Text(l10n.errorGeneric)));
