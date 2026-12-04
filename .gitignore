@@ -18,6 +18,8 @@ apps/mobile/lib/l10n/app_localizations*.dart
 # Real env files hold keys; only the *.example.json templates are committed.
 apps/*/env/*.json
 !apps/*/env/*.example.json
+# Public values only (URL + publishable key) for the web preview build.
+!apps/mobile/env/preview.json
 .env
 .env.*
 *.keystore
