@@ -95,5 +95,6 @@ jobs:
             "https://api.supabase.com/v1/projects/$PROJECT_REF/config/auth" \
             -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" \
             -H "Content-Type: application/json" \
-            --data @auth-config.json -o /dev/null
+            --data @auth-config.json -o auth-response.json \
+            || { echo "Supabase answered:"; cat auth-response.json; exit 1; }
           echo "Auth email settings updated."
