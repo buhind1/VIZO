@@ -1,0 +1,16 @@
+name: vizo_core
+description: Shared models, configuration and contracts for the VIZO apps.
+publish_to: none
+version: 0.1.0
+
+environment:
+  sdk: ^3.10.0
+
+resolution: workspace
+
+# The library code itself is plain Dart (no Flutter imports) so it can be
+# shared by the mobile app, the admin app and future tooling.
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0

@@ -1,0 +1,76 @@
+# VIZO — Architecture & decisions
+
+VIZO is a marketplace for booking professional photographers across the UAE
+(similar in spirit to Booking.com). This document records the agreed
+architecture and the product decisions that shape it.
+
+## Stack
+
+| Layer | Choice |
+|---|---|
+| Mobile app (iOS + Android) | Flutter 3.50 / Dart 3.14, `material_ui` |
+| Admin dashboard | Flutter Web, same repository |
+| State management | Riverpod 3 |
+| Navigation | go_router |
+| Backend | Supabase: Postgres + RLS, Auth, Storage, Edge Functions, Realtime |
+| Payments | Tap Payments (Marketplace / split payments) — to be confirmed with Tap |
+| Push notifications | Firebase Cloud Messaging |
+| CI | GitHub Actions |
+
+## Repository layout
+
+```
+apps/mobile        client + photographer app (one app, role-based UI)
+apps/admin         internal admin dashboard (Flutter Web)
+packages/vizo_core shared models, config and contracts (plain Dart)
+packages/vizo_ui   design system: colours, spacing, theme, RTL-aware widgets
+supabase/          migrations, database tests, Edge Functions, config
+docs/              this file and future design notes
+```
+
+Inside each app, code is organised **feature-first**:
+`lib/features/<feature>/{data, application, presentation}`.
+
+## Core rules
+
+1. **Server is the source of truth for money and bookings.** The app never
+   sets prices, booking status or payment status directly; those changes go
+   through Postgres functions or Edge Functions.
+2. **Row Level Security on every table.** Users can only read and change what
+   belongs to them. Roles cannot be self-assigned (`admin` never; `role` is not
+   a writable column for users).
+3. **No secrets in the app.** Only the Supabase URL and publishable key are
+   shipped. Service-role and payment secrets live in Edge Function secrets.
+4. **Money is stored as integers in fils** (`bigint`), never floating point.
+5. **Times are stored in UTC** and displayed in the UAE time zone (Asia/Dubai).
+6. **RTL first.** Arabic is the default language. Layout code uses directional
+   APIs (`EdgeInsetsDirectional`, `start`/`end`) so English mirrors correctly.
+
+## Product decisions
+
+| Topic | Decision |
+|---|---|
+| Booking mode | **Each photographer chooses** in their settings: *instant* (confirmed and charged on payment) or *request* (card authorised, captured only when the photographer accepts within their response window). Photographers also set minimum notice, maximum advance window and buffer time between sessions. |
+| Payment gateway | Tap Payments recommended (UAE Central Bank licence, marketplace split payments and payouts). PayTabs is the fallback. Payment code sits behind an interface so the provider can be swapped. **Action:** confirm marketplace eligibility with Tap sales. |
+| Commission | **Deferred.** The system will support a configurable default rate plus per-photographer overrides, snapshotted on each booking. The rate must be decided **before Phase 4 (payments)**. |
+| Admin dashboard | Flutter Web in this repository, sharing `vizo_core` and `vizo_ui`. |
+| Coverage | All seven emirates at launch. Photographers choose which emirates they serve, with an optional travel fee per emirate. |
+
+## Booking conflicts
+
+Double booking is prevented by the database itself with an exclusion
+constraint on `(photographer_id, time_range)` for active statuses
+(`btree_gist`). Pending payments expire after a short hold (≈15 minutes) via
+`pg_cron`. Buffer time is added to the range before the check.
+
+## Phases
+
+| Phase | Scope |
+|---|---|
+| 0 — Foundation ✅ | Monorepo, Supabase foundation (profiles, roles, emirates, categories, RLS), design system, Arabic/English + RTL, settings, CI |
+| 1 — Accounts & photographers | Sign-in (email/phone OTP, Apple, Google), role onboarding, photographer profile, portfolio upload, packages, service areas, account deletion |
+| 2 — Discovery | Home, search & filters (category, price, emirate, distance, date), photographer page, favourites |
+| 3 — Booking | Availability rules & exceptions, calendar, instant/request flows, conflict prevention, notifications |
+| 4 — Payments | Tap integration, split payments, refunds & cancellation policy, ledger. *Requires commission decision.* |
+| 5 — Reviews & admin | Reviews and replies, admin dashboard (verification, bookings, disputes, commission, reports) |
+| 6 — Launch | Testing, performance, privacy policy & terms, closed beta, App Store / Google Play release |

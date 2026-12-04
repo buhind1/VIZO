@@ -1,0 +1,12 @@
+name: vizo_workspace
+description: VIZO monorepo root (Dart pub workspace).
+publish_to: none
+
+environment:
+  sdk: ^3.10.0
+
+workspace:
+  - apps/mobile
+  - apps/admin
+  - packages/vizo_core
+  - packages/vizo_ui

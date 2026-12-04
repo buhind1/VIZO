@@ -1,0 +1,36 @@
+# ---- Dart / Flutter ----
+.dart_tool/
+.packages
+build/
+coverage/
+.flutter-plugins
+.flutter-plugins-dependencies
+*.iml
+.idea/
+.vscode/*
+!.vscode/extensions.json
+.fvm/flutter_sdk
+
+# Generated localizations (created by `flutter gen-l10n`)
+apps/mobile/lib/l10n/app_localizations*.dart
+
+# ---- Environment & secrets ----
+# Real env files hold keys; only the *.example.json templates are committed.
+apps/*/env/*.json
+!apps/*/env/*.example.json
+.env
+.env.*
+*.keystore
+*.jks
+key.properties
+**/ios/Runner/GoogleService-Info.plist
+**/android/app/google-services.json
+
+# ---- Supabase ----
+supabase/.branches
+supabase/.temp
+supabase/.env
+
+# ---- OS ----
+.DS_Store
+Thumbs.db
