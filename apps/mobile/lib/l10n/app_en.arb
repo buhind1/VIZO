@@ -31,5 +31,18 @@
   "notificationsEmptyTitle": "No notifications",
   "notificationsEmptyMessage": "Updates on your bookings and replies from photographers will appear here.",
   "messagesEmptyTitle": "No messages yet",
-  "messagesEmptyMessage": "Chat with photographers before and after you book."
+  "messagesEmptyMessage": "Chat with photographers before and after you book.",
+  "homeOffersTitle": "Offers",
+  "homeFeaturedTitle": "Featured photographers",
+  "homeHowItWorksTitle": "How VIZO works",
+  "homeTopRatedTitle": "Top rated",
+  "seeAll": "See all",
+  "offerCta": "Book now",
+  "instantBooking": "Instant booking",
+  "step1Title": "Choose your photographer",
+  "step1Body": "Browse their work, reviews and prices.",
+  "step2Title": "Book a time",
+  "step2Body": "Pick the day and time that suit you.",
+  "step3Title": "Get your photos",
+  "step3Body": "Your photographer delivers on the agreed date."
 }

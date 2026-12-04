@@ -31,7 +31,7 @@ const sampleCategories = <PhotoCategory>[
     id: 1,
     slug: 'weddings',
     name: LocalizedText(ar: 'أعراس', en: 'Weddings'),
-    icon: 'favorite',
+    icon: 'ring',
     sortOrder: 1,
   ),
   PhotoCategory(

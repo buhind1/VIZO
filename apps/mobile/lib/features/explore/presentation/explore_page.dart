@@ -5,13 +5,17 @@ import 'package:vizo_ui/vizo_ui.dart';
 
 import '../../../l10n/app_localizations.dart';
 import '../../catalog/data/categories_repository.dart';
-import '../../catalog/presentation/category_card.dart';
+import '../../catalog/presentation/category_icon.dart';
 
 /// Explore: browse photographers' work as a visual feed, filtered by
 /// category or a quick search. Shows sample tiles until real portfolios
 /// exist (Phase 1).
 class ExplorePage extends ConsumerStatefulWidget {
-  const ExplorePage({super.key});
+  const ExplorePage({this.initialCategoryId, super.key});
+
+  /// Pre-selected category, e.g. when opened from a category on Home
+  /// (`/explore?category=3`).
+  final int? initialCategoryId;
 
   @override
   ConsumerState<ExplorePage> createState() => _ExplorePageState();
@@ -20,6 +24,20 @@ class ExplorePage extends ConsumerStatefulWidget {
 class _ExplorePageState extends ConsumerState<ExplorePage> {
   int? _selectedCategoryId;
   String _query = '';
+
+  @override
+  void initState() {
+    super.initState();
+    _selectedCategoryId = widget.initialCategoryId;
+  }
+
+  @override
+  void didUpdateWidget(ExplorePage oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.initialCategoryId != oldWidget.initialCategoryId) {
+      _selectedCategoryId = widget.initialCategoryId;
+    }
+  }
 
   static const _tilesPerCategory = 3;
 
@@ -191,8 +209,8 @@ class _WorkTile extends StatelessWidget {
         child: Stack(
           children: [
             Center(
-              child: Icon(
-                categoryIcon(category.icon),
+              child: CategoryIcon(
+                category.icon,
                 size: 40,
                 color: isDark ? VizoColors.orange : VizoColors.charcoal,
               ),

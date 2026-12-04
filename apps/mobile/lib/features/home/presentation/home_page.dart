@@ -7,7 +7,7 @@ import '../../../app/routes.dart';
 import '../../../core/providers.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../catalog/data/categories_repository.dart';
-import '../../catalog/presentation/category_card.dart';
+import 'home_sections.dart';
 
 class HomePage extends ConsumerWidget {
   const HomePage({super.key});
@@ -15,7 +15,6 @@ class HomePage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
-    final theme = Theme.of(context);
     final hasBackend = ref.watch(appConfigProvider).hasBackend;
     final categories = ref.watch(categoriesProvider);
 
@@ -33,50 +32,41 @@ class HomePage extends ConsumerWidget {
         ],
       ),
       body: ListView(
-        padding: const EdgeInsetsDirectional.fromSTEB(
-          VizoSpacing.md + 4,
-          VizoSpacing.xs,
-          VizoSpacing.md + 4,
-          VizoSpacing.xl,
-        ),
+        padding: const EdgeInsetsDirectional.only(bottom: VizoSpacing.xl),
         children: [
-          _HeroCard(title: l10n.homeGreeting, subtitle: l10n.homeSubtitle),
-          const VizoGap(VizoSpacing.md),
-          _SearchEntry(
-            hint: l10n.searchHint,
-            onTap: () => context.go(AppRoutes.explore),
-          ),
-          if (!hasBackend) ...[
-            const VizoGap(VizoSpacing.md),
-            _DevBanner(message: l10n.devBackendOffline),
-          ],
-          const VizoGap(VizoSpacing.lg),
-          Text(
-            l10n.homeCategoriesTitle,
-            style: theme.textTheme.titleMedium
-                ?.copyWith(fontWeight: FontWeight.w600),
-          ),
-          const VizoGap(VizoSpacing.sm),
-          categories.when(
-            data: (items) => GridView.count(
-              crossAxisCount: 2,
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              mainAxisSpacing: VizoSpacing.sm,
-              crossAxisSpacing: VizoSpacing.sm,
-              childAspectRatio: 1.45,
+          Padding(
+            padding: const EdgeInsetsDirectional.fromSTEB(
+              VizoSpacing.md + 4,
+              VizoSpacing.xs,
+              VizoSpacing.md + 4,
+              0,
+            ),
+            child: Column(
               children: [
-                for (final category in items)
-                  CategoryCard(
-                    category: category,
-                    onTap: () => ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(content: Text(l10n.comingSoon)),
-                    ),
-                  ),
+                _HeroCard(
+                  title: l10n.homeGreeting,
+                  subtitle: l10n.homeSubtitle,
+                ),
+                const VizoGap(VizoSpacing.md),
+                _SearchEntry(
+                  hint: l10n.searchHint,
+                  onTap: () => context.go(AppRoutes.explore),
+                ),
+                if (!hasBackend) ...[
+                  const VizoGap(VizoSpacing.md),
+                  _DevBanner(message: l10n.devBackendOffline),
+                ],
               ],
             ),
-            loading: () => const Padding(
-              padding: EdgeInsetsDirectional.all(VizoSpacing.xl),
+          ),
+          SectionHeader(
+            title: l10n.homeCategoriesTitle,
+            onSeeAll: () => context.go(AppRoutes.explore),
+          ),
+          categories.when(
+            data: (items) => CategoryStrip(categories: items),
+            loading: () => const SizedBox(
+              height: 92,
               child: Center(child: CircularProgressIndicator()),
             ),
             error: (error, stackTrace) => VizoEmptyState(
@@ -88,6 +78,17 @@ class HomePage extends ConsumerWidget {
               ),
             ),
           ),
+          SectionHeader(title: l10n.homeOffersTitle),
+          const OffersCarousel(),
+          SectionHeader(
+            title: l10n.homeFeaturedTitle,
+            onSeeAll: () => context.go(AppRoutes.explore),
+          ),
+          const FeaturedPhotographersRow(),
+          SectionHeader(title: l10n.homeHowItWorksTitle),
+          const HowItWorks(),
+          SectionHeader(title: l10n.homeTopRatedTitle),
+          const TopRatedList(),
         ],
       ),
     );

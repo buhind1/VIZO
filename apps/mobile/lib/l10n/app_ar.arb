@@ -127,5 +127,57 @@
   "messagesEmptyMessage": "تواصل مع المصورين قبل الحجز وبعده من هنا.",
   "@messagesEmptyMessage": {
     "description": "Empty chats message"
+  },
+  "homeOffersTitle": "العروض",
+  "@homeOffersTitle": {
+    "description": "Home section: offers"
+  },
+  "homeFeaturedTitle": "المصورون المميزون",
+  "@homeFeaturedTitle": {
+    "description": "Home section: featured photographers"
+  },
+  "homeHowItWorksTitle": "كيف يعمل VIZO؟",
+  "@homeHowItWorksTitle": {
+    "description": "Home section: how booking works"
+  },
+  "homeTopRatedTitle": "الأعلى تقييماً",
+  "@homeTopRatedTitle": {
+    "description": "Home section: top rated"
+  },
+  "seeAll": "عرض الكل",
+  "@seeAll": {
+    "description": "Link to see everything in a section"
+  },
+  "offerCta": "احجز الآن",
+  "@offerCta": {
+    "description": "Button on an offer card"
+  },
+  "instantBooking": "حجز فوري",
+  "@instantBooking": {
+    "description": "Badge: photographer accepts bookings instantly"
+  },
+  "step1Title": "اختر مصورك",
+  "@step1Title": {
+    "description": "How it works, step 1 title"
+  },
+  "step1Body": "تصفّح الأعمال والتقييمات والأسعار.",
+  "@step1Body": {
+    "description": "How it works, step 1"
+  },
+  "step2Title": "احجز موعدك",
+  "@step2Title": {
+    "description": "How it works, step 2 title"
+  },
+  "step2Body": "اختر اليوم والوقت المناسبين لك.",
+  "@step2Body": {
+    "description": "How it works, step 2"
+  },
+  "step3Title": "استلم صورك",
+  "@step3Title": {
+    "description": "How it works, step 3 title"
+  },
+  "step3Body": "يسلّمك المصور الصور في الموعد المتفق عليه.",
+  "@step3Body": {
+    "description": "How it works, step 3"
   }
 }
