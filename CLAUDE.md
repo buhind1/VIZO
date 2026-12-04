@@ -48,6 +48,19 @@ If CI fails, do not merge: fix it first.
   auth config + database + database config read/write). Remind the owner
   two weeks before to create a new one with the same scopes and replace the
   SUPABASE_ACCESS_TOKEN secret. A scheduled reminder is set for 2027-02-18.
+- **Email sending:** Supabase only lets templates be edited with custom
+  SMTP, and its default sender is heavily limited. For testing, "Confirm
+  email" is OFF (sign-up signs in directly; the app handles both cases).
+  Before launch: the owner needs a domain (none yet, 2026-12-05) and an email
+  service (e.g. Resend/Brevo) → set SMTP, turn "Confirm email" back on, and
+  set the Confirm signup / Reset password / Magic link templates to the
+  6-digit code (`{{ .Token }}`, see supabase/templates/otp_code.html).
+  Password reset by code also depends on this.
+- **Social sign-in:** buttons exist; enable per provider via
+  `SOCIAL_PROVIDERS` in apps/mobile/env/preview.json once configured in
+  Supabase. Apple needs an Apple Developer account ($99/yr) — awaiting the
+  owner's yes. Google needs a Google Cloud OAuth client (free).
+- **Web preview** runs on the hosted database (env/preview.json).
 - **Verification policy:** photographers are public when published unless an
   admin rejects them. Whether to require approval before going public is the
   owner's call (ask before Phase 5 admin work).
