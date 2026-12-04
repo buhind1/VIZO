@@ -4,7 +4,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:vizo_core/vizo_core.dart';
 import 'package:vizo_mobile/app/app.dart';
 import 'package:vizo_mobile/core/providers.dart';
+import 'package:vizo_mobile/features/explore/presentation/explore_page.dart';
 import 'package:vizo_mobile/features/home/presentation/home_page.dart';
+import 'package:vizo_mobile/features/notifications/presentation/notifications_page.dart';
 import 'package:vizo_mobile/features/settings/application/app_settings_controller.dart';
 import 'package:vizo_mobile/features/settings/presentation/settings_page.dart';
 
@@ -68,6 +70,46 @@ void main() {
     expect(_directionOf(tester, HomePage), TextDirection.ltr);
     expect(find.text('What would you like to shoot today?'), findsOneWidget);
     expect(find.text('Weddings'), findsOneWidget);
+  });
+
+  testWidgets('bottom navigation has Explore instead of Search',
+      (tester) async {
+    await tester.pumpWidget(_app(InMemorySettingsStorage()));
+    await tester.pumpAndSettle();
+
+    expect(find.text('الاكسبلور'), findsOneWidget);
+    expect(find.text('البحث'), findsNothing);
+  });
+
+  testWidgets('explore filters the feed by category', (tester) async {
+    await tester.pumpWidget(_app(InMemorySettingsStorage()));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('الاكسبلور'));
+    await tester.pumpAndSettle();
+    expect(find.byType(ExplorePage), findsOneWidget);
+    // Weddings appear as a chip and as tiles at the top of the feed.
+    expect(find.text('أعراس'), findsAtLeastNWidgets(2));
+
+    await tester.tap(find.widgetWithText(ChoiceChip, 'منتجات'));
+    await tester.pumpAndSettle();
+    expect(find.text('أعراس'), findsOneWidget); // only the chip remains
+    expect(find.text('منتجات'), findsAtLeastNWidgets(2));
+  });
+
+  testWidgets('the bell opens notifications with a messages section',
+      (tester) async {
+    await tester.pumpWidget(_app(InMemorySettingsStorage()));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byTooltip('الإشعارات'));
+    await tester.pumpAndSettle();
+    expect(find.byType(NotificationsPage), findsOneWidget);
+    expect(find.text('لا توجد إشعارات'), findsOneWidget);
+
+    await tester.tap(find.text('المحادثات'));
+    await tester.pumpAndSettle();
+    expect(find.text('لا توجد محادثات بعد'), findsOneWidget);
   });
 
   test('unsupported saved languages fall back to Arabic', () {
