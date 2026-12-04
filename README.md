@@ -5,6 +5,7 @@
 *A marketplace for discovering and booking professional photographers across the UAE.*
 
 - الهندسة التقنية والقرارات المعتمدة: [docs/architecture.md](docs/architecture.md)
+- **المعاينة المباشرة:** https://buhind1.github.io/VIZO/ (افتحها في Safari على الـ iPhone، ثم مشاركة ← "إضافة إلى الشاشة الرئيسية" لتعمل بملء الشاشة مثل التطبيق). تتحدث تلقائياً مع كل دمج في `main`.
 
 ## هيكل المستودع
 
