@@ -19,5 +19,7 @@ abstract final class AppRoutes {
   static String photographer(String id) => '/photographer/$id';
   static const signIn = '/sign-in';
   static const verifyCode = '/sign-in/verify';
+  static const signUp = '/sign-up';
+  static const forgotPassword = '/forgot-password';
   static const onboarding = '/onboarding';
 }

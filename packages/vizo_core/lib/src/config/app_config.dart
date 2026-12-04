@@ -20,6 +20,7 @@ class AppConfig {
     required this.environment,
     required this.supabaseUrl,
     required this.supabasePublishableKey,
+    this.socialProviders = const {},
   });
 
   factory AppConfig.fromEnvironment() {
@@ -30,12 +31,24 @@ class AppConfig {
       supabaseUrl: const String.fromEnvironment('SUPABASE_URL'),
       supabasePublishableKey:
           const String.fromEnvironment('SUPABASE_PUBLISHABLE_KEY'),
+      socialProviders: parseProviders(
+        const String.fromEnvironment('SOCIAL_PROVIDERS'),
+      ),
     );
   }
 
   final AppEnvironment environment;
   final String supabaseUrl;
   final String supabasePublishableKey;
+
+  /// Social sign-in providers switched on in Supabase, e.g. {'google'}.
+  /// Others show "coming soon" instead of opening a broken page.
+  final Set<String> socialProviders;
+
+  static Set<String> parseProviders(String value) => {
+        for (final p in value.split(','))
+          if (p.trim().isNotEmpty) p.trim().toLowerCase(),
+      };
 
   /// False when the app was started without backend settings, e.g. in a
   /// quick UI-only run. The app still starts, but backend features are off.
