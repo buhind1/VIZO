@@ -1,0 +1,6 @@
+{
+  "APP_ENV": "staging",
+  "SUPABASE_URL": "https://rebbrgvsvcroquwnthrq.supabase.co",
+  "SUPABASE_PUBLISHABLE_KEY": "sb_publishable_HNS9ZJaHQ3FyuAZRpCEcVQ_cDFyO_Mi",
+  "SOCIAL_PROVIDERS": ""
+}
