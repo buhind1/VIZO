@@ -33,6 +33,16 @@ If CI fails, do not merge: fix it first.
 - **Commission rate is still undecided.** Remind the owner and get a decision
   before starting Phase 4 (payments).
 - **Tap Payments:** the owner should confirm marketplace eligibility with Tap.
+- **Offers/discounts:** who pays for a discount (photographer or platform) is
+  a money decision; settle it with the commission before Phase 4.
+- **Hosted Supabase:** asked the owner (2026-12-04) to create a free project
+  and send the Project URL + publishable key. Until then the app runs on the
+  in-memory demo backend (code 123456). When received: add them as GitHub
+  Actions secrets for the preview build, apply migrations, and set the
+  6-digit email template (supabase/templates/otp_code.html) in the dashboard.
+- **Verification policy:** photographers are public when published unless an
+  admin rejects them. Whether to require approval before going public is the
+  owner's call (ask before Phase 5 admin work).
 
 ## Project basics
 
