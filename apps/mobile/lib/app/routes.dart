@@ -5,4 +5,8 @@ abstract final class AppRoutes {
   static const account = '/account';
   static const settings = '/account/settings';
   static const notifications = '/notifications';
+  static const editProfile = '/account/edit';
+  static const signIn = '/sign-in';
+  static const verifyCode = '/sign-in/verify';
+  static const onboarding = '/onboarding';
 }

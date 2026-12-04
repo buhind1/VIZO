@@ -60,7 +60,7 @@
   "@accountSignInTitle": {
     "description": "Account tab title when signed out"
   },
-  "accountSignInMessage": "تسجيل الدخول وإنشاء الحسابات قادم في المرحلة التالية.",
+  "accountSignInMessage": "احجز المصورين وتابع حجوزاتك، أو اعرض أعمالك كمصور.",
   "@accountSignInMessage": {
     "description": "Account tab placeholder"
   },
@@ -179,5 +179,187 @@
   "step3Body": "يسلّمك المصور الصور في الموعد المتفق عليه.",
   "@step3Body": {
     "description": "How it works, step 3"
+  },
+  "signInTitle": "تسجيل الدخول",
+  "@signInTitle": {
+    "description": "Sign-in screen title"
+  },
+  "signInHeadline": "أهلاً بك في VIZO",
+  "@signInHeadline": {
+    "description": "Sign-in headline"
+  },
+  "signInSubtitle": "اكتب بريدك الإلكتروني وبنرسل لك رمز دخول. ما تحتاج كلمة سر.",
+  "@signInSubtitle": {
+    "description": "Sign-in explanation"
+  },
+  "emailLabel": "البريد الإلكتروني",
+  "@emailLabel": {
+    "description": "Email field label"
+  },
+  "sendCode": "أرسل الرمز",
+  "@sendCode": {
+    "description": "Button: send sign-in code"
+  },
+  "verifyTitle": "أدخل الرمز",
+  "@verifyTitle": {
+    "description": "Code screen title"
+  },
+  "verifySubtitle": "أرسلنا رمزاً من 6 أرقام إلى {email}",
+  "@verifySubtitle": {
+    "description": "Code screen explanation",
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "codeLabel": "الرمز",
+  "@codeLabel": {
+    "description": "Code field label"
+  },
+  "verifyButton": "تأكيد",
+  "@verifyButton": {
+    "description": "Button: verify code"
+  },
+  "resendCode": "إعادة إرسال الرمز",
+  "@resendCode": {
+    "description": "Button: resend code"
+  },
+  "codeResent": "أرسلنا لك رمزاً جديداً",
+  "@codeResent": {
+    "description": "Snackbar after resending"
+  },
+  "demoCodeHint": "الوضع التجريبي: استخدم الرمز {code}",
+  "@demoCodeHint": {
+    "description": "Shown only in demo mode",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "errorInvalidEmail": "اكتب بريداً إلكترونياً صحيحاً",
+  "@errorInvalidEmail": {
+    "description": "Validation error"
+  },
+  "errorInvalidCode": "الرمز غير صحيح أو انتهت صلاحيته",
+  "@errorInvalidCode": {
+    "description": "Wrong or expired code"
+  },
+  "errorTooManyRequests": "محاولات كثيرة، انتظر قليلاً ثم حاول مرة أخرى",
+  "@errorTooManyRequests": {
+    "description": "Rate limited"
+  },
+  "errorGeneric": "صار خطأ، حاول مرة أخرى",
+  "@errorGeneric": {
+    "description": "Generic error"
+  },
+  "onboardingTitle": "أكمل حسابك",
+  "@onboardingTitle": {
+    "description": "Onboarding title"
+  },
+  "nameLabel": "اسمك",
+  "@nameLabel": {
+    "description": "Name field"
+  },
+  "roleQuestion": "كيف بتستخدم VIZO؟",
+  "@roleQuestion": {
+    "description": "Role question"
+  },
+  "roleClientTitle": "أبحث عن مصور",
+  "@roleClientTitle": {
+    "description": "Client role option"
+  },
+  "roleClientBody": "أتصفح الأعمال وأحجز جلسات تصوير",
+  "@roleClientBody": {
+    "description": "Client role description"
+  },
+  "rolePhotographerTitle": "أنا مصور",
+  "@rolePhotographerTitle": {
+    "description": "Photographer role option"
+  },
+  "rolePhotographerBody": "أعرض أعمالي وأستقبل الحجوزات",
+  "@rolePhotographerBody": {
+    "description": "Photographer role description"
+  },
+  "continueButton": "متابعة",
+  "@continueButton": {
+    "description": "Continue button"
+  },
+  "errorNameRequired": "اكتب اسمك",
+  "@errorNameRequired": {
+    "description": "Name validation"
+  },
+  "accountSignInButton": "تسجيل الدخول أو إنشاء حساب",
+  "@accountSignInButton": {
+    "description": "Account tab sign-in button"
+  },
+  "roleClient": "عميل",
+  "@roleClient": {
+    "description": "Role badge"
+  },
+  "rolePhotographer": "مصور",
+  "@rolePhotographer": {
+    "description": "Role badge"
+  },
+  "roleAdmin": "مدير",
+  "@roleAdmin": {
+    "description": "Role badge"
+  },
+  "editProfile": "تعديل الملف الشخصي",
+  "@editProfile": {
+    "description": "Edit profile"
+  },
+  "phoneLabel": "رقم الجوال (اختياري)",
+  "@phoneLabel": {
+    "description": "Phone field"
+  },
+  "errorInvalidPhone": "اكتب الرقم بالصيغة الدولية مثل +971501234567",
+  "@errorInvalidPhone": {
+    "description": "Phone validation"
+  },
+  "save": "حفظ",
+  "@save": {
+    "description": "Save button"
+  },
+  "saved": "تم الحفظ",
+  "@saved": {
+    "description": "Saved confirmation"
+  },
+  "photographerDashboard": "لوحة المصور",
+  "@photographerDashboard": {
+    "description": "Photographer dashboard entry"
+  },
+  "becomePhotographer": "سجّل كمصور",
+  "@becomePhotographer": {
+    "description": "Become a photographer"
+  },
+  "nowPhotographer": "صار حسابك حساب مصور",
+  "@nowPhotographer": {
+    "description": "Confirmation after becoming a photographer"
+  },
+  "signOut": "تسجيل الخروج",
+  "@signOut": {
+    "description": "Sign out"
+  },
+  "deleteAccount": "حذف الحساب",
+  "@deleteAccount": {
+    "description": "Delete account"
+  },
+  "deleteAccountTitle": "حذف الحساب نهائياً؟",
+  "@deleteAccountTitle": {
+    "description": "Delete dialog title"
+  },
+  "deleteAccountMessage": "بينحذف حسابك وكل بياناتك، ومنها ملفك كمصور وباقاتك وأعمالك. ما تقدر تتراجع بعدها.",
+  "@deleteAccountMessage": {
+    "description": "Delete dialog message"
+  },
+  "cancel": "إلغاء",
+  "@cancel": {
+    "description": "Cancel"
+  },
+  "accountDeleted": "تم حذف حسابك",
+  "@accountDeleted": {
+    "description": "After deletion"
   }
 }
