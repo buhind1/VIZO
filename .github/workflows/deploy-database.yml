@@ -50,19 +50,28 @@ jobs:
       - name: Apply migrations (via the IPv4 session pooler)
         if: steps.check.outputs.ready == 'true'
         # GitHub runners have no IPv6, and the direct database host is IPv6
-        # only, so connect through the pooler in session mode (port 5432).
+        # only, so connect through the Supavisor pooler in session mode
+        # (port 5432). Its host depends on the project's region.
         run: |
-          curl -sS --fail-with-body \
-            "https://api.supabase.com/v1/projects/$PROJECT_REF/config/database/pooler" \
-            -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" > pooler.json
-          template=$(jq -r '[.[] | select(.connection_string != null)][0].connection_string' pooler.json)
-          if [ -z "$template" ] || [ "$template" = "null" ]; then
-            echo "::error::Could not read the pooler connection string"; exit 1
-          fi
+          region=$(curl -sS --fail-with-body \
+            "https://api.supabase.com/v1/projects/$PROJECT_REF" \
+            -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" | jq -r '.region')
+          echo "Project region: $region"
           encoded=$(jq -rn --arg p "$SUPABASE_DB_PASSWORD" '$p|@uri')
-          url=$(printf '%s' "$template" | sed -E "s/\[YOUR-PASSWORD\]/${encoded//&/\\&}/; s/:6543\//:5432\//")
-          echo "::add-mask::$url"
-          echo "Pooler host: $(printf '%s' "$template" | sed -E 's#.*@([^:/]+).*#\1#')"
+          url=""
+          for prefix in aws-1 aws-0; do
+            candidate="postgresql://postgres.$PROJECT_REF:$encoded@$prefix-$region.pooler.supabase.com:5432/postgres"
+            echo "::add-mask::$candidate"
+            if psql "$candidate" -tAc 'select 1' >/dev/null 2>&1; then
+              url="$candidate"
+              echo "Connected through $prefix-$region.pooler.supabase.com"
+              break
+            fi
+          done
+          if [ -z "$url" ]; then
+            echo "::error::Could not connect to the database pooler. Check SUPABASE_DB_PASSWORD."
+            exit 1
+          fi
           supabase db push --db-url "$url"
 
       - name: Configure sign-in emails (6-digit code)
