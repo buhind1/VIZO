@@ -44,9 +44,7 @@ class AccountPage extends ConsumerWidget {
                       leading: const Icon(Icons.dashboard_outlined),
                       title: Text(l10n.photographerDashboard),
                       trailing: const Icon(Icons.chevron_right),
-                      onTap: () => ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(content: Text(l10n.comingSoon)),
-                      ),
+                      onTap: () => context.go(AppRoutes.dashboard),
                     )
                   else
                     ListTile(

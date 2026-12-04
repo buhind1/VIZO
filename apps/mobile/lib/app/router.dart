@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:vizo_core/vizo_core.dart';
 
 import '../features/account/presentation/account_page.dart';
 import '../features/account/presentation/edit_profile_page.dart';
@@ -10,6 +11,9 @@ import '../features/bookings/presentation/bookings_page.dart';
 import '../features/home/presentation/home_page.dart';
 import '../features/explore/presentation/explore_page.dart';
 import '../features/notifications/presentation/notifications_page.dart';
+import '../features/photographer/presentation/dashboard_page.dart';
+import '../features/photographer/presentation/editors.dart';
+import '../features/photographer/presentation/packages_pages.dart';
 import '../features/settings/presentation/settings_page.dart';
 import 'app_shell.dart';
 import 'routes.dart';
@@ -63,6 +67,42 @@ final routerProvider = Provider<GoRouter>((ref) {
                   GoRoute(
                     path: 'edit',
                     builder: (context, state) => const EditProfilePage(),
+                  ),
+                  GoRoute(
+                    path: 'dashboard',
+                    builder: (context, state) =>
+                        const PhotographerDashboardPage(),
+                    routes: [
+                      GoRoute(
+                        path: 'profile',
+                        builder: (context, state) => const ProProfilePage(),
+                      ),
+                      GoRoute(
+                        path: 'categories',
+                        builder: (context, state) => const MyCategoriesPage(),
+                      ),
+                      GoRoute(
+                        path: 'areas',
+                        builder: (context, state) => const ServiceAreasPage(),
+                      ),
+                      GoRoute(
+                        path: 'booking',
+                        builder: (context, state) =>
+                            const BookingSettingsPage(),
+                      ),
+                      GoRoute(
+                        path: 'packages',
+                        builder: (context, state) => const PackagesPage(),
+                        routes: [
+                          GoRoute(
+                            path: 'edit',
+                            builder: (context, state) => PackageEditorPage(
+                              package: state.extra as PhotoPackage?,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
                   ),
                 ],
               ),

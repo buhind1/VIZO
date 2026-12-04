@@ -361,5 +361,296 @@
   "accountDeleted": "تم حذف حسابك",
   "@accountDeleted": {
     "description": "After deletion"
+  },
+  "dashboardVisible": "ملفك ظاهر للعملاء",
+  "@dashboardVisible": {
+    "description": "Photographer dashboard"
+  },
+  "dashboardHidden": "ملفك مخفي عن العملاء",
+  "@dashboardHidden": {
+    "description": "Photographer dashboard"
+  },
+  "publishMissingTitle": "قبل ما يظهر ملفك للعملاء، أضف:",
+  "@publishMissingTitle": {
+    "description": "Photographer dashboard"
+  },
+  "missingCategories": "فئة تصوير واحدة على الأقل",
+  "@missingCategories": {
+    "description": "Photographer dashboard"
+  },
+  "missingAreas": "إمارة واحدة على الأقل تغطيها",
+  "@missingAreas": {
+    "description": "Photographer dashboard"
+  },
+  "missingPackage": "باقة واحدة متاحة على الأقل",
+  "@missingPackage": {
+    "description": "Photographer dashboard"
+  },
+  "verificationRejected": "لم يُعتمد حسابك، تواصل مع فريق VIZO.",
+  "@verificationRejected": {
+    "description": "Photographer dashboard"
+  },
+  "sectionProProfile": "الملف المهني",
+  "@sectionProProfile": {
+    "description": "Photographer dashboard"
+  },
+  "sectionCategories": "فئات التصوير",
+  "@sectionCategories": {
+    "description": "Photographer dashboard"
+  },
+  "sectionAreas": "الإمارات التي أغطيها",
+  "@sectionAreas": {
+    "description": "Photographer dashboard"
+  },
+  "sectionBooking": "إعدادات الحجز",
+  "@sectionBooking": {
+    "description": "Photographer dashboard"
+  },
+  "sectionPackages": "الباقات والأسعار",
+  "@sectionPackages": {
+    "description": "Photographer dashboard"
+  },
+  "sectionPortfolio": "معرض الأعمال",
+  "@sectionPortfolio": {
+    "description": "Photographer dashboard"
+  },
+  "countSelected": "المحدد: {count}",
+  "@countSelected": {
+    "description": "Photographer dashboard",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "displayNameLabel": "الاسم الظاهر للعملاء",
+  "@displayNameLabel": {
+    "description": "Photographer dashboard"
+  },
+  "bioLabel": "نبذة عنك وعن أسلوبك",
+  "@bioLabel": {
+    "description": "Photographer dashboard"
+  },
+  "baseEmirateLabel": "إمارتك الأساسية",
+  "@baseEmirateLabel": {
+    "description": "Photographer dashboard"
+  },
+  "experienceLabel": "سنوات الخبرة",
+  "@experienceLabel": {
+    "description": "Photographer dashboard"
+  },
+  "instagramLabel": "حساب إنستغرام",
+  "@instagramLabel": {
+    "description": "Photographer dashboard"
+  },
+  "errorInstagram": "اسم المستخدم غير صحيح",
+  "@errorInstagram": {
+    "description": "Photographer dashboard"
+  },
+  "errorExperience": "اكتب رقماً من 0 إلى 60",
+  "@errorExperience": {
+    "description": "Photographer dashboard"
+  },
+  "categoriesHelp": "اختر الفئات التي تصوّرها، وبيظهر ملفك للعملاء في هذه الفئات.",
+  "@categoriesHelp": {
+    "description": "Photographer dashboard"
+  },
+  "areasHelp": "اختر الإمارات التي تصوّر فيها، وحدد رسوم التنقل لكل إمارة إذا تبي.",
+  "@areasHelp": {
+    "description": "Photographer dashboard"
+  },
+  "travelFeeLabel": "رسوم التنقل (د.إ)",
+  "@travelFeeLabel": {
+    "description": "Photographer dashboard"
+  },
+  "travelFeeHint": "اتركها فاضية إذا بدون رسوم",
+  "@travelFeeHint": {
+    "description": "Photographer dashboard"
+  },
+  "errorAmount": "اكتب مبلغاً صحيحاً",
+  "@errorAmount": {
+    "description": "Photographer dashboard"
+  },
+  "bookingModeLabel": "طريقة الحجز",
+  "@bookingModeLabel": {
+    "description": "Photographer dashboard"
+  },
+  "bookingModeRequest": "بعد موافقتي",
+  "@bookingModeRequest": {
+    "description": "Photographer dashboard"
+  },
+  "bookingModeInstantBody": "يتأكد الحجز مباشرة بعد ما يدفع العميل.",
+  "@bookingModeInstantBody": {
+    "description": "Photographer dashboard"
+  },
+  "bookingModeRequestBody": "تراجع كل طلب وتقبله أو ترفضه، ويُخصم المبلغ من العميل عند قبولك فقط.",
+  "@bookingModeRequestBody": {
+    "description": "Photographer dashboard"
+  },
+  "responseWindowLabel": "مهلة الرد على الطلبات",
+  "@responseWindowLabel": {
+    "description": "Photographer dashboard"
+  },
+  "minNoticeLabel": "أقل مدة قبل موعد الجلسة",
+  "@minNoticeLabel": {
+    "description": "Photographer dashboard"
+  },
+  "maxAdvanceLabel": "أبعد موعد يقدر العميل يحجزه",
+  "@maxAdvanceLabel": {
+    "description": "Photographer dashboard"
+  },
+  "bufferLabel": "وقت فاصل بين الجلسات",
+  "@bufferLabel": {
+    "description": "Photographer dashboard"
+  },
+  "noMinimum": "بدون حد",
+  "@noMinimum": {
+    "description": "Photographer dashboard"
+  },
+  "none": "بدون",
+  "@none": {
+    "description": "Photographer dashboard"
+  },
+  "oneYear": "سنة",
+  "@oneYear": {
+    "description": "Photographer dashboard"
+  },
+  "andJoin": "{first} و{second}",
+  "@andJoin": {
+    "description": "Photographer dashboard",
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "second": {
+        "type": "String"
+      }
+    }
+  },
+  "aedAmount": "{amount} د.إ",
+  "@aedAmount": {
+    "description": "Photographer dashboard",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "hoursCount": "{count, plural, =1{ساعة} =2{ساعتان} few{{count} ساعات} other{{count} ساعة}}",
+  "@hoursCount": {
+    "description": "Photographer dashboard",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "minutesCount": "{count, plural, =1{دقيقة} =2{دقيقتان} few{{count} دقائق} other{{count} دقيقة}}",
+  "@minutesCount": {
+    "description": "Photographer dashboard",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "daysCount": "{count, plural, =1{يوم} =2{يومان} few{{count} أيام} other{{count} يوماً}}",
+  "@daysCount": {
+    "description": "Photographer dashboard",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "monthsCount": "{count, plural, =1{شهر} =2{شهران} few{{count} أشهر} other{{count} شهراً}}",
+  "@monthsCount": {
+    "description": "Photographer dashboard",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "photosCount": "{count, plural, =1{صورة واحدة} =2{صورتان} few{{count} صور} other{{count} صورة}}",
+  "@photosCount": {
+    "description": "Photographer dashboard",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "packagesEmpty": "ما عندك باقات بعد",
+  "@packagesEmpty": {
+    "description": "Photographer dashboard"
+  },
+  "packagesEmptyMessage": "أضف باقة فيها السعر والمدة وعدد الصور.",
+  "@packagesEmptyMessage": {
+    "description": "Photographer dashboard"
+  },
+  "addPackage": "إضافة باقة",
+  "@addPackage": {
+    "description": "Photographer dashboard"
+  },
+  "editPackage": "تعديل الباقة",
+  "@editPackage": {
+    "description": "Photographer dashboard"
+  },
+  "packageTitleLabel": "اسم الباقة",
+  "@packageTitleLabel": {
+    "description": "Photographer dashboard"
+  },
+  "packageCategoryLabel": "الفئة",
+  "@packageCategoryLabel": {
+    "description": "Photographer dashboard"
+  },
+  "packagePriceLabel": "السعر (د.إ)",
+  "@packagePriceLabel": {
+    "description": "Photographer dashboard"
+  },
+  "packageDurationLabel": "مدة الجلسة",
+  "@packageDurationLabel": {
+    "description": "Photographer dashboard"
+  },
+  "packagePhotosLabel": "عدد الصور المعدّلة",
+  "@packagePhotosLabel": {
+    "description": "Photographer dashboard"
+  },
+  "packageDeliveryLabel": "التسليم خلال (أيام)",
+  "@packageDeliveryLabel": {
+    "description": "Photographer dashboard"
+  },
+  "packageDescriptionLabel": "وش تشمل الباقة؟",
+  "@packageDescriptionLabel": {
+    "description": "Photographer dashboard"
+  },
+  "packageActiveLabel": "متاحة للحجز",
+  "@packageActiveLabel": {
+    "description": "Photographer dashboard"
+  },
+  "packageInactive": "غير متاحة",
+  "@packageInactive": {
+    "description": "Photographer dashboard"
+  },
+  "deletePackage": "حذف الباقة",
+  "@deletePackage": {
+    "description": "Photographer dashboard"
+  },
+  "deletePackageConfirm": "تبي تحذف هذه الباقة؟",
+  "@deletePackageConfirm": {
+    "description": "Photographer dashboard"
+  },
+  "delete": "حذف",
+  "@delete": {
+    "description": "Photographer dashboard"
+  },
+  "errorTitleRequired": "اكتب اسم الباقة",
+  "@errorTitleRequired": {
+    "description": "Photographer dashboard"
+  },
+  "errorPrice": "اكتب سعراً لا يقل عن درهم واحد",
+  "@errorPrice": {
+    "description": "Photographer dashboard"
   }
 }
