@@ -8,9 +8,9 @@
   "@navHome": {
     "description": "Bottom navigation: home tab"
   },
-  "navSearch": "البحث",
-  "@navSearch": {
-    "description": "Bottom navigation: search tab"
+  "navExplore": "الاكسبلور",
+  "@navExplore": {
+    "description": "Bottom navigation: explore photographers' work"
   },
   "navBookings": "حجوزاتي",
   "@navBookings": {
@@ -47,10 +47,6 @@
   "comingSoon": "قريباً",
   "@comingSoon": {
     "description": "Label for features not built yet"
-  },
-  "searchComingSoonMessage": "ستتمكن قريباً من البحث عن المصورين حسب الفئة والسعر والإمارة.",
-  "@searchComingSoonMessage": {
-    "description": "Placeholder on the search tab"
   },
   "bookingsEmptyTitle": "لا توجد حجوزات بعد",
   "@bookingsEmptyTitle": {
@@ -95,5 +91,41 @@
   "devBackendOffline": "وضع التطوير: التطبيق غير متصل بـ Supabase، وتُعرض بيانات تجريبية.",
   "@devBackendOffline": {
     "description": "Developer banner when no backend settings were provided"
+  },
+  "exploreSampleNote": "صور تجريبية، وستظهر هنا أعمال المصورين الحقيقية.",
+  "@exploreSampleNote": {
+    "description": "Small note that explore tiles are sample content"
+  },
+  "exploreAll": "الكل",
+  "@exploreAll": {
+    "description": "Filter chip: all categories"
+  },
+  "notificationsTitle": "الإشعارات",
+  "@notificationsTitle": {
+    "description": "Title of the notifications screen and the bell tooltip"
+  },
+  "tabNotifications": "الإشعارات",
+  "@tabNotifications": {
+    "description": "Tab: notifications"
+  },
+  "tabMessages": "المحادثات",
+  "@tabMessages": {
+    "description": "Tab: chats with photographers"
+  },
+  "notificationsEmptyTitle": "لا توجد إشعارات",
+  "@notificationsEmptyTitle": {
+    "description": "Empty notifications title"
+  },
+  "notificationsEmptyMessage": "ستصلك هنا تحديثات حجوزاتك وردود المصورين.",
+  "@notificationsEmptyMessage": {
+    "description": "Empty notifications message"
+  },
+  "messagesEmptyTitle": "لا توجد محادثات بعد",
+  "@messagesEmptyTitle": {
+    "description": "Empty chats title"
+  },
+  "messagesEmptyMessage": "تواصل مع المصورين قبل الحجز وبعده من هنا.",
+  "@messagesEmptyMessage": {
+    "description": "Empty chats message"
   }
 }

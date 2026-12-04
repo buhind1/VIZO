@@ -4,7 +4,8 @@ import 'package:go_router/go_router.dart';
 import '../features/account/presentation/account_page.dart';
 import '../features/bookings/presentation/bookings_page.dart';
 import '../features/home/presentation/home_page.dart';
-import '../features/search/presentation/search_page.dart';
+import '../features/explore/presentation/explore_page.dart';
+import '../features/notifications/presentation/notifications_page.dart';
 import '../features/settings/presentation/settings_page.dart';
 import 'app_shell.dart';
 import 'routes.dart';
@@ -28,8 +29,8 @@ final routerProvider = Provider<GoRouter>((ref) {
           StatefulShellBranch(
             routes: [
               GoRoute(
-                path: AppRoutes.search,
-                builder: (context, state) => const SearchPage(),
+                path: AppRoutes.explore,
+                builder: (context, state) => const ExplorePage(),
               ),
             ],
           ),
@@ -56,6 +57,11 @@ final routerProvider = Provider<GoRouter>((ref) {
             ],
           ),
         ],
+      ),
+      // Opens above the bottom navigation.
+      GoRoute(
+        path: AppRoutes.notifications,
+        builder: (context, state) => const NotificationsPage(),
       ),
     ],
   );

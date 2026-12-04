@@ -23,6 +23,14 @@ class HomePage extends ConsumerWidget {
       appBar: AppBar(
         title: const VizoLogo(size: 26),
         titleSpacing: VizoSpacing.md + 4,
+        actions: [
+          IconButton(
+            tooltip: l10n.notificationsTitle,
+            icon: const Icon(Icons.notifications_none_rounded),
+            onPressed: () => context.push(AppRoutes.notifications),
+          ),
+          const VizoGap(VizoSpacing.xs),
+        ],
       ),
       body: ListView(
         padding: const EdgeInsetsDirectional.fromSTEB(
@@ -36,7 +44,7 @@ class HomePage extends ConsumerWidget {
           const VizoGap(VizoSpacing.md),
           _SearchEntry(
             hint: l10n.searchHint,
-            onTap: () => context.go(AppRoutes.search),
+            onTap: () => context.go(AppRoutes.explore),
           ),
           if (!hasBackend) ...[
             const VizoGap(VizoSpacing.md),

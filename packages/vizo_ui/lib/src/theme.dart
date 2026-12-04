@@ -118,6 +118,21 @@ abstract final class VizoTheme {
         indicatorColor: scheme.secondaryContainer,
         surfaceTintColor: Colors.transparent,
       ),
+      tabBarTheme: TabBarThemeData(
+        indicatorColor: VizoColors.orange,
+        indicatorSize: TabBarIndicatorSize.label,
+        labelColor: scheme.onSurface,
+        unselectedLabelColor: scheme.onSurfaceVariant,
+        dividerColor: scheme.outlineVariant,
+        labelStyle: const TextStyle(fontWeight: FontWeight.w600),
+      ),
+      chipTheme: ChipThemeData(
+        shape: const StadiumBorder(),
+        side: BorderSide(color: scheme.outlineVariant),
+        backgroundColor: scheme.surfaceContainerLowest,
+        selectedColor: VizoColors.orange,
+        checkmarkColor: VizoColors.text,
+      ),
       snackBarTheme: SnackBarThemeData(
         behavior: SnackBarBehavior.floating,
         shape: RoundedRectangleBorder(

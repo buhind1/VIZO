@@ -2,7 +2,7 @@
   "@@locale": "en",
   "appTitle": "VIZO",
   "navHome": "Home",
-  "navSearch": "Search",
+  "navExplore": "Explore",
   "navBookings": "Bookings",
   "navAccount": "Account",
   "homeGreeting": "What would you like to shoot today?",
@@ -12,7 +12,6 @@
   "categoriesLoadError": "Couldn't load categories. Please try again.",
   "retry": "Retry",
   "comingSoon": "Coming soon",
-  "searchComingSoonMessage": "Soon you'll be able to search photographers by category, price and emirate.",
   "bookingsEmptyTitle": "No bookings yet",
   "bookingsEmptyMessage": "The photo sessions you book will appear here.",
   "accountSignInTitle": "Sign in",
@@ -23,5 +22,14 @@
   "themeSystem": "Automatic",
   "themeLight": "Light",
   "themeDark": "Dark",
-  "devBackendOffline": "Development mode: not connected to Supabase, showing sample data."
+  "devBackendOffline": "Development mode: not connected to Supabase, showing sample data.",
+  "exploreSampleNote": "Sample images — real photographers' work will appear here.",
+  "exploreAll": "All",
+  "notificationsTitle": "Notifications",
+  "tabNotifications": "Notifications",
+  "tabMessages": "Messages",
+  "notificationsEmptyTitle": "No notifications",
+  "notificationsEmptyMessage": "Updates on your bookings and replies from photographers will appear here.",
+  "messagesEmptyTitle": "No messages yet",
+  "messagesEmptyMessage": "Chat with photographers before and after you book."
 }
