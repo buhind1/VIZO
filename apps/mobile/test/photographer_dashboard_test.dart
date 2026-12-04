@@ -1,10 +1,12 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:vizo_core/vizo_core.dart';
 import 'package:vizo_mobile/app/app.dart';
 import 'package:vizo_mobile/core/providers.dart';
 import 'package:vizo_mobile/features/photographer/presentation/dashboard_page.dart';
+import 'package:vizo_mobile/features/photographer/presentation/packages_pages.dart';
 
 Widget _app() => ProviderScope(
       overrides: [
@@ -122,7 +124,7 @@ void main() {
     expect(find.text('4500 د.إ'), findsOneWidget);
 
     // Back on the dashboard: everything is complete, so it can go live
-    await tester.pageBack();
+    GoRouter.of(tester.element(find.byType(PackagesPage))).pop();
     await tester.pumpAndSettle();
     expect(find.text('حجز فوري'), findsOneWidget);
     expect(find.text('باقة واحدة متاحة على الأقل'), findsNothing);
