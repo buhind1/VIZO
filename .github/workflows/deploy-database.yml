@@ -27,7 +27,7 @@ jobs:
     env:
       SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
       SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
-      PROJECT_REF: nfqhwspaymzrtcpufvep
+      PROJECT_REF: rebbrgvsvcroquwnthrq
       SITE_URL: https://buhind1.github.io/VIZO/
     steps:
       - uses: actions/checkout@v5

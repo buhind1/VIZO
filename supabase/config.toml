@@ -1,7 +1,7 @@
 # Local development settings for the Supabase CLI.
 # Hosted projects (staging / production) are configured in the Supabase dashboard.
 project_id = "vizo"
-# Hosted project ref: nfqhwspaymzrtcpufvep (deployed by .github/workflows/deploy-database.yml)
+# Hosted project ref: rebbrgvsvcroquwnthrq (deployed by .github/workflows/deploy-database.yml)
 
 [api]
 enabled = true

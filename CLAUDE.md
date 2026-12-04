@@ -35,14 +35,16 @@ If CI fails, do not merge: fix it first.
 - **Tap Payments:** the owner should confirm marketplace eligibility with Tap.
 - **Offers/discounts:** who pays for a discount (photographer or platform) is
   a money decision; settle it with the commission before Phase 4.
-- **Hosted Supabase:** project ref `nfqhwspaymzrtcpufvep`
-  (https://nfqhwspaymzrtcpufvep.supabase.co). Publishable key (public, safe
-  to ship): `sb_publishable_22BQ0e5UNTxQPOMo7A7ncQ_hLhWUzpK`. Migrations and
+- **Hosted Supabase:** project ref `rebbrgvsvcroquwnthrq`
+  (https://rebbrgvsvcroquwnthrq.supabase.co), project name vizo-app, region Mumbai
+  (recreated 2026-12-04; the first project `nfqhwspaymzrtcpufvep` landed in
+  Sydney and is to be deleted by the owner). Publishable key (public, safe
+  to ship): `sb_publishable_HNS9ZJaHQ3FyuAZRpCEcVQ_cDFyO_Mi`. Migrations and
   the 6-digit email template are deployed by `.github/workflows/deploy-database.yml`
   using repository secrets SUPABASE_ACCESS_TOKEN and SUPABASE_DB_PASSWORD
   (added by the owner; never ask for them in chat).
 - **Supabase access token expires about 2027-03-04** (created 2026-12-04,
-  90 days, project vizo only; scopes: project settings + API keys read,
+  90 days, project vizo-app only; scopes: project settings + API keys read,
   auth config + database + database config read/write). Remind the owner
   two weeks before to create a new one with the same scopes and replace the
   SUPABASE_ACCESS_TOKEN secret. A scheduled reminder is set for 2027-02-18.
