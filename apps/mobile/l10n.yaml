@@ -1,0 +1,9 @@
+arb-dir: lib/l10n
+template-arb-file: app_ar.arb
+output-localization-file: app_localizations.dart
+output-class: AppLocalizations
+nullable-getter: false
+# Flutter 3.50's gen-l10n still references the deprecated in-framework
+# localization delegates. Remove this header once the fix
+# (flutter/flutter#191072) reaches stable.
+header: '// ignore_for_file: deprecated_member_use'

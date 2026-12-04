@@ -1,0 +1,67 @@
+name: Web preview
+
+# Builds the mobile app for the web and publishes it to GitHub Pages so it can
+# be opened and used on any phone: https://buhind1.github.io/VIZO/
+#
+# One-time setup: repository Settings → Pages → Source: "GitHub Actions".
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: preview-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build web preview
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.50.1
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Add default web icons (keeps the committed index.html and manifest)
+        working-directory: apps/mobile
+        run: flutter create . --platforms web --org ae.vizo --project-name vizo_mobile
+
+      - name: Generate localizations
+        working-directory: apps/mobile
+        run: flutter gen-l10n
+
+      - name: Build
+        working-directory: apps/mobile
+        # No backend settings are passed, so the preview shows sample data.
+        run: flutter build web --release --base-href /VIZO/
+
+      - name: Upload site
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: apps/mobile/build/web
+
+  deploy:
+    name: Publish to GitHub Pages
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

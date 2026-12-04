@@ -1,0 +1,57 @@
+{
+  "@@locale": "ar",
+
+  "appTitle": "VIZO",
+  "@appTitle": { "description": "App name. Not translated." },
+
+  "navHome": "الرئيسية",
+  "@navHome": { "description": "Bottom navigation: home tab" },
+  "navSearch": "البحث",
+  "@navSearch": { "description": "Bottom navigation: search tab" },
+  "navBookings": "حجوزاتي",
+  "@navBookings": { "description": "Bottom navigation: the user's bookings" },
+  "navAccount": "حسابي",
+  "@navAccount": { "description": "Bottom navigation: account tab" },
+
+  "homeGreeting": "أهلاً بك في VIZO",
+  "@homeGreeting": { "description": "Home screen headline" },
+  "homeSubtitle": "اكتشف أفضل المصورين في الإمارات واحجز جلستك بسهولة",
+  "@homeSubtitle": { "description": "Home screen sub-headline" },
+  "homeCategoriesTitle": "الفئات",
+  "@homeCategoriesTitle": { "description": "Heading above the category grid" },
+  "categoriesLoadError": "تعذّر تحميل الفئات. حاول مرة أخرى.",
+  "@categoriesLoadError": { "description": "Shown when categories fail to load" },
+  "retry": "إعادة المحاولة",
+  "@retry": { "description": "Retry button" },
+
+  "comingSoon": "قريباً",
+  "@comingSoon": { "description": "Label for features not built yet" },
+  "searchComingSoonMessage": "ستتمكن قريباً من البحث عن المصورين حسب الفئة والسعر والإمارة.",
+  "@searchComingSoonMessage": { "description": "Placeholder on the search tab" },
+
+  "bookingsEmptyTitle": "لا توجد حجوزات بعد",
+  "@bookingsEmptyTitle": { "description": "Empty bookings list title" },
+  "bookingsEmptyMessage": "ستظهر هنا جلسات التصوير التي تحجزها.",
+  "@bookingsEmptyMessage": { "description": "Empty bookings list message" },
+
+  "accountSignInTitle": "سجّل دخولك",
+  "@accountSignInTitle": { "description": "Account tab title when signed out" },
+  "accountSignInMessage": "تسجيل الدخول وإنشاء الحسابات قادم في المرحلة التالية.",
+  "@accountSignInMessage": { "description": "Account tab placeholder" },
+
+  "settingsTitle": "الإعدادات",
+  "@settingsTitle": { "description": "Settings screen title" },
+  "settingsLanguage": "اللغة",
+  "@settingsLanguage": { "description": "Language section heading" },
+  "settingsAppearance": "المظهر",
+  "@settingsAppearance": { "description": "Theme section heading" },
+  "themeSystem": "تلقائي",
+  "@themeSystem": { "description": "Follow the device theme" },
+  "themeLight": "فاتح",
+  "@themeLight": { "description": "Light theme" },
+  "themeDark": "داكن",
+  "@themeDark": { "description": "Dark theme" },
+
+  "devBackendOffline": "وضع التطوير: التطبيق غير متصل بـ Supabase، وتُعرض بيانات تجريبية.",
+  "@devBackendOffline": { "description": "Developer banner when no backend settings were provided" }
+}

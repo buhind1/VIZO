@@ -1,0 +1,3 @@
+-- Development-only sample data. Runs on `supabase db reset` (local only).
+-- Reference data that production also needs (emirates, categories) lives in
+-- migrations, not here.

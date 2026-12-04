@@ -1,0 +1,65 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  flutter:
+    name: Flutter — analyze & test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.50.1
+          cache: true
+
+      - name: Install dependencies (whole workspace)
+        run: flutter pub get
+
+      - name: Generate localizations
+        working-directory: apps/mobile
+        run: flutter gen-l10n
+
+      - name: Analyze
+        run: flutter analyze --no-fatal-infos
+
+      - name: Test vizo_core
+        working-directory: packages/vizo_core
+        run: flutter test
+
+      - name: Test vizo_ui
+        working-directory: packages/vizo_ui
+        run: flutter test
+
+      - name: Test mobile app
+        working-directory: apps/mobile
+        run: flutter test
+
+      - name: Test admin app
+        working-directory: apps/admin
+        run: flutter test
+
+  database:
+    name: Supabase — migrations & RLS tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+
+      - name: Start local database (applies all migrations)
+        run: supabase db start
+
+      - name: Run database tests
+        run: supabase test db

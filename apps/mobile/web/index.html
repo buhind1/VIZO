@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <!--
+    Replaced at build time by `flutter build web --base-href`.
+    GitHub Pages serves the preview from /VIZO/.
+  -->
+  <base href="$FLUTTER_BASE_HREF">
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="VIZO — احجز أفضل المصورين في الإمارات">
+  <meta name="theme-color" content="#14213D">
+
+  <!-- Opens full-screen like an app when added to the iPhone home screen. -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="VIZO">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="manifest" href="manifest.json">
+  <title>VIZO</title>
+
+  <style>
+    html, body { margin: 0; height: 100%; background: #14213D; }
+    #splash {
+      position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+      color: #C9A227; font: 700 34px/1 -apple-system, "SF Pro Display", "Segoe UI", sans-serif;
+      letter-spacing: 2px;
+    }
+  </style>
+</head>
+<body>
+  <div id="splash">VIZO</div>
+  <script>
+    // Remove the splash as soon as Flutter draws its first frame.
+    window.addEventListener('flutter-first-frame', function () {
+      var splash = document.getElementById('splash');
+      if (splash) splash.remove();
+    });
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
