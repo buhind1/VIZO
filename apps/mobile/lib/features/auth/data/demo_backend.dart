@@ -1,15 +1,23 @@
 import 'dart:async';
+import 'dart:typed_data';
+
+import 'package:material_ui/material_ui.dart';
 
 import 'package:vizo_core/vizo_core.dart';
 
 import '../../photographer/data/photographer_repository.dart';
+import '../../portfolio/data/portfolio_repository.dart';
 import 'auth_repository.dart';
 
 /// In-memory stand-in for Supabase, used when the app runs without backend
 /// settings (the web preview and widget tests). Any email works and the code
 /// is always [demoCode]. Data lives only while the app is open.
 class DemoBackend
-    implements AuthRepository, ProfileRepository, PhotographerRepository {
+    implements
+        AuthRepository,
+        ProfileRepository,
+        PhotographerRepository,
+        PortfolioRepository {
   static const demoCode = '123456';
 
   final _changes = StreamController<AppUser?>.broadcast();
@@ -22,6 +30,8 @@ class DemoBackend
   final _areas = <String, List<ServiceArea>>{};
   final _packages = <String, List<PhotoPackage>>{};
   var _nextPackageId = 1;
+  final _portfolio = <String, List<PortfolioItem>>{};
+  final _imageBytes = <String, PickedImage>{};
 
   AppUser? _current;
   String? _pendingEmail;
@@ -77,6 +87,7 @@ class DemoBackend
     _categories.remove(user.id);
     _areas.remove(user.id);
     _packages.remove(user.id);
+    _portfolio.remove(user.id);
     _idsByEmail.removeWhere((_, id) => id == user.id);
     _emit(null);
   }
@@ -162,4 +173,54 @@ class DemoBackend
   Future<void> deletePackage(String id) async {
     _packages[_uid]?.removeWhere((p) => p.id == id);
   }
+
+  @override
+  Future<List<PortfolioItem>> fetchMyPortfolio() async =>
+      [...?_portfolio[_uid]];
+
+  @override
+  Future<void> addToMyPortfolio(PickedImage image) async {
+    final uid = _uid;
+    final path = '$uid/${newImageName(image.extension)}';
+    _imageBytes[path] = image;
+    _portfolio.putIfAbsent(uid, () => []).insert(
+          0,
+          PortfolioItem(id: path, storagePath: path),
+        );
+  }
+
+  @override
+  Future<void> deleteFromMyPortfolio(PortfolioItem item) async {
+    _portfolio[_uid]?.removeWhere((i) => i.id == item.id);
+    _imageBytes.remove(item.storagePath);
+  }
+
+  @override
+  ImageProvider imageFor(PortfolioItem item) {
+    final image = _imageBytes[item.storagePath];
+    return MemoryImage(image?.bytes ?? kTransparentPixel);
+  }
+
+  @override
+  Future<PublicPhotographer?> fetchPublicPhotographer(String id) async {
+    final profile = _photographers[id];
+    if (profile == null) return null;
+    return PublicPhotographer(
+      profile: profile,
+      categoryIds: {...?_categories[id]},
+      serviceAreas: [...?_areas[id]],
+      packages: [...?_packages[id]?.where((p) => p.isActive)],
+      portfolio: [...?_portfolio[id]],
+    );
+  }
 }
+
+/// A valid 1×1 transparent PNG.
+final kTransparentPixel = Uint8List.fromList(const [
+  0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A, 0x00, 0x00, 0x00, 0x0D,
+  0x49, 0x48, 0x44, 0x52, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x01,
+  0x08, 0x06, 0x00, 0x00, 0x00, 0x1F, 0x15, 0xC4, 0x89, 0x00, 0x00, 0x00,
+  0x0D, 0x49, 0x44, 0x41, 0x54, 0x78, 0x9C, 0x63, 0x00, 0x01, 0x00, 0x00,
+  0x05, 0x00, 0x01, 0x0D, 0x0A, 0x2D, 0xB4, 0x00, 0x00, 0x00, 0x00, 0x49,
+  0x45, 0x4E, 0x44, 0xAE, 0x42, 0x60, 0x82,
+]);

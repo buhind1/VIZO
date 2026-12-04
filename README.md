@@ -51,6 +51,9 @@ flutter gen-l10n
 flutter run --dart-define-from-file=env/dev.json
 ```
 
+> بعد `flutter create` أضف إلى `ios/Runner/Info.plist` سبب الوصول للصور
+> (`NSPhotoLibraryUsageDescription`) بالعربية والإنجليزية، لأن رفع صور الأعمال يحتاجه.
+>
 > بعد `flutter create` غيّر معرّف التطبيق إلى `ae.vizo.app` في
 > `android/app/build.gradle.kts` (applicationId) وفي Xcode (Bundle Identifier).
 

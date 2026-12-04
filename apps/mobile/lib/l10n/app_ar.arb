@@ -652,5 +652,108 @@
   "errorPrice": "اكتب سعراً لا يقل عن درهم واحد",
   "@errorPrice": {
     "description": "Photographer dashboard"
+  },
+  "portfolioEmpty": "ما أضفت صور بعد",
+  "@portfolioEmpty": {
+    "description": "Portfolio / public photographer page"
+  },
+  "portfolioEmptyMessage": "أضف أفضل أعمالك، فهي أول شيء يشوفه العميل.",
+  "@portfolioEmptyMessage": {
+    "description": "Portfolio / public photographer page"
+  },
+  "addPhotos": "إضافة صور",
+  "@addPhotos": {
+    "description": "Portfolio / public photographer page"
+  },
+  "uploadingProgress": "جاري الرفع: {done} من {total}",
+  "@uploadingProgress": {
+    "description": "Portfolio / public photographer page",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "portfolioCount": "{count} من {max} صورة",
+  "@portfolioCount": {
+    "description": "Portfolio / public photographer page",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "deletePhotoConfirm": "تبي تحذف هذه الصورة؟",
+  "@deletePhotoConfirm": {
+    "description": "Portfolio / public photographer page"
+  },
+  "uploadFailed": "تعذّر رفع بعض الصور، حاول مرة أخرى",
+  "@uploadFailed": {
+    "description": "Portfolio / public photographer page"
+  },
+  "viewPublicProfile": "عرض ملفي كما يراه العملاء",
+  "@viewPublicProfile": {
+    "description": "Portfolio / public photographer page"
+  },
+  "publicAbout": "نبذة",
+  "@publicAbout": {
+    "description": "Portfolio / public photographer page"
+  },
+  "publicPackages": "الباقات",
+  "@publicPackages": {
+    "description": "Portfolio / public photographer page"
+  },
+  "publicWork": "الأعمال",
+  "@publicWork": {
+    "description": "Portfolio / public photographer page"
+  },
+  "publicServes": "يغطي الإمارات",
+  "@publicServes": {
+    "description": "Portfolio / public photographer page"
+  },
+  "travelFeeShort": "+{amount} د.إ تنقل",
+  "@travelFeeShort": {
+    "description": "Portfolio / public photographer page",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "yearsExperience": "{count, plural, =1{سنة خبرة} =2{سنتان خبرة} few{{count} سنوات خبرة} other{{count} سنة خبرة}}",
+  "@yearsExperience": {
+    "description": "Portfolio / public photographer page",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "deliveryIn": "التسليم خلال {period}",
+  "@deliveryIn": {
+    "description": "Portfolio / public photographer page",
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "bookCta": "احجز",
+  "@bookCta": {
+    "description": "Portfolio / public photographer page"
+  },
+  "newPhotographer": "جديد",
+  "@newPhotographer": {
+    "description": "Portfolio / public photographer page"
+  },
+  "photographerNotFound": "هذا المصور غير متاح حالياً",
+  "@photographerNotFound": {
+    "description": "Portfolio / public photographer page"
   }
 }

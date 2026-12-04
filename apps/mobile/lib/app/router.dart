@@ -14,6 +14,8 @@ import '../features/notifications/presentation/notifications_page.dart';
 import '../features/photographer/presentation/dashboard_page.dart';
 import '../features/photographer/presentation/editors.dart';
 import '../features/photographer/presentation/packages_pages.dart';
+import '../features/photographer_public/presentation/public_photographer_page.dart';
+import '../features/portfolio/presentation/portfolio_manager_page.dart';
 import '../features/settings/presentation/settings_page.dart';
 import 'app_shell.dart';
 import 'routes.dart';
@@ -91,6 +93,11 @@ final routerProvider = Provider<GoRouter>((ref) {
                             const BookingSettingsPage(),
                       ),
                       GoRoute(
+                        path: 'portfolio',
+                        builder: (context, state) =>
+                            const PortfolioManagerPage(),
+                      ),
+                      GoRoute(
                         path: 'packages',
                         builder: (context, state) => const PackagesPage(),
                         routes: [
@@ -126,6 +133,12 @@ final routerProvider = Provider<GoRouter>((ref) {
             ),
           ),
         ],
+      ),
+      GoRoute(
+        path: '/photographer/:id',
+        builder: (context, state) => PublicPhotographerPage(
+          photographerId: state.pathParameters['id']!,
+        ),
       ),
       GoRoute(
         path: AppRoutes.onboarding,
