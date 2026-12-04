@@ -30,7 +30,11 @@ final routerProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: AppRoutes.explore,
-                builder: (context, state) => const ExplorePage(),
+                builder: (context, state) => ExplorePage(
+                  initialCategoryId: int.tryParse(
+                    state.uri.queryParameters['category'] ?? '',
+                  ),
+                ),
               ),
             ],
           ),
