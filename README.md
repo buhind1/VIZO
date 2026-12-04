@@ -59,6 +59,12 @@ flutter run --dart-define-from-file=env/dev.json
 
 يمكن تشغيل التطبيق أيضاً بدون Supabase (`flutter run` فقط)، وسيعرض بيانات تجريبية مع شريط "وضع التطوير".
 
+## إعداد إيميل رمز الدخول في Supabase (مرة واحدة)
+
+في لوحة Supabase: **Authentication ← Emails ← Templates**، وفي القالبين **Magic link** و**Confirm signup**
+ضع الموضوع `رمز الدخول إلى VIZO | Your VIZO code` والمحتوى من الملف `supabase/templates/otp_code.html`
+(أو على الأقل نصاً يحتوي `{{ .Token }}`)، حتى يصل للمستخدم رمز من 6 أرقام بدل رابط.
+
 ## الاختبارات
 
 ```bash

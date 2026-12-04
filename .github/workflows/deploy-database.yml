@@ -96,5 +96,11 @@ jobs:
             -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" \
             -H "Content-Type: application/json" \
             --data @auth-config.json -o auth-response.json \
-            || { echo "Supabase answered:"; cat auth-response.json; exit 1; }
+            || {
+              # Updating auth settings needs the high-risk "project settings:
+              # write" permission, which the token deliberately lacks. The
+              # email template is set once by hand instead (see README).
+              echo "::warning::Auth email settings not updated: $(cat auth-response.json)"
+              exit 0
+            }
           echo "Auth email settings updated."
