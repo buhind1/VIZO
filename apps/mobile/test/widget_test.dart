@@ -79,8 +79,14 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('العروض'), findsOneWidget);
-    expect(find.text('المصورون المميزون'), findsOneWidget);
     expect(find.byType(WeddingRingIcon), findsWidgets);
+
+    await tester.scrollUntilVisible(
+      find.text('المصورون المميزون'),
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(find.text('المصورون المميزون'), findsOneWidget);
 
     await tester.scrollUntilVisible(
       find.text('الأعلى تقييماً'),
