@@ -35,11 +35,17 @@ If CI fails, do not merge: fix it first.
 - **Tap Payments:** the owner should confirm marketplace eligibility with Tap.
 - **Offers/discounts:** who pays for a discount (photographer or platform) is
   a money decision; settle it with the commission before Phase 4.
-- **Hosted Supabase:** asked the owner (2026-12-04) to create a free project
-  and send the Project URL + publishable key. Until then the app runs on the
-  in-memory demo backend (code 123456). When received: add them as GitHub
-  Actions secrets for the preview build, apply migrations, and set the
-  6-digit email template (supabase/templates/otp_code.html) in the dashboard.
+- **Hosted Supabase:** project ref `nfqhwspaymzrtcpufvep`
+  (https://nfqhwspaymzrtcpufvep.supabase.co). Publishable key (public, safe
+  to ship): `sb_publishable_22BQ0e5UNTxQPOMo7A7ncQ_hLhWUzpK`. Migrations and
+  the 6-digit email template are deployed by `.github/workflows/deploy-database.yml`
+  using repository secrets SUPABASE_ACCESS_TOKEN and SUPABASE_DB_PASSWORD
+  (added by the owner; never ask for them in chat).
+- **Supabase access token expires about 2027-03-04** (created 2026-12-04,
+  90 days, project vizo only; scopes: project settings + API keys read,
+  auth config + database + database config read/write). Remind the owner
+  two weeks before to create a new one with the same scopes and replace the
+  SUPABASE_ACCESS_TOKEN secret. A scheduled reminder is set for 2027-02-18.
 - **Verification policy:** photographers are public when published unless an
   admin rejects them. Whether to require approval before going public is the
   owner's call (ask before Phase 5 admin work).
