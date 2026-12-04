@@ -6,6 +6,7 @@ import 'package:vizo_ui/vizo_ui.dart';
 
 import '../../../app/routes.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../portfolio/application/portfolio_providers.dart';
 import '../application/photographer_providers.dart';
 import 'formatting.dart';
 
@@ -53,6 +54,7 @@ class _DashboardBody extends ConsumerWidget {
     final categories = ref.watch(myCategoryIdsProvider).value ?? const <int>{};
     final areas = ref.watch(myServiceAreasProvider).value ?? const [];
     final packages = ref.watch(myPackagesProvider).value ?? const [];
+    final portfolio = ref.watch(myPortfolioProvider).value ?? const [];
 
     return ListView(
       padding: const EdgeInsetsDirectional.all(VizoSpacing.md + 4),
@@ -98,14 +100,20 @@ class _DashboardBody extends ConsumerWidget {
                 route: AppRoutes.dashboardPackages,
               ),
               const Divider(height: 1),
-              ListTile(
-                leading: const Icon(Icons.photo_library_outlined),
-                title: Text(l10n.sectionPortfolio),
-                subtitle: Text(l10n.comingSoon),
-                enabled: false,
+              _SectionTile(
+                icon: Icons.photo_library_outlined,
+                title: l10n.sectionPortfolio,
+                subtitle: l10n.countSelected(portfolio.length),
+                route: AppRoutes.dashboardPortfolio,
               ),
             ],
           ),
+        ),
+        const VizoGap(VizoSpacing.md),
+        OutlinedButton.icon(
+          onPressed: () => context.push(AppRoutes.photographer(profile.id)),
+          icon: const Icon(Icons.visibility_outlined),
+          label: Text(l10n.viewPublicProfile),
         ),
       ],
     );

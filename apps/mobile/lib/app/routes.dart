@@ -13,6 +13,10 @@ abstract final class AppRoutes {
   static const dashboardBooking = '/account/dashboard/booking';
   static const dashboardPackages = '/account/dashboard/packages';
   static const dashboardPackageEditor = '/account/dashboard/packages/edit';
+  static const dashboardPortfolio = '/account/dashboard/portfolio';
+
+  /// A photographer's public page.
+  static String photographer(String id) => '/photographer/$id';
   static const signIn = '/sign-in';
   static const verifyCode = '/sign-in/verify';
   static const onboarding = '/onboarding';

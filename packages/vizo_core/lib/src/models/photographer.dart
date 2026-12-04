@@ -251,3 +251,48 @@ String formatFilsAsAed(int fils) {
   final rest = fils % 100;
   return rest == 0 ? '$whole' : '$whole.${rest.toString().padLeft(2, '0')}';
 }
+
+/// One image in a photographer's portfolio (`public.portfolio_items`).
+/// The file lives in the `portfolio` storage bucket at [storagePath].
+class PortfolioItem {
+  const PortfolioItem({
+    required this.id,
+    required this.storagePath,
+    this.categoryId,
+    this.caption,
+    this.sortOrder = 0,
+  });
+
+  factory PortfolioItem.fromJson(Map<String, dynamic> json) => PortfolioItem(
+        id: json['id'] as String,
+        storagePath: json['storage_path'] as String,
+        categoryId: (json['category_id'] as num?)?.toInt(),
+        caption: json['caption'] as String?,
+        sortOrder: (json['sort_order'] as num?)?.toInt() ?? 0,
+      );
+
+  final String id;
+  final String storagePath;
+  final int? categoryId;
+  final String? caption;
+  final int sortOrder;
+}
+
+/// Everything a client sees on a photographer's public page.
+class PublicPhotographer {
+  const PublicPhotographer({
+    required this.profile,
+    required this.categoryIds,
+    required this.serviceAreas,
+    required this.packages,
+    required this.portfolio,
+  });
+
+  final PhotographerProfile profile;
+  final Set<int> categoryIds;
+  final List<ServiceArea> serviceAreas;
+
+  /// Active packages only.
+  final List<PhotoPackage> packages;
+  final List<PortfolioItem> portfolio;
+}
