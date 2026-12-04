@@ -23,7 +23,7 @@ class WebPreviewFrame extends StatelessWidget {
     final phoneSize = Size(_phoneWidth, height);
 
     return ColoredBox(
-      color: VizoColors.ink,
+      color: VizoColors.charcoal,
       child: Center(
         child: DecoratedBox(
           decoration: BoxDecoration(

@@ -4,24 +4,53 @@ import 'tokens.dart';
 
 /// Light and dark themes for every VIZO app.
 abstract final class VizoTheme {
-  /// [fontFamily] is left to the platform default for now (SF Arabic on iOS,
-  /// Noto Sans Arabic on Android). A bundled brand font will be added once
-  /// the brand identity is approved.
-  static ThemeData light({String? fontFamily}) =>
-      _build(Brightness.light, fontFamily);
+  static ThemeData light() => _build(_lightScheme);
 
-  static ThemeData dark({String? fontFamily}) =>
-      _build(Brightness.dark, fontFamily);
+  static ThemeData dark() => _build(_darkScheme);
 
-  static ThemeData _build(Brightness brightness, String? fontFamily) {
-    final isLight = brightness == Brightness.light;
-    final scheme = ColorScheme.fromSeed(
-      seedColor: VizoColors.ink,
-      brightness: brightness,
-      secondary: VizoColors.gold,
-      error: VizoColors.danger,
-    );
+  static final ColorScheme _lightScheme = ColorScheme.fromSeed(
+    seedColor: VizoColors.orange,
+    brightness: Brightness.light,
+    primary: VizoColors.charcoal,
+    onPrimary: Colors.white,
+    secondary: VizoColors.orange,
+    onSecondary: VizoColors.text,
+    secondaryContainer: VizoColors.peach,
+    onSecondaryContainer: VizoColors.text,
+    tertiaryContainer: VizoColors.peach,
+    onTertiaryContainer: VizoColors.text,
+    surface: VizoColors.cream,
+    onSurface: VizoColors.text,
+    onSurfaceVariant: VizoColors.textMuted,
+    surfaceContainerLowest: VizoColors.surface,
+    surfaceContainerLow: VizoColors.surface,
+    outline: VizoColors.textMuted,
+    outlineVariant: VizoColors.border,
+    error: VizoColors.danger,
+  );
 
+  static final ColorScheme _darkScheme = ColorScheme.fromSeed(
+    seedColor: VizoColors.orange,
+    brightness: Brightness.dark,
+    primary: VizoColors.orange,
+    onPrimary: VizoColors.text,
+    secondary: VizoColors.orange,
+    onSecondary: VizoColors.text,
+    secondaryContainer: const Color(0xFF4A3020),
+    onSecondaryContainer: VizoColors.nightText,
+    tertiaryContainer: const Color(0xFF4A3020),
+    onTertiaryContainer: VizoColors.nightText,
+    surface: VizoColors.nightBackground,
+    onSurface: VizoColors.nightText,
+    onSurfaceVariant: VizoColors.nightTextMuted,
+    surfaceContainerLowest: VizoColors.nightSurface,
+    surfaceContainerLow: VizoColors.nightSurface,
+    outline: VizoColors.nightTextMuted,
+    outlineVariant: VizoColors.nightBorder,
+    error: const Color(0xFFF2B8B5),
+  );
+
+  static ThemeData _build(ColorScheme scheme) {
     final rounded = RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(VizoRadii.md),
     );
@@ -29,11 +58,11 @@ abstract final class VizoTheme {
     return ThemeData(
       useMaterial3: true,
       colorScheme: scheme,
-      fontFamily: fontFamily,
-      scaffoldBackgroundColor: isLight ? VizoColors.sand : VizoColors.night,
+      fontFamily: VizoTypography.fontFamily,
+      scaffoldBackgroundColor: scheme.surface,
       appBarTheme: AppBarTheme(
         centerTitle: false,
-        backgroundColor: isLight ? VizoColors.sand : VizoColors.night,
+        backgroundColor: scheme.surface,
         foregroundColor: scheme.onSurface,
         elevation: 0,
         scrolledUnderElevation: 0,
@@ -44,34 +73,56 @@ abstract final class VizoTheme {
         color: scheme.surfaceContainerLowest,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(VizoRadii.lg),
+          side: BorderSide(color: scheme.outlineVariant),
         ),
       ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
           minimumSize: const Size.fromHeight(52),
           shape: rounded,
+          textStyle: const TextStyle(fontWeight: FontWeight.w600),
         ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
           minimumSize: const Size.fromHeight(52),
           shape: rounded,
+          side: BorderSide(color: scheme.outlineVariant),
+        ),
+      ),
+      segmentedButtonTheme: SegmentedButtonThemeData(
+        style: SegmentedButton.styleFrom(
+          selectedBackgroundColor: scheme.secondaryContainer,
+          selectedForegroundColor: scheme.onSecondaryContainer,
+          side: BorderSide(color: scheme.outlineVariant),
         ),
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: scheme.surfaceContainerLowest,
         contentPadding: const EdgeInsetsDirectional.symmetric(
-          horizontal: VizoSpacing.md,
+          horizontal: VizoSpacing.md + 2,
           vertical: VizoSpacing.sm,
         ),
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(VizoRadii.md),
+          borderRadius: BorderRadius.circular(VizoRadii.pill),
+          borderSide: BorderSide(color: scheme.outlineVariant),
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(VizoRadii.pill),
+          borderSide: BorderSide(color: scheme.outlineVariant),
         ),
       ),
       navigationBarTheme: NavigationBarThemeData(
         backgroundColor: scheme.surfaceContainerLowest,
         indicatorColor: scheme.secondaryContainer,
+        surfaceTintColor: Colors.transparent,
+      ),
+      snackBarTheme: SnackBarThemeData(
+        behavior: SnackBarBehavior.floating,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(VizoRadii.md),
+        ),
       ),
     );
   }

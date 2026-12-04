@@ -1,57 +1,99 @@
 {
   "@@locale": "ar",
-
   "appTitle": "VIZO",
-  "@appTitle": { "description": "App name. Not translated." },
-
+  "@appTitle": {
+    "description": "App name. Not translated."
+  },
   "navHome": "الرئيسية",
-  "@navHome": { "description": "Bottom navigation: home tab" },
+  "@navHome": {
+    "description": "Bottom navigation: home tab"
+  },
   "navSearch": "البحث",
-  "@navSearch": { "description": "Bottom navigation: search tab" },
+  "@navSearch": {
+    "description": "Bottom navigation: search tab"
+  },
   "navBookings": "حجوزاتي",
-  "@navBookings": { "description": "Bottom navigation: the user's bookings" },
+  "@navBookings": {
+    "description": "Bottom navigation: the user's bookings"
+  },
   "navAccount": "حسابي",
-  "@navAccount": { "description": "Bottom navigation: account tab" },
-
-  "homeGreeting": "أهلاً بك في VIZO",
-  "@homeGreeting": { "description": "Home screen headline" },
-  "homeSubtitle": "اكتشف أفضل المصورين في الإمارات واحجز جلستك بسهولة",
-  "@homeSubtitle": { "description": "Home screen sub-headline" },
+  "@navAccount": {
+    "description": "Bottom navigation: account tab"
+  },
+  "homeGreeting": "وش تبي تصوّر اليوم؟",
+  "@homeGreeting": {
+    "description": "Home screen headline"
+  },
+  "homeSubtitle": "احجز أفضل المصورين في الإمارات بسهولة",
+  "@homeSubtitle": {
+    "description": "Home screen sub-headline"
+  },
+  "searchHint": "ابحث عن مصور أو فئة",
+  "@searchHint": {
+    "description": "Placeholder of the search box on the home screen"
+  },
   "homeCategoriesTitle": "الفئات",
-  "@homeCategoriesTitle": { "description": "Heading above the category grid" },
+  "@homeCategoriesTitle": {
+    "description": "Heading above the category grid"
+  },
   "categoriesLoadError": "تعذّر تحميل الفئات. حاول مرة أخرى.",
-  "@categoriesLoadError": { "description": "Shown when categories fail to load" },
+  "@categoriesLoadError": {
+    "description": "Shown when categories fail to load"
+  },
   "retry": "إعادة المحاولة",
-  "@retry": { "description": "Retry button" },
-
+  "@retry": {
+    "description": "Retry button"
+  },
   "comingSoon": "قريباً",
-  "@comingSoon": { "description": "Label for features not built yet" },
+  "@comingSoon": {
+    "description": "Label for features not built yet"
+  },
   "searchComingSoonMessage": "ستتمكن قريباً من البحث عن المصورين حسب الفئة والسعر والإمارة.",
-  "@searchComingSoonMessage": { "description": "Placeholder on the search tab" },
-
+  "@searchComingSoonMessage": {
+    "description": "Placeholder on the search tab"
+  },
   "bookingsEmptyTitle": "لا توجد حجوزات بعد",
-  "@bookingsEmptyTitle": { "description": "Empty bookings list title" },
+  "@bookingsEmptyTitle": {
+    "description": "Empty bookings list title"
+  },
   "bookingsEmptyMessage": "ستظهر هنا جلسات التصوير التي تحجزها.",
-  "@bookingsEmptyMessage": { "description": "Empty bookings list message" },
-
+  "@bookingsEmptyMessage": {
+    "description": "Empty bookings list message"
+  },
   "accountSignInTitle": "سجّل دخولك",
-  "@accountSignInTitle": { "description": "Account tab title when signed out" },
+  "@accountSignInTitle": {
+    "description": "Account tab title when signed out"
+  },
   "accountSignInMessage": "تسجيل الدخول وإنشاء الحسابات قادم في المرحلة التالية.",
-  "@accountSignInMessage": { "description": "Account tab placeholder" },
-
+  "@accountSignInMessage": {
+    "description": "Account tab placeholder"
+  },
   "settingsTitle": "الإعدادات",
-  "@settingsTitle": { "description": "Settings screen title" },
+  "@settingsTitle": {
+    "description": "Settings screen title"
+  },
   "settingsLanguage": "اللغة",
-  "@settingsLanguage": { "description": "Language section heading" },
+  "@settingsLanguage": {
+    "description": "Language section heading"
+  },
   "settingsAppearance": "المظهر",
-  "@settingsAppearance": { "description": "Theme section heading" },
+  "@settingsAppearance": {
+    "description": "Theme section heading"
+  },
   "themeSystem": "تلقائي",
-  "@themeSystem": { "description": "Follow the device theme" },
+  "@themeSystem": {
+    "description": "Follow the device theme"
+  },
   "themeLight": "فاتح",
-  "@themeLight": { "description": "Light theme" },
+  "@themeLight": {
+    "description": "Light theme"
+  },
   "themeDark": "داكن",
-  "@themeDark": { "description": "Dark theme" },
-
+  "@themeDark": {
+    "description": "Dark theme"
+  },
   "devBackendOffline": "وضع التطوير: التطبيق غير متصل بـ Supabase، وتُعرض بيانات تجريبية.",
-  "@devBackendOffline": { "description": "Developer banner when no backend settings were provided" }
+  "@devBackendOffline": {
+    "description": "Developer banner when no backend settings were provided"
+  }
 }

@@ -10,3 +10,4 @@ export 'src/theme.dart';
 export 'src/tokens.dart';
 export 'src/widgets/vizo_empty_state.dart';
 export 'src/widgets/vizo_gap.dart';
+export 'src/widgets/vizo_logo.dart';
