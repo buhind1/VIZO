@@ -1,0 +1,80 @@
+name: Deploy database
+
+# Applies new migrations in supabase/migrations to the hosted Supabase
+# project and keeps the sign-in email settings in sync.
+#
+# Needs two repository secrets (Settings → Secrets and variables → Actions):
+#   SUPABASE_ACCESS_TOKEN  — personal access token from supabase.com/dashboard/account/tokens
+#   SUPABASE_DB_PASSWORD   — the project's database password
+# Without them the job is skipped (no failure).
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'supabase/**'
+      - '.github/workflows/deploy-database.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-database
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Migrate hosted database
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+      PROJECT_REF: nfqhwspaymzrtcpufvep
+      SITE_URL: https://buhind1.github.io/VIZO/
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Check secrets
+        id: check
+        run: |
+          if [ -z "$SUPABASE_ACCESS_TOKEN" ] || [ -z "$SUPABASE_DB_PASSWORD" ]; then
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::SUPABASE_ACCESS_TOKEN / SUPABASE_DB_PASSWORD not set; skipping deploy."
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: supabase/setup-cli@v1
+        if: steps.check.outputs.ready == 'true'
+        with:
+          version: latest
+
+      - name: Link project
+        if: steps.check.outputs.ready == 'true'
+        run: supabase link --project-ref "$PROJECT_REF" --password "$SUPABASE_DB_PASSWORD"
+
+      - name: Apply migrations
+        if: steps.check.outputs.ready == 'true'
+        run: supabase db push --password "$SUPABASE_DB_PASSWORD"
+
+      - name: Configure sign-in emails (6-digit code)
+        if: steps.check.outputs.ready == 'true'
+        run: |
+          subject='رمز الدخول إلى VIZO | Your VIZO code'
+          jq -n \
+            --rawfile tpl supabase/templates/otp_code.html \
+            --arg subject "$subject" \
+            --arg site "$SITE_URL" \
+            '{
+              site_url: $site,
+              mailer_otp_length: 6,
+              mailer_otp_exp: 3600,
+              mailer_subjects_magic_link: $subject,
+              mailer_templates_magic_link_content: $tpl,
+              mailer_subjects_confirmation: $subject,
+              mailer_templates_confirmation_content: $tpl
+            }' > auth-config.json
+          curl -sS --fail-with-body -X PATCH \
+            "https://api.supabase.com/v1/projects/$PROJECT_REF/config/auth" \
+            -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" \
+            -H "Content-Type: application/json" \
+            --data @auth-config.json -o /dev/null
+          echo "Auth email settings updated."
