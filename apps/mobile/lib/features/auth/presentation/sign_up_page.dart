@@ -46,10 +46,14 @@ class _SignUpPageState extends ConsumerState<SignUpPage> {
 
     setState(() => _busy = true);
     try {
-      await ref
+      final needsCode = await ref
           .read(authRepositoryProvider)
           .signUp(email: _email.text, password: _password.text);
       if (!mounted) return;
+      if (!needsCode) {
+        await goAfterSignIn(context, ref);
+        return;
+      }
       context.push(
         '${AppRoutes.verifyCode}?email=${Uri.encodeQueryComponent(normalizeEmail(_email.text))}',
       );

@@ -32,8 +32,10 @@ abstract interface class AuthRepository {
   /// Emits the current user immediately, then every change.
   Stream<AppUser?> authStateChanges();
 
-  /// Creates the account and emails a 6-digit confirmation code.
-  Future<void> signUp({required String email, required String password});
+  /// Creates the account. Returns true when a 6-digit confirmation code was
+  /// emailed, or false when the account is ready and already signed in
+  /// (email confirmation switched off in Supabase).
+  Future<bool> signUp({required String email, required String password});
   Future<void> confirmSignUp({required String email, required String code});
   Future<void> resendSignUpCode(String email);
 
@@ -102,13 +104,14 @@ class SupabaseAuthRepository implements AuthRepository, ProfileRepository {
   }
 
   @override
-  Future<void> signUp({required String email, required String password}) {
+  Future<bool> signUp({required String email, required String password}) async {
     _checkEmail(email);
     if (!isValidPassword(password)) {
       throw const AuthFailure(AuthFailureKind.weakPassword);
     }
-    return _guard(() => _client.auth
+    final response = await _guard(() => _client.auth
         .signUp(email: normalizeEmail(email), password: password));
+    return response.session == null;
   }
 
   @override

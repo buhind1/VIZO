@@ -65,7 +65,7 @@ class DemoBackend
   }
 
   @override
-  Future<void> signUp({required String email, required String password}) async {
+  Future<bool> signUp({required String email, required String password}) async {
     if (!isValidEmail(email)) {
       throw const AuthFailure(AuthFailureKind.invalidEmail);
     }
@@ -77,6 +77,7 @@ class DemoBackend
       throw const AuthFailure(AuthFailureKind.emailInUse);
     }
     _passwords[key] = password;
+    return true;
   }
 
   @override
