@@ -72,7 +72,7 @@ jobs:
             echo "::error::Could not connect to the database pooler. Check SUPABASE_DB_PASSWORD."
             exit 1
           fi
-          supabase db push --db-url "$url"
+          supabase db push --db-url "$url" --yes
 
       - name: Configure sign-in emails (6-digit code)
         if: steps.check.outputs.ready == 'true'
