@@ -66,4 +66,23 @@ void main() {
     await storage.remove('locale');
     expect(storage.getString('locale'), isNull);
   });
+
+  test('UserProfile reads profiles rows and knows when onboarding is due',
+      () {
+    final profile = UserProfile.fromJson(const {
+      'id': 'u1',
+      'role': 'client',
+      'full_name': null,
+      'locale': 'ar',
+    });
+    expect(profile.role, UserRole.client);
+    expect(profile.needsOnboarding, isTrue);
+
+    final named = profile.copyWith(
+      fullName: 'مريم',
+      role: UserRole.photographer,
+    );
+    expect(named.needsOnboarding, isFalse);
+    expect(named.isPhotographer, isTrue);
+  });
 }

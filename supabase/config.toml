@@ -38,3 +38,14 @@ enable_signup = true
 [auth.email]
 enable_signup = true
 enable_confirmations = true
+# Sign-in uses a 6-digit code typed into the app (no links).
+otp_length = 6
+otp_expiry = 3600
+
+[auth.email.template.magic_link]
+subject = "رمز الدخول إلى VIZO | Your VIZO code"
+content_path = "./supabase/templates/otp_code.html"
+
+[auth.email.template.confirmation]
+subject = "رمز الدخول إلى VIZO | Your VIZO code"
+content_path = "./supabase/templates/otp_code.html"
