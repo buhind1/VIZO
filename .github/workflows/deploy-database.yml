@@ -47,13 +47,23 @@ jobs:
         with:
           version: latest
 
-      - name: Link project
+      - name: Apply migrations (via the IPv4 session pooler)
         if: steps.check.outputs.ready == 'true'
-        run: supabase link --project-ref "$PROJECT_REF"
-
-      - name: Apply migrations
-        if: steps.check.outputs.ready == 'true'
-        run: supabase db push --remote --password "$SUPABASE_DB_PASSWORD"
+        # GitHub runners have no IPv6, and the direct database host is IPv6
+        # only, so connect through the pooler in session mode (port 5432).
+        run: |
+          curl -sS --fail-with-body \
+            "https://api.supabase.com/v1/projects/$PROJECT_REF/config/database/pooler" \
+            -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" > pooler.json
+          template=$(jq -r '[.[] | select(.connection_string != null)][0].connection_string' pooler.json)
+          if [ -z "$template" ] || [ "$template" = "null" ]; then
+            echo "::error::Could not read the pooler connection string"; exit 1
+          fi
+          encoded=$(jq -rn --arg p "$SUPABASE_DB_PASSWORD" '$p|@uri')
+          url=$(printf '%s' "$template" | sed -E "s/\[YOUR-PASSWORD\]/${encoded//&/\\&}/; s/:6543\//:5432\//")
+          echo "::add-mask::$url"
+          echo "Pooler host: $(printf '%s' "$template" | sed -E 's#.*@([^:/]+).*#\1#')"
+          supabase db push --db-url "$url"
 
       - name: Configure sign-in emails (6-digit code)
         if: steps.check.outputs.ready == 'true'
