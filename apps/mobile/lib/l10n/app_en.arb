@@ -1,34 +1,27 @@
 {
   "@@locale": "en",
-
   "appTitle": "VIZO",
-
   "navHome": "Home",
   "navSearch": "Search",
   "navBookings": "Bookings",
   "navAccount": "Account",
-
-  "homeGreeting": "Welcome to VIZO",
-  "homeSubtitle": "Discover the UAE's best photographers and book your session with ease",
+  "homeGreeting": "What would you like to shoot today?",
+  "homeSubtitle": "Book the UAE's best photographers with ease",
+  "searchHint": "Search photographers or categories",
   "homeCategoriesTitle": "Categories",
   "categoriesLoadError": "Couldn't load categories. Please try again.",
   "retry": "Retry",
-
   "comingSoon": "Coming soon",
   "searchComingSoonMessage": "Soon you'll be able to search photographers by category, price and emirate.",
-
   "bookingsEmptyTitle": "No bookings yet",
   "bookingsEmptyMessage": "The photo sessions you book will appear here.",
-
   "accountSignInTitle": "Sign in",
   "accountSignInMessage": "Sign-in and account creation are coming in the next phase.",
-
   "settingsTitle": "Settings",
   "settingsLanguage": "Language",
   "settingsAppearance": "Appearance",
   "themeSystem": "Automatic",
   "themeLight": "Light",
   "themeDark": "Dark",
-
   "devBackendOffline": "Development mode: not connected to Supabase, showing sample data."
 }

@@ -54,6 +54,7 @@ Inside each app, code is organised **feature-first**:
 | Payment gateway | Tap Payments recommended (UAE Central Bank licence, marketplace split payments and payouts). PayTabs is the fallback. Payment code sits behind an interface so the provider can be swapped. **Action:** confirm marketplace eligibility with Tap sales. |
 | Commission | **Deferred.** The system will support a configurable default rate plus per-photographer overrides, snapshotted on each booking. The rate must be decided **before Phase 4 (payments)**. |
 | Admin dashboard | Flutter Web in this repository, sharing `vizo_core` and `vizo_ui`. |
+| Visual identity | **Warm direction, palette C9**: charcoal `#2B2B2E` + orange `#FF8A3D` on warm off-white `#FAF7F2`; Alexandria typeface (Arabic + Latin, bundled); logo "viz" + sun-and-lens "o"; generous rounded corners. Tokens live in `packages/vizo_ui`. Explorations: https://claude.ai/artifact/VYoqe1XLaJo1vJW8FK57kA |
 | Coverage | All seven emirates at launch. Photographers choose which emirates they serve, with an optional travel fee per emirate. |
 
 ## Booking conflicts

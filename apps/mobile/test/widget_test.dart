@@ -33,7 +33,7 @@ void main() {
 
     expect(_directionOf(tester, HomePage), TextDirection.rtl);
     expect(find.text('الرئيسية'), findsOneWidget);
-    expect(find.text('أهلاً بك في VIZO'), findsOneWidget);
+    expect(find.text('وش تبي تصوّر اليوم؟'), findsOneWidget);
     expect(find.text('أعراس'), findsOneWidget);
     expect(find.text('مناسبات'), findsOneWidget);
   });
@@ -66,7 +66,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(_directionOf(tester, HomePage), TextDirection.ltr);
-    expect(find.text('Welcome to VIZO'), findsOneWidget);
+    expect(find.text('What would you like to shoot today?'), findsOneWidget);
     expect(find.text('Weddings'), findsOneWidget);
   });
 

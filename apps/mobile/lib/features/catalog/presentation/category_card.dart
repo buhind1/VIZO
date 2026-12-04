@@ -23,6 +23,7 @@ class CategoryCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
     final languageCode = Localizations.localeOf(context).languageCode;
 
     return Card(
@@ -35,14 +36,24 @@ class CategoryCard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Icon(
-                categoryIcon(category.icon),
-                color: theme.colorScheme.secondary,
-                size: 32,
+              DecoratedBox(
+                decoration: BoxDecoration(
+                  color: scheme.secondaryContainer,
+                  shape: BoxShape.circle,
+                ),
+                child: Padding(
+                  padding: const EdgeInsetsDirectional.all(10),
+                  child: Icon(
+                    categoryIcon(category.icon),
+                    color: scheme.onSecondaryContainer,
+                    size: 24,
+                  ),
+                ),
               ),
               Text(
                 category.name.resolve(languageCode),
-                style: theme.textTheme.titleMedium,
+                style: theme.textTheme.titleSmall
+                    ?.copyWith(fontWeight: FontWeight.w600),
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
               ),

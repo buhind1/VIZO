@@ -10,30 +10,30 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description" content="VIZO — احجز أفضل المصورين في الإمارات">
-  <meta name="theme-color" content="#14213D">
+  <meta name="theme-color" content="#2B2B2E">
 
   <!-- Opens full-screen like an app when added to the iPhone home screen. -->
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="VIZO">
-  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="manifest" href="manifest.json">
   <title>VIZO</title>
 
   <style>
-    html, body { margin: 0; height: 100%; background: #14213D; }
+    html, body { margin: 0; height: 100%; background: #2B2B2E; }
     #splash {
       position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
-      color: #C9A227; font: 700 34px/1 -apple-system, "SF Pro Display", "Segoe UI", sans-serif;
-      letter-spacing: 2px;
+      gap: 3px; direction: ltr; color: #FAF7F2;
+      font: 700 40px/1 -apple-system, "SF Pro Display", "Segoe UI", sans-serif;
     }
   </style>
 </head>
 <body>
-  <div id="splash">VIZO</div>
+  <div id="splash" aria-label="VIZO">viz<svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#FF8A3D"/><circle cx="32" cy="32" r="14" fill="#2B2B2E"/><circle cx="32" cy="32" r="6" fill="#FAF7F2"/></svg></div>
   <script>
     // Remove the splash as soon as Flutter draws its first frame.
     window.addEventListener('flutter-first-frame', function () {
