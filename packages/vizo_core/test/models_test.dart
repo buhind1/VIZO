@@ -85,4 +85,57 @@ void main() {
     expect(named.needsOnboarding, isFalse);
     expect(named.isPhotographer, isTrue);
   });
+
+  group('money', () {
+    test('parses AED amounts, including Arabic digits', () {
+      expect(parseAedToFils('450'), 45000);
+      expect(parseAedToFils('450.5'), 45050);
+      expect(parseAedToFils('١٢٠'), 12000);
+      expect(parseAedToFils('1,200'), 120000);
+      expect(parseAedToFils('abc'), isNull);
+      expect(parseAedToFils('-5'), isNull);
+    });
+
+    test('formats fils as AED', () {
+      expect(formatFilsAsAed(45000), '450');
+      expect(formatFilsAsAed(45050), '450.50');
+    });
+  });
+
+  test('a profile can go public only with categories, areas and a package',
+      () {
+    expect(
+      missingForPublish(
+        categoryCount: 0,
+        serviceAreaCount: 1,
+        activePackageCount: 0,
+      ),
+      {PublishRequirement.categories, PublishRequirement.activePackage},
+    );
+    expect(
+      missingForPublish(
+        categoryCount: 2,
+        serviceAreaCount: 1,
+        activePackageCount: 1,
+      ),
+      isEmpty,
+    );
+  });
+
+  test('PhotographerProfile round-trips the editable columns', () {
+    final profile = PhotographerProfile.fromJson(const {
+      'id': 'p1',
+      'display_name': 'استوديو',
+      'booking_mode': 'instant',
+      'buffer_minutes': 45,
+      'verification': 'verified',
+      'rating_avg': 4.8,
+    });
+    expect(profile.bookingMode, BookingMode.instant);
+    expect(profile.verification, VerificationStatus.verified);
+    final json = profile.copyWith(bio: '  ').toUpdateJson();
+    expect(json['bio'], isNull);
+    expect(json['booking_mode'], 'instant');
+    expect(json.containsKey('verification'), isFalse);
+  });
 }

@@ -6,6 +6,13 @@ abstract final class AppRoutes {
   static const settings = '/account/settings';
   static const notifications = '/notifications';
   static const editProfile = '/account/edit';
+  static const dashboard = '/account/dashboard';
+  static const dashboardProfile = '/account/dashboard/profile';
+  static const dashboardCategories = '/account/dashboard/categories';
+  static const dashboardAreas = '/account/dashboard/areas';
+  static const dashboardBooking = '/account/dashboard/booking';
+  static const dashboardPackages = '/account/dashboard/packages';
+  static const dashboardPackageEditor = '/account/dashboard/packages/edit';
   static const signIn = '/sign-in';
   static const verifyCode = '/sign-in/verify';
   static const onboarding = '/onboarding';
