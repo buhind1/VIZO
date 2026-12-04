@@ -188,10 +188,6 @@
   "@signInHeadline": {
     "description": "Sign-in headline"
   },
-  "signInSubtitle": "اكتب بريدك الإلكتروني وبنرسل لك رمز دخول. ما تحتاج كلمة سر.",
-  "@signInSubtitle": {
-    "description": "Sign-in explanation"
-  },
   "emailLabel": "البريد الإلكتروني",
   "@emailLabel": {
     "description": "Email field label"
@@ -200,11 +196,11 @@
   "@sendCode": {
     "description": "Button: send sign-in code"
   },
-  "verifyTitle": "أدخل الرمز",
+  "verifyTitle": "تأكيد الإيميل",
   "@verifyTitle": {
     "description": "Code screen title"
   },
-  "verifySubtitle": "أرسلنا رمزاً من 6 أرقام إلى {email}",
+  "verifySubtitle": "أرسلنا رمزاً من 6 أرقام إلى {email} لتأكيد حسابك",
   "@verifySubtitle": {
     "description": "Code screen explanation",
     "placeholders": {
@@ -755,5 +751,111 @@
   "photographerNotFound": "هذا المصور غير متاح حالياً",
   "@photographerNotFound": {
     "description": "Portfolio / public photographer page"
+  },
+  "passwordLabel": "كلمة السر",
+  "@passwordLabel": {
+    "description": "Sign-in"
+  },
+  "newPasswordLabel": "كلمة السر الجديدة",
+  "@newPasswordLabel": {
+    "description": "Sign-in"
+  },
+  "showPassword": "إظهار كلمة السر",
+  "@showPassword": {
+    "description": "Sign-in"
+  },
+  "hidePassword": "إخفاء كلمة السر",
+  "@hidePassword": {
+    "description": "Sign-in"
+  },
+  "forgotPassword": "نسيت كلمة السر؟",
+  "@forgotPassword": {
+    "description": "Sign-in"
+  },
+  "signInButton": "تسجيل الدخول",
+  "@signInButton": {
+    "description": "Sign-in"
+  },
+  "createAccount": "إنشاء حساب",
+  "@createAccount": {
+    "description": "Sign-in"
+  },
+  "noAccountQuestion": "ما عندك حساب؟",
+  "@noAccountQuestion": {
+    "description": "Sign-in"
+  },
+  "haveAccountQuestion": "عندك حساب؟",
+  "@haveAccountQuestion": {
+    "description": "Sign-in"
+  },
+  "signUpHeadline": "أنشئ حسابك في VIZO",
+  "@signUpHeadline": {
+    "description": "Sign-in"
+  },
+  "passwordRule": "{min} أحرف على الأقل",
+  "@passwordRule": {
+    "description": "Sign-in",
+    "placeholders": {
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "orDivider": "أو",
+  "@orDivider": {
+    "description": "Sign-in"
+  },
+  "continueWithApple": "المتابعة باستخدام Apple",
+  "@continueWithApple": {
+    "description": "Sign-in"
+  },
+  "continueWithGoogle": "المتابعة باستخدام Google",
+  "@continueWithGoogle": {
+    "description": "Sign-in"
+  },
+  "providerComingSoon": "هذه الطريقة بتتوفر قريباً، استخدم الإيميل حالياً",
+  "@providerComingSoon": {
+    "description": "Sign-in"
+  },
+  "errorWeakPassword": "كلمة السر لازم تكون 8 أحرف على الأقل",
+  "@errorWeakPassword": {
+    "description": "Sign-in"
+  },
+  "errorInvalidCredentials": "الإيميل أو كلمة السر غير صحيحة",
+  "@errorInvalidCredentials": {
+    "description": "Sign-in"
+  },
+  "errorEmailNotConfirmed": "أكّد إيميلك أولاً، أرسلنا لك رمزاً جديداً",
+  "@errorEmailNotConfirmed": {
+    "description": "Sign-in"
+  },
+  "errorEmailInUse": "هذا الإيميل مسجّل من قبل، سجّل دخولك",
+  "@errorEmailInUse": {
+    "description": "Sign-in"
+  },
+  "forgotPasswordTitle": "استعادة كلمة السر",
+  "@forgotPasswordTitle": {
+    "description": "Sign-in"
+  },
+  "forgotPasswordHelp": "اكتب إيميلك وبنرسل لك رمزاً من 6 أرقام لتغيير كلمة السر.",
+  "@forgotPasswordHelp": {
+    "description": "Sign-in"
+  },
+  "resetCodeSent": "أرسلنا رمزاً إلى {email}. اكتبه واختر كلمة سر جديدة.",
+  "@resetCodeSent": {
+    "description": "Sign-in",
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "saveNewPassword": "حفظ كلمة السر والدخول",
+  "@saveNewPassword": {
+    "description": "Sign-in"
+  },
+  "finishAccount": "أكمل حسابك",
+  "@finishAccount": {
+    "description": "Sign-in"
   }
 }

@@ -1,15 +1,13 @@
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:vizo_core/vizo_core.dart';
-import 'package:vizo_mobile/app/app.dart';
-import 'package:vizo_mobile/core/providers.dart';
 import 'package:vizo_mobile/features/auth/data/demo_backend.dart';
 import 'package:vizo_mobile/features/photographer_public/presentation/public_photographer_page.dart';
 import 'package:vizo_mobile/features/portfolio/application/portfolio_providers.dart';
 import 'package:vizo_mobile/features/portfolio/data/portfolio_repository.dart';
 import 'package:vizo_mobile/features/portfolio/presentation/portfolio_manager_page.dart';
+
+import 'helpers.dart';
 
 class _FakePicker implements ImagePickerService {
   int requestedLimit = 0;
@@ -24,21 +22,6 @@ class _FakePicker implements ImagePickerService {
   }
 }
 
-Widget _app(_FakePicker picker) => ProviderScope(
-      overrides: [
-        appConfigProvider.overrideWithValue(
-          const AppConfig(
-            environment: AppEnvironment.dev,
-            supabaseUrl: '',
-            supabasePublishableKey: '',
-          ),
-        ),
-        settingsStorageProvider.overrideWithValue(InMemorySettingsStorage()),
-        imagePickerProvider.overrideWithValue(picker),
-      ],
-      child: const VizoApp(),
-    );
-
 void main() {
   testWidgets(
       'a photographer uploads work and sees their public page like a client',
@@ -48,24 +31,17 @@ void main() {
     addTearDown(tester.view.reset);
     final picker = _FakePicker();
 
-    await tester.pumpWidget(_app(picker));
+    await tester.pumpWidget(
+      demoApp(overrides: [imagePickerProvider.overrideWithValue(picker)]),
+    );
     await tester.pumpAndSettle();
 
-    // Sign up as a photographer.
-    await tester.tap(find.text('حسابي'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('تسجيل الدخول أو إنشاء حساب'));
-    await tester.pumpAndSettle();
-    await tester.enterText(find.byType(TextField), 'lens@example.com');
-    await tester.tap(find.text('أرسل الرمز'));
-    await tester.pumpAndSettle();
-    await tester.enterText(find.byType(TextField), '123456');
-    await tester.tap(find.text('تأكيد'));
-    await tester.pumpAndSettle();
-    await tester.enterText(find.byType(TextField), 'عدسة نورة');
-    await tester.tap(find.text('أنا مصور'));
-    await tester.tap(find.text('متابعة'));
-    await tester.pumpAndSettle();
+    await signUp(
+      tester,
+      email: 'lens@example.com',
+      name: 'عدسة نورة',
+      photographer: true,
+    );
     await tester.tap(find.text('لوحة المصور'));
     await tester.pumpAndSettle();
 

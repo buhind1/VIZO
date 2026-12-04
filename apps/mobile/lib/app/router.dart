@@ -4,8 +4,10 @@ import 'package:vizo_core/vizo_core.dart';
 
 import '../features/account/presentation/account_page.dart';
 import '../features/account/presentation/edit_profile_page.dart';
+import '../features/auth/presentation/forgot_password_page.dart';
 import '../features/auth/presentation/onboarding_page.dart';
 import '../features/auth/presentation/sign_in_page.dart';
+import '../features/auth/presentation/sign_up_page.dart';
 import '../features/auth/presentation/verify_code_page.dart';
 import '../features/bookings/presentation/bookings_page.dart';
 import '../features/home/presentation/home_page.dart';
@@ -139,6 +141,14 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (context, state) => PublicPhotographerPage(
           photographerId: state.pathParameters['id']!,
         ),
+      ),
+      GoRoute(
+        path: AppRoutes.signUp,
+        builder: (context, state) => const SignUpPage(),
+      ),
+      GoRoute(
+        path: AppRoutes.forgotPassword,
+        builder: (context, state) => const ForgotPasswordPage(),
       ),
       GoRoute(
         path: AppRoutes.onboarding,

@@ -1,43 +1,17 @@
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:vizo_core/vizo_core.dart';
-import 'package:vizo_mobile/app/app.dart';
-import 'package:vizo_mobile/core/providers.dart';
 import 'package:vizo_mobile/features/photographer/presentation/dashboard_page.dart';
 import 'package:vizo_mobile/features/photographer/presentation/packages_pages.dart';
 
-Widget _app() => ProviderScope(
-      overrides: [
-        appConfigProvider.overrideWithValue(
-          const AppConfig(
-            environment: AppEnvironment.dev,
-            supabaseUrl: '',
-            supabasePublishableKey: '',
-          ),
-        ),
-        settingsStorageProvider.overrideWithValue(InMemorySettingsStorage()),
-      ],
-      child: const VizoApp(),
-    );
+import 'helpers.dart';
 
-Future<void> _signUpAsPhotographer(WidgetTester tester) async {
-  await tester.tap(find.text('حسابي'));
-  await tester.pumpAndSettle();
-  await tester.tap(find.text('تسجيل الدخول أو إنشاء حساب'));
-  await tester.pumpAndSettle();
-  await tester.enterText(find.byType(TextField), 'studio@example.com');
-  await tester.tap(find.text('أرسل الرمز'));
-  await tester.pumpAndSettle();
-  await tester.enterText(find.byType(TextField), '123456');
-  await tester.tap(find.text('تأكيد'));
-  await tester.pumpAndSettle();
-  await tester.enterText(find.byType(TextField), 'استوديو لمعة');
-  await tester.tap(find.text('أنا مصور'));
-  await tester.tap(find.text('متابعة'));
-  await tester.pumpAndSettle();
-}
+Future<void> _signUpAsPhotographer(WidgetTester tester) => signUp(
+      tester,
+      email: 'studio@example.com',
+      name: 'استوديو لمعة',
+      photographer: true,
+    );
 
 Future<void> _tapField(WidgetTester tester, String label, String text) =>
     tester.enterText(find.widgetWithText(TextField, label), text);
@@ -57,7 +31,7 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
 
-    await tester.pumpWidget(_app());
+    await tester.pumpWidget(demoApp());
     await tester.pumpAndSettle();
     await _signUpAsPhotographer(tester);
 
@@ -140,7 +114,7 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
 
-    await tester.pumpWidget(_app());
+    await tester.pumpWidget(demoApp());
     await tester.pumpAndSettle();
     await _signUpAsPhotographer(tester);
     await tester.tap(find.text('لوحة المصور'));

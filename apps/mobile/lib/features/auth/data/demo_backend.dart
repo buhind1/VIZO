@@ -34,7 +34,10 @@ class DemoBackend
   final _imageBytes = <String, PickedImage>{};
 
   AppUser? _current;
-  String? _pendingEmail;
+
+  /// Passwords and confirmation state, by email.
+  final _passwords = <String, String>{};
+  final _confirmed = <String>{};
 
   AppUser? get currentUser => _current;
 
@@ -49,30 +52,94 @@ class DemoBackend
     yield* _changes.stream;
   }
 
-  @override
-  Future<void> sendEmailCode(String email) async {
-    if (!isValidEmail(email)) {
-      throw const AuthFailure(AuthFailureKind.invalidEmail);
-    }
-    _pendingEmail = normalizeEmail(email);
+  void _signInAs(String email, {String? fullName}) {
+    final id = _idsByEmail.putIfAbsent(
+      email,
+      () => 'demo-user-${_idsByEmail.length + 1}',
+    );
+    _profiles.putIfAbsent(
+      id,
+      () => UserProfile(id: id, role: UserRole.client, fullName: fullName),
+    );
+    _emit(AppUser(id: id, email: email));
   }
 
   @override
-  Future<void> verifyEmailCode({
+  Future<void> signUp({required String email, required String password}) async {
+    if (!isValidEmail(email)) {
+      throw const AuthFailure(AuthFailureKind.invalidEmail);
+    }
+    if (!isValidPassword(password)) {
+      throw const AuthFailure(AuthFailureKind.weakPassword);
+    }
+    final key = normalizeEmail(email);
+    if (_confirmed.contains(key)) {
+      throw const AuthFailure(AuthFailureKind.emailInUse);
+    }
+    _passwords[key] = password;
+  }
+
+  @override
+  Future<void> confirmSignUp({
     required String email,
     required String code,
   }) async {
-    final normalized = normalizeEmail(email);
-    if (code.trim() != demoCode || normalized != _pendingEmail) {
+    final key = normalizeEmail(email);
+    if (code.trim() != demoCode || !_passwords.containsKey(key)) {
       throw const AuthFailure(AuthFailureKind.invalidCode);
     }
-    final id = _idsByEmail.putIfAbsent(
-      normalized,
-      () => 'demo-user-${_idsByEmail.length + 1}',
-    );
-    _profiles.putIfAbsent(id, () => UserProfile(id: id, role: UserRole.client));
-    _pendingEmail = null;
-    _emit(AppUser(id: id, email: normalized));
+    _confirmed.add(key);
+    _signInAs(key);
+  }
+
+  @override
+  Future<void> resendSignUpCode(String email) async {}
+
+  @override
+  Future<void> signIn({required String email, required String password}) async {
+    if (!isValidEmail(email)) {
+      throw const AuthFailure(AuthFailureKind.invalidEmail);
+    }
+    final key = normalizeEmail(email);
+    if (_passwords[key] != password) {
+      throw const AuthFailure(AuthFailureKind.invalidCredentials);
+    }
+    if (!_confirmed.contains(key)) {
+      throw const AuthFailure(AuthFailureKind.emailNotConfirmed);
+    }
+    _signInAs(key);
+  }
+
+  @override
+  Future<void> sendPasswordResetCode(String email) async {
+    if (!isValidEmail(email)) {
+      throw const AuthFailure(AuthFailureKind.invalidEmail);
+    }
+  }
+
+  @override
+  Future<void> resetPassword({
+    required String email,
+    required String code,
+    required String newPassword,
+  }) async {
+    if (!isValidPassword(newPassword)) {
+      throw const AuthFailure(AuthFailureKind.weakPassword);
+    }
+    final key = normalizeEmail(email);
+    if (code.trim() != demoCode || !_confirmed.contains(key)) {
+      throw const AuthFailure(AuthFailureKind.invalidCode);
+    }
+    _passwords[key] = newPassword;
+    _signInAs(key);
+  }
+
+  /// In the demo, Apple/Google sign in as a sample account at once.
+  @override
+  Future<void> signInWith(SocialProvider provider) async {
+    final email = '${provider.name}.user@demo.vizo';
+    _confirmed.add(email);
+    _signInAs(email, fullName: provider == SocialProvider.apple ? 'Apple User' : 'Google User');
   }
 
   @override
@@ -88,6 +155,11 @@ class DemoBackend
     _areas.remove(user.id);
     _packages.remove(user.id);
     _portfolio.remove(user.id);
+    final email = user.email;
+    if (email != null) {
+      _passwords.remove(email);
+      _confirmed.remove(email);
+    }
     _idsByEmail.removeWhere((_, id) => id == user.id);
     _emit(null);
   }

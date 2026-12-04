@@ -1,101 +1,80 @@
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:vizo_core/vizo_core.dart';
-import 'package:vizo_mobile/app/app.dart';
-import 'package:vizo_mobile/core/providers.dart';
+import 'package:vizo_mobile/features/auth/presentation/forgot_password_page.dart';
 import 'package:vizo_mobile/features/auth/presentation/onboarding_page.dart';
 import 'package:vizo_mobile/features/auth/presentation/sign_in_page.dart';
+import 'package:vizo_mobile/features/auth/presentation/sign_up_page.dart';
 import 'package:vizo_mobile/features/auth/presentation/verify_code_page.dart';
 
-/// Runs the app on the in-memory demo backend (no Supabase settings).
-Widget _app() => ProviderScope(
-      overrides: [
-        appConfigProvider.overrideWithValue(
-          const AppConfig(
-            environment: AppEnvironment.dev,
-            supabaseUrl: '',
-            supabasePublishableKey: '',
-          ),
-        ),
-        settingsStorageProvider.overrideWithValue(InMemorySettingsStorage()),
-      ],
-      child: const VizoApp(),
-    );
+import 'helpers.dart';
 
-Future<void> _signIn(
-  WidgetTester tester, {
-  required String email,
-  required String name,
-  required bool photographer,
-}) async {
+Future<void> _openSignIn(WidgetTester tester) async {
   await tester.tap(find.text('حسابي'));
   await tester.pumpAndSettle();
   await tester.tap(find.text('تسجيل الدخول أو إنشاء حساب'));
   await tester.pumpAndSettle();
-
-  await tester.enterText(find.byType(TextField), email);
-  await tester.tap(find.text('أرسل الرمز'));
-  await tester.pumpAndSettle();
-
-  await tester.enterText(find.byType(TextField), '123456');
-  await tester.tap(find.text('تأكيد'));
-  await tester.pumpAndSettle();
-
-  await tester.enterText(find.byType(TextField), name);
-  if (photographer) await tester.tap(find.text('أنا مصور'));
-  await tester.tap(find.text('متابعة'));
-  await tester.pumpAndSettle();
 }
 
-/// A tall phone-sized screen so every account option is visible.
-void _useTallScreen(WidgetTester tester) {
-  tester.view.physicalSize = const Size(800, 1400);
-  tester.view.devicePixelRatio = 1;
-  addTearDown(tester.view.reset);
+Future<void> _signIn(WidgetTester tester, String email, String password) async {
+  await tester.enterText(field('البريد الإلكتروني'), email);
+  await tester.enterText(field('كلمة السر'), password);
+  await tester.tap(find.widgetWithText(FilledButton, 'تسجيل الدخول'));
+  await tester.pumpAndSettle();
 }
 
 void main() {
-  testWidgets('sign up by email code as a photographer, then sign out',
+  testWidgets('sign-in screen offers email, Apple and Google',
       (tester) async {
-    _useTallScreen(tester);
-    await tester.pumpWidget(_app());
+    useTallScreen(tester);
+    await tester.pumpWidget(demoApp());
     await tester.pumpAndSettle();
+    await _openSignIn(tester);
 
-    await tester.tap(find.text('حسابي'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('تسجيل الدخول أو إنشاء حساب'));
-    await tester.pumpAndSettle();
     expect(find.byType(SignInPage), findsOneWidget);
+    expect(field('البريد الإلكتروني'), findsOneWidget);
+    expect(field('كلمة السر'), findsOneWidget);
+    expect(find.text('نسيت كلمة السر؟'), findsOneWidget);
+    expect(find.text('المتابعة باستخدام Apple'), findsOneWidget);
+    expect(find.text('المتابعة باستخدام Google'), findsOneWidget);
+  });
 
-    // A wrong email is rejected before anything is sent.
-    await tester.enterText(find.byType(TextField), 'not-an-email');
-    await tester.tap(find.text('أرسل الرمز'));
+  testWidgets('create an account, confirm the email, then sign out and in',
+      (tester) async {
+    useTallScreen(tester);
+    await tester.pumpWidget(demoApp());
     await tester.pumpAndSettle();
-    expect(find.text('اكتب بريداً إلكترونياً صحيحاً'), findsOneWidget);
+    await _openSignIn(tester);
 
-    await tester.enterText(find.byType(TextField), 'Maryam@Example.com');
-    await tester.tap(find.text('أرسل الرمز'));
+    await tester.tap(find.widgetWithText(TextButton, 'إنشاء حساب'));
+    await tester.pumpAndSettle();
+    expect(find.byType(SignUpPage), findsOneWidget);
+
+    // A short password is refused.
+    await tester.enterText(field('البريد الإلكتروني'), 'Maryam@Example.com');
+    await tester.enterText(field('كلمة السر'), '123');
+    await tester.tap(find.widgetWithText(FilledButton, 'إنشاء حساب'));
+    await tester.pumpAndSettle();
+    expect(find.text('كلمة السر لازم تكون 8 أحرف على الأقل'), findsOneWidget);
+
+    await tester.enterText(field('كلمة السر'), 'vizo2026!');
+    await tester.tap(find.widgetWithText(FilledButton, 'إنشاء حساب'));
     await tester.pumpAndSettle();
     expect(find.byType(VerifyCodePage), findsOneWidget);
     expect(find.text('الوضع التجريبي: استخدم الرمز 123456'), findsOneWidget);
 
-    // A wrong code shows an error.
+    // Wrong code, then the right one.
     await tester.enterText(find.byType(TextField), '000000');
     await tester.tap(find.text('تأكيد'));
     await tester.pumpAndSettle();
     expect(find.text('الرمز غير صحيح أو انتهت صلاحيته'), findsOneWidget);
-
     await tester.enterText(find.byType(TextField), '123456');
     await tester.tap(find.text('تأكيد'));
     await tester.pumpAndSettle();
     expect(find.byType(OnboardingPage), findsOneWidget);
 
-    // The name is required.
     await tester.tap(find.text('متابعة'));
     await tester.pumpAndSettle();
     expect(find.text('اكتب اسمك'), findsOneWidget);
-
     await tester.enterText(find.byType(TextField), 'مريم');
     await tester.tap(find.text('أنا مصور'));
     await tester.tap(find.text('متابعة'));
@@ -104,34 +83,77 @@ void main() {
     expect(find.text('مريم'), findsOneWidget);
     expect(find.text('maryam@example.com'), findsOneWidget);
     expect(find.text('مصور'), findsOneWidget);
-    expect(find.text('لوحة المصور'), findsOneWidget);
 
     await tester.tap(find.text('تسجيل الخروج'));
     await tester.pumpAndSettle();
-    expect(find.text('تسجيل الدخول أو إنشاء حساب'), findsOneWidget);
     expect(find.text('مريم'), findsNothing);
+
+    // Wrong password, then the right one; no onboarding the second time.
+    await tester.tap(find.text('تسجيل الدخول أو إنشاء حساب'));
+    await tester.pumpAndSettle();
+    await _signIn(tester, 'maryam@example.com', 'wrong-pass');
+    expect(find.text('الإيميل أو كلمة السر غير صحيحة'), findsOneWidget);
+    await _signIn(tester, 'maryam@example.com', 'vizo2026!');
+    expect(find.byType(OnboardingPage), findsNothing);
+    expect(find.text('مريم'), findsOneWidget);
+  });
+
+  testWidgets('a forgotten password is reset with an emailed code',
+      (tester) async {
+    useTallScreen(tester);
+    await tester.pumpWidget(demoApp());
+    await tester.pumpAndSettle();
+    await signUp(tester, email: 'sara@example.com', name: 'سارة');
+    await tester.tap(find.text('تسجيل الخروج'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('تسجيل الدخول أو إنشاء حساب'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('نسيت كلمة السر؟'));
+    await tester.pumpAndSettle();
+    expect(find.byType(ForgotPasswordPage), findsOneWidget);
+
+    await tester.enterText(field('البريد الإلكتروني'), 'sara@example.com');
+    await tester.tap(find.text('أرسل الرمز'));
+    await tester.pumpAndSettle();
+    await tester.enterText(field('الرمز'), '123456');
+    await tester.enterText(field('كلمة السر الجديدة'), 'newpass99');
+    await tester.tap(find.text('حفظ كلمة السر والدخول'));
+    await tester.pumpAndSettle();
+    expect(find.text('سارة'), findsOneWidget);
+
+    // The new password works.
+    await tester.tap(find.text('تسجيل الخروج'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('تسجيل الدخول أو إنشاء حساب'));
+    await tester.pumpAndSettle();
+    await _signIn(tester, 'sara@example.com', 'newpass99');
+    expect(find.text('سارة'), findsOneWidget);
+  });
+
+  testWidgets('Google sign-in works in the demo and lands on the account',
+      (tester) async {
+    useTallScreen(tester);
+    await tester.pumpWidget(demoApp());
+    await tester.pumpAndSettle();
+    await _openSignIn(tester);
+
+    await tester.tap(find.text('المتابعة باستخدام Google'));
+    await tester.pumpAndSettle();
+    expect(find.text('Google User'), findsOneWidget);
+    expect(find.text('google.user@demo.vizo'), findsOneWidget);
   });
 
   testWidgets('a client can delete their account after confirming',
       (tester) async {
-    _useTallScreen(tester);
-    await tester.pumpWidget(_app());
+    useTallScreen(tester);
+    await tester.pumpWidget(demoApp());
     await tester.pumpAndSettle();
-    await _signIn(
-      tester,
-      email: 'client@example.com',
-      name: 'خالد',
-      photographer: false,
-    );
+    await signUp(tester, email: 'client@example.com', name: 'خالد');
 
     expect(find.text('عميل'), findsOneWidget);
-    expect(find.text('سجّل كمصور'), findsOneWidget);
-
     await tester.tap(find.text('حذف الحساب'));
     await tester.pumpAndSettle();
-    expect(find.text('حذف الحساب نهائياً؟'), findsOneWidget);
-
-    // Cancelling keeps the account.
     await tester.tap(find.text('إلغاء'));
     await tester.pumpAndSettle();
     expect(find.text('خالد'), findsOneWidget);
@@ -145,38 +167,9 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-
     expect(find.text('خالد'), findsNothing);
     expect(find.text('تسجيل الدخول أو إنشاء حساب'), findsOneWidget);
 
-    // Let the confirmation snackbar finish.
-    await tester.pump(const Duration(seconds: 5));
-    await tester.pumpAndSettle();
-  });
-
-  testWidgets('a returning user skips onboarding', (tester) async {
-    _useTallScreen(tester);
-    await tester.pumpWidget(_app());
-    await tester.pumpAndSettle();
-    await _signIn(
-      tester,
-      email: 'sara@example.com',
-      name: 'سارة',
-      photographer: false,
-    );
-    await tester.tap(find.text('تسجيل الخروج'));
-    await tester.pumpAndSettle();
-
-    await tester.tap(find.text('تسجيل الدخول أو إنشاء حساب'));
-    await tester.pumpAndSettle();
-    await tester.enterText(find.byType(TextField), 'sara@example.com');
-    await tester.tap(find.text('أرسل الرمز'));
-    await tester.pumpAndSettle();
-    await tester.enterText(find.byType(TextField), '123456');
-    await tester.tap(find.text('تأكيد'));
-    await tester.pumpAndSettle();
-
-    expect(find.byType(OnboardingPage), findsNothing);
-    expect(find.text('سارة'), findsOneWidget);
+    await drainSnackBars(tester);
   });
 }

@@ -138,4 +138,9 @@ void main() {
     expect(json['booking_mode'], 'instant');
     expect(json.containsKey('verification'), isFalse);
   });
+
+  test('social providers are read from a comma-separated list', () {
+    expect(AppConfig.parseProviders(''), isEmpty);
+    expect(AppConfig.parseProviders('Google, apple,'), {'google', 'apple'});
+  });
 }

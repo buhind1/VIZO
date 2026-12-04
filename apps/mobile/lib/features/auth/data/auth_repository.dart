@@ -1,8 +1,19 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:vizo_core/vizo_core.dart';
 
 /// Why an auth action failed, in terms the UI can explain.
-enum AuthFailureKind { invalidEmail, invalidCode, tooManyRequests, unknown }
+enum AuthFailureKind {
+  invalidEmail,
+  weakPassword,
+  invalidCredentials,
+  emailNotConfirmed,
+  emailInUse,
+  invalidCode,
+  tooManyRequests,
+  providerNotReady,
+  unknown,
+}
 
 class AuthFailure implements Exception {
   const AuthFailure(this.kind);
@@ -13,13 +24,32 @@ class AuthFailure implements Exception {
   String toString() => 'AuthFailure($kind)';
 }
 
-/// Sign-in with a one-time code sent by email.
+enum SocialProvider { apple, google }
+
+/// Email + password accounts (with a 6-digit code to confirm the email and
+/// to reset a forgotten password), plus Apple and Google sign-in.
 abstract interface class AuthRepository {
   /// Emits the current user immediately, then every change.
   Stream<AppUser?> authStateChanges();
 
-  Future<void> sendEmailCode(String email);
-  Future<void> verifyEmailCode({required String email, required String code});
+  /// Creates the account and emails a 6-digit confirmation code.
+  Future<void> signUp({required String email, required String password});
+  Future<void> confirmSignUp({required String email, required String code});
+  Future<void> resendSignUpCode(String email);
+
+  Future<void> signIn({required String email, required String password});
+
+  /// Emails a 6-digit code for choosing a new password.
+  Future<void> sendPasswordResetCode(String email);
+
+  /// Checks the code, sets the new password and signs the user in.
+  Future<void> resetPassword({
+    required String email,
+    required String code,
+    required String newPassword,
+  });
+
+  Future<void> signInWith(SocialProvider provider);
   Future<void> signOut();
 
   /// Permanently deletes the signed-in account and its data.
@@ -39,6 +69,11 @@ String normalizeEmail(String email) => email.trim().toLowerCase();
 
 bool isValidEmail(String email) => _emailPattern.hasMatch(email.trim());
 
+/// At least 8 characters.
+const minPasswordLength = 8;
+
+bool isValidPassword(String password) => password.length >= minPasswordLength;
+
 // -----------------------------------------------------------------------------
 // Supabase
 // -----------------------------------------------------------------------------
@@ -48,6 +83,9 @@ class SupabaseAuthRepository implements AuthRepository, ProfileRepository {
 
   final SupabaseClient _client;
 
+  /// Deep link the app opens after Apple/Google sign-in on a phone.
+  static const mobileRedirect = 'ae.vizo.app://login-callback';
+
   AppUser? _toAppUser(User? user) =>
       user == null ? null : AppUser(id: user.id, email: user.email);
 
@@ -55,36 +93,92 @@ class SupabaseAuthRepository implements AuthRepository, ProfileRepository {
   Stream<AppUser?> authStateChanges() =>
       _client.auth.onAuthStateChange.map((s) => _toAppUser(s.session?.user));
 
-  @override
-  Future<void> sendEmailCode(String email) async {
-    if (!isValidEmail(email)) {
-      throw const AuthFailure(AuthFailureKind.invalidEmail);
-    }
+  Future<T> _guard<T>(Future<T> Function() action, {AuthFailureKind? fallback}) async {
     try {
-      await _client.auth.signInWithOtp(email: normalizeEmail(email));
+      return await action();
     } on AuthException catch (e) {
-      throw AuthFailure(_kindFor(e));
+      throw AuthFailure(_kindFor(e, fallback: fallback));
     }
   }
 
   @override
-  Future<void> verifyEmailCode({
+  Future<void> signUp({required String email, required String password}) {
+    _checkEmail(email);
+    if (!isValidPassword(password)) {
+      throw const AuthFailure(AuthFailureKind.weakPassword);
+    }
+    return _guard(() => _client.auth
+        .signUp(email: normalizeEmail(email), password: password));
+  }
+
+  @override
+  Future<void> confirmSignUp({required String email, required String code}) =>
+      _guard(
+        () => _client.auth.verifyOTP(
+          email: normalizeEmail(email),
+          token: code.trim(),
+          type: OtpType.email,
+        ),
+        fallback: AuthFailureKind.invalidCode,
+      );
+
+  @override
+  Future<void> resendSignUpCode(String email) => _guard(
+        () => _client.auth
+            .resend(type: OtpType.signup, email: normalizeEmail(email)),
+      );
+
+  @override
+  Future<void> signIn({required String email, required String password}) {
+    _checkEmail(email);
+    return _guard(
+      () => _client.auth.signInWithPassword(
+        email: normalizeEmail(email),
+        password: password,
+      ),
+      fallback: AuthFailureKind.invalidCredentials,
+    );
+  }
+
+  @override
+  Future<void> sendPasswordResetCode(String email) {
+    _checkEmail(email);
+    return _guard(
+      () => _client.auth.resetPasswordForEmail(normalizeEmail(email)),
+    );
+  }
+
+  @override
+  Future<void> resetPassword({
     required String email,
     required String code,
+    required String newPassword,
   }) async {
-    try {
-      await _client.auth.verifyOTP(
+    if (!isValidPassword(newPassword)) {
+      throw const AuthFailure(AuthFailureKind.weakPassword);
+    }
+    await _guard(
+      () => _client.auth.verifyOTP(
         email: normalizeEmail(email),
         token: code.trim(),
-        type: OtpType.email,
-      );
-    } on AuthException catch (e) {
-      final kind = _kindFor(e);
-      throw AuthFailure(
-        kind == AuthFailureKind.unknown ? AuthFailureKind.invalidCode : kind,
-      );
-    }
+        type: OtpType.recovery,
+      ),
+      fallback: AuthFailureKind.invalidCode,
+    );
+    await _guard(
+      () => _client.auth.updateUser(UserAttributes(password: newPassword)),
+    );
   }
+
+  @override
+  Future<void> signInWith(SocialProvider provider) => _guard(
+        () => _client.auth.signInWithOAuth(
+          provider == SocialProvider.apple
+              ? OAuthProvider.apple
+              : OAuthProvider.google,
+          redirectTo: kIsWeb ? Uri.base.removeFragment().toString() : mobileRedirect,
+        ),
+      );
 
   @override
   Future<void> signOut() => _client.auth.signOut();
@@ -128,12 +222,41 @@ class SupabaseAuthRepository implements AuthRepository, ProfileRepository {
         params: {'p_display_name': displayName.trim()},
       );
 
-  static AuthFailureKind _kindFor(AuthException e) {
-    if (e.statusCode == '429') return AuthFailureKind.tooManyRequests;
-    final message = e.message.toLowerCase();
-    if (message.contains('expired') || message.contains('invalid')) {
-      return AuthFailureKind.invalidCode;
+  static void _checkEmail(String email) {
+    if (!isValidEmail(email)) {
+      throw const AuthFailure(AuthFailureKind.invalidEmail);
     }
-    return AuthFailureKind.unknown;
+  }
+
+  static AuthFailureKind _kindFor(AuthException e, {AuthFailureKind? fallback}) {
+    final code = e.code ?? '';
+    final message = e.message.toLowerCase();
+    if (e.statusCode == '429' || code.startsWith('over_')) {
+      return AuthFailureKind.tooManyRequests;
+    }
+    switch (code) {
+      case 'invalid_credentials':
+        return AuthFailureKind.invalidCredentials;
+      case 'email_not_confirmed':
+        return AuthFailureKind.emailNotConfirmed;
+      case 'user_already_exists':
+      case 'email_exists':
+        return AuthFailureKind.emailInUse;
+      case 'weak_password':
+        return AuthFailureKind.weakPassword;
+      case 'email_address_invalid':
+        return AuthFailureKind.invalidEmail;
+      case 'otp_expired':
+        return AuthFailureKind.invalidCode;
+      case 'provider_disabled':
+      case 'validation_failed':
+        if (message.contains('provider')) {
+          return AuthFailureKind.providerNotReady;
+        }
+    }
+    if (message.contains('provider') && message.contains('not enabled')) {
+      return AuthFailureKind.providerNotReady;
+    }
+    return fallback ?? AuthFailureKind.unknown;
   }
 }

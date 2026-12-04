@@ -26,6 +26,14 @@ class AccountPage extends ConsumerWidget {
             const _SignedOutCard()
           else
             _ProfileHeader(user: user, profile: profile),
+          if (user != null && (profile?.needsOnboarding ?? false)) ...[
+            const VizoGap(VizoSpacing.md),
+            FilledButton.icon(
+              onPressed: () => context.push(AppRoutes.onboarding),
+              icon: const Icon(Icons.how_to_reg_outlined),
+              label: Text(l10n.finishAccount),
+            ),
+          ],
           const VizoGap(VizoSpacing.md),
           Card(
             clipBehavior: Clip.antiAlias,

@@ -1,16 +1,15 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:vizo_ui/vizo_ui.dart';
 
-import '../../../app/routes.dart';
 import '../../../l10n/app_localizations.dart';
 import '../application/auth_providers.dart';
 import '../data/demo_backend.dart';
 import 'auth_messages.dart';
+import 'auth_widgets.dart';
 
-/// Step 2 of sign-in: the 6-digit code from the email.
+/// The 6-digit code that confirms a new account's email address.
 class VerifyCodePage extends ConsumerStatefulWidget {
   const VerifyCodePage({required this.email, super.key});
 
@@ -40,16 +39,8 @@ class _VerifyCodePageState extends ConsumerState<VerifyCodePage> {
     try {
       await ref
           .read(authRepositoryProvider)
-          .verifyEmailCode(email: widget.email, code: _code.text);
-      final profile =
-          await ref.read(profileRepositoryProvider).fetchMyProfile();
-      ref.invalidate(myProfileProvider);
-      if (!mounted) return;
-      context.go(
-        profile == null || profile.needsOnboarding
-            ? AppRoutes.onboarding
-            : AppRoutes.account,
-      );
+          .confirmSignUp(email: widget.email, code: _code.text);
+      if (mounted) await goAfterSignIn(context, ref);
     } catch (e) {
       if (mounted) setState(() => _error = authErrorMessage(l10n, e));
     } finally {
@@ -61,7 +52,7 @@ class _VerifyCodePageState extends ConsumerState<VerifyCodePage> {
     final l10n = AppLocalizations.of(context);
     final messenger = ScaffoldMessenger.of(context);
     try {
-      await ref.read(authRepositoryProvider).sendEmailCode(widget.email);
+      await ref.read(authRepositoryProvider).resendSignUpCode(widget.email);
       messenger.showSnackBar(SnackBar(content: Text(l10n.codeResent)));
     } catch (e) {
       messenger.showSnackBar(
@@ -87,48 +78,82 @@ class _VerifyCodePageState extends ConsumerState<VerifyCodePage> {
           ),
           if (isDemo) ...[
             const VizoGap(VizoSpacing.sm),
-            DecoratedBox(
-              decoration: BoxDecoration(
-                color: theme.colorScheme.secondaryContainer,
-                borderRadius: BorderRadius.circular(VizoRadii.md),
-              ),
-              child: Padding(
-                padding: const EdgeInsetsDirectional.all(VizoSpacing.sm),
-                child: Text(l10n.demoCodeHint(DemoBackend.demoCode)),
-              ),
-            ),
+            DemoHint(text: l10n.demoCodeHint(DemoBackend.demoCode)),
           ],
           const VizoGap(VizoSpacing.lg),
-          TextField(
+          CodeField(
             controller: _code,
-            keyboardType: TextInputType.number,
-            textDirection: TextDirection.ltr,
-            textAlign: TextAlign.center,
-            autofillHints: const [AutofillHints.oneTimeCode],
-            inputFormatters: [
-              FilteringTextInputFormatter.digitsOnly,
-              LengthLimitingTextInputFormatter(6),
-            ],
-            style: theme.textTheme.headlineSmall?.copyWith(letterSpacing: 8),
+            errorText: _error,
             onSubmitted: (_) => _busy ? null : _verify(),
-            decoration: InputDecoration(
-              labelText: l10n.codeLabel,
-              errorText: _error,
-            ),
           ),
           const VizoGap(VizoSpacing.lg),
-          FilledButton(
-            onPressed: _busy ? null : _verify,
-            child: _busy
-                ? const SizedBox.square(
-                    dimension: 22,
-                    child: CircularProgressIndicator(strokeWidth: 2.5),
-                  )
-                : Text(l10n.verifyButton),
+          BusyButton(
+            label: l10n.verifyButton,
+            busy: _busy,
+            onPressed: _verify,
           ),
           const VizoGap(VizoSpacing.sm),
           TextButton(onPressed: _resend, child: Text(l10n.resendCode)),
         ],
+      ),
+    );
+  }
+}
+
+/// Shown only in demo mode, with the code that always works.
+class DemoHint extends StatelessWidget {
+  const DemoHint({required this.text, super.key});
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: Theme.of(context).colorScheme.secondaryContainer,
+        borderRadius: BorderRadius.circular(VizoRadii.md),
+      ),
+      child: Padding(
+        padding: const EdgeInsetsDirectional.all(VizoSpacing.sm),
+        child: Text(text),
+      ),
+    );
+  }
+}
+
+/// A 6-digit code field.
+class CodeField extends StatelessWidget {
+  const CodeField({
+    required this.controller,
+    this.errorText,
+    this.onSubmitted,
+    super.key,
+  });
+
+  final TextEditingController controller;
+  final String? errorText;
+  final ValueChanged<String>? onSubmitted;
+
+  @override
+  Widget build(BuildContext context) {
+    return TextField(
+      controller: controller,
+      keyboardType: TextInputType.number,
+      textDirection: TextDirection.ltr,
+      textAlign: TextAlign.center,
+      autofillHints: const [AutofillHints.oneTimeCode],
+      inputFormatters: [
+        FilteringTextInputFormatter.digitsOnly,
+        LengthLimitingTextInputFormatter(6),
+      ],
+      style: Theme.of(context)
+          .textTheme
+          .headlineSmall
+          ?.copyWith(letterSpacing: 8),
+      onSubmitted: onSubmitted,
+      decoration: InputDecoration(
+        labelText: AppLocalizations.of(context).codeLabel,
+        errorText: errorText,
       ),
     );
   }
