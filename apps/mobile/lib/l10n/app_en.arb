@@ -576,5 +576,52 @@
   "holidaySelected": "Day off",
   "@holidaySelected": {
     "description": "Advanced booking settings and holidays"
+  },
+  "ratingLabel": "Rating",
+  "@ratingLabel": {
+    "description": "Public photographer page"
+  },
+  "linkCopiedGeneric": "Link copied",
+  "@linkCopiedGeneric": {
+    "description": "Public photographer page"
+  },
+  "confirmWithin": "Confirms within {time}",
+  "@confirmWithin": {
+    "description": "Public photographer page",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "instantConfirmPublic": "Instant confirmation",
+  "@instantConfirmPublic": {
+    "description": "Public photographer page"
+  },
+  "coversAreas": "Covers: {areas}",
+  "@coversAreas": {
+    "description": "Public photographer page",
+    "placeholders": {
+      "areas": {
+        "type": "String"
+      }
+    }
+  },
+  "shootsCategories": "Shoots: {categories}",
+  "@shootsCategories": {
+    "description": "Public photographer page",
+    "placeholders": {
+      "categories": {
+        "type": "String"
+      }
+    }
+  },
+  "noWorkYet": "No work added yet",
+  "@noWorkYet": {
+    "description": "Public photographer page"
+  },
+  "noPackagesYet": "No packages yet",
+  "@noPackagesYet": {
+    "description": "Public photographer page"
   }
 }

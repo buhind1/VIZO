@@ -1328,5 +1328,52 @@
   "holidaySelected": "يوم إجازة",
   "@holidaySelected": {
     "description": "Advanced booking settings and holidays"
+  },
+  "ratingLabel": "التقييم",
+  "@ratingLabel": {
+    "description": "Public photographer page"
+  },
+  "linkCopiedGeneric": "تم نسخ الرابط",
+  "@linkCopiedGeneric": {
+    "description": "Public photographer page"
+  },
+  "confirmWithin": "يؤكّد الحجز خلال {time}",
+  "@confirmWithin": {
+    "description": "Public photographer page",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "instantConfirmPublic": "تأكيد فوري للحجز",
+  "@instantConfirmPublic": {
+    "description": "Public photographer page"
+  },
+  "coversAreas": "يغطي: {areas}",
+  "@coversAreas": {
+    "description": "Public photographer page",
+    "placeholders": {
+      "areas": {
+        "type": "String"
+      }
+    }
+  },
+  "shootsCategories": "يصوّر: {categories}",
+  "@shootsCategories": {
+    "description": "Public photographer page",
+    "placeholders": {
+      "categories": {
+        "type": "String"
+      }
+    }
+  },
+  "noWorkYet": "لم يُضف المصوّر أعمالاً بعد",
+  "@noWorkYet": {
+    "description": "Public photographer page"
+  },
+  "noPackagesYet": "لا توجد باقات بعد",
+  "@noPackagesYet": {
+    "description": "Public photographer page"
   }
 }
