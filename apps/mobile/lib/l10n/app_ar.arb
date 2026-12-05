@@ -8,7 +8,7 @@
   "@navHome": {
     "description": "Bottom navigation: home tab"
   },
-  "navExplore": "الاكسبلور",
+  "navExplore": "استكشف",
   "@navExplore": {
     "description": "Bottom navigation: explore photographers' work"
   },
@@ -20,7 +20,7 @@
   "@navAccount": {
     "description": "Bottom navigation: account tab"
   },
-  "homeGreeting": "وش تبي تصوّر اليوم؟",
+  "homeGreeting": "ماذا تريد أن تصوّر اليوم؟",
   "@homeGreeting": {
     "description": "Home screen headline"
   },
@@ -196,7 +196,7 @@
   "@sendCode": {
     "description": "Button: send sign-in code"
   },
-  "verifyTitle": "تأكيد الإيميل",
+  "verifyTitle": "تأكيد البريد الإلكتروني",
   "@verifyTitle": {
     "description": "Code screen title"
   },
@@ -221,7 +221,7 @@
   "@resendCode": {
     "description": "Button: resend code"
   },
-  "codeResent": "أرسلنا لك رمزاً جديداً",
+  "codeResent": "أرسلنا إليك رمزاً جديداً",
   "@codeResent": {
     "description": "Snackbar after resending"
   },
@@ -246,7 +246,7 @@
   "@errorTooManyRequests": {
     "description": "Rate limited"
   },
-  "errorGeneric": "صار خطأ، حاول مرة أخرى",
+  "errorGeneric": "حدث خطأ، حاول مرة أخرى",
   "@errorGeneric": {
     "description": "Generic error"
   },
@@ -258,7 +258,7 @@
   "@nameLabel": {
     "description": "Name field"
   },
-  "roleQuestion": "كيف بتستخدم VIZO؟",
+  "roleQuestion": "كيف ستستخدم VIZO؟",
   "@roleQuestion": {
     "description": "Role question"
   },
@@ -330,7 +330,7 @@
   "@becomePhotographer": {
     "description": "Become a photographer"
   },
-  "nowPhotographer": "صار حسابك حساب مصور",
+  "nowPhotographer": "أصبح حسابك حساب مصوّر",
   "@nowPhotographer": {
     "description": "Confirmation after becoming a photographer"
   },
@@ -346,7 +346,7 @@
   "@deleteAccountTitle": {
     "description": "Delete dialog title"
   },
-  "deleteAccountMessage": "بينحذف حسابك وكل بياناتك، ومنها ملفك كمصور وباقاتك وأعمالك. ما تقدر تتراجع بعدها.",
+  "deleteAccountMessage": "سيُحذف حسابك وجميع بياناتك، ومنها ملفك المهني وباقاتك وأعمالك، ولا يمكن التراجع عن ذلك.",
   "@deleteAccountMessage": {
     "description": "Delete dialog message"
   },
@@ -366,7 +366,7 @@
   "@dashboardHidden": {
     "description": "Photographer dashboard"
   },
-  "publishMissingTitle": "قبل ما يظهر ملفك للعملاء، أضف:",
+  "publishMissingTitle": "قبل أن يظهر ملفك للعملاء، أضف:",
   "@publishMissingTitle": {
     "description": "Photographer dashboard"
   },
@@ -447,11 +447,11 @@
   "@errorExperience": {
     "description": "Photographer dashboard"
   },
-  "categoriesHelp": "اختر الفئات التي تصوّرها، وبيظهر ملفك للعملاء في هذه الفئات.",
+  "categoriesHelp": "اختر الفئات التي تصوّرها، وسيظهر ملفك للعملاء ضمنها.",
   "@categoriesHelp": {
     "description": "Photographer dashboard"
   },
-  "areasHelp": "اختر الإمارات التي تصوّر فيها، وحدد رسوم التنقل لكل إمارة إذا تبي.",
+  "areasHelp": "اختر الإمارات التي تصوّر فيها، وحدّد رسوم التنقل لكل إمارة عند الحاجة.",
   "@areasHelp": {
     "description": "Photographer dashboard"
   },
@@ -459,7 +459,7 @@
   "@travelFeeLabel": {
     "description": "Photographer dashboard"
   },
-  "travelFeeHint": "اتركها فاضية إذا بدون رسوم",
+  "travelFeeHint": "اتركه فارغاً إذا لم تكن هناك رسوم",
   "@travelFeeHint": {
     "description": "Photographer dashboard"
   },
@@ -475,11 +475,11 @@
   "@bookingModeRequest": {
     "description": "Photographer dashboard"
   },
-  "bookingModeInstantBody": "يتأكد الحجز مباشرة بعد ما يدفع العميل.",
+  "bookingModeInstantBody": "يُؤكَّد الحجز مباشرةً بعد أن يدفع العميل.",
   "@bookingModeInstantBody": {
     "description": "Photographer dashboard"
   },
-  "bookingModeRequestBody": "تراجع كل طلب وتقبله أو ترفضه، ويُخصم المبلغ من العميل عند قبولك فقط.",
+  "bookingModeRequestBody": "تراجع كل طلب فتقبله أو ترفضه، ولا يُخصم المبلغ من العميل إلا عند قبولك.",
   "@bookingModeRequestBody": {
     "description": "Photographer dashboard"
   },
@@ -491,7 +491,7 @@
   "@minNoticeLabel": {
     "description": "Photographer dashboard"
   },
-  "maxAdvanceLabel": "أبعد موعد يقدر العميل يحجزه",
+  "maxAdvanceLabel": "أبعد موعد يمكن للعميل حجزه",
   "@maxAdvanceLabel": {
     "description": "Photographer dashboard"
   },
@@ -499,11 +499,11 @@
   "@bufferLabel": {
     "description": "Photographer dashboard"
   },
-  "noMinimum": "بدون حد",
+  "noMinimum": "دون حد",
   "@noMinimum": {
     "description": "Photographer dashboard"
   },
-  "none": "بدون",
+  "none": "لا يوجد",
   "@none": {
     "description": "Photographer dashboard"
   },
@@ -577,7 +577,7 @@
       }
     }
   },
-  "packagesEmpty": "ما عندك باقات بعد",
+  "packagesEmpty": "لا توجد لديك باقات بعد",
   "@packagesEmpty": {
     "description": "Photographer dashboard"
   },
@@ -617,7 +617,7 @@
   "@packageDeliveryLabel": {
     "description": "Photographer dashboard"
   },
-  "packageDescriptionLabel": "وش تشمل الباقة؟",
+  "packageDescriptionLabel": "ماذا تشمل الباقة؟",
   "@packageDescriptionLabel": {
     "description": "Photographer dashboard"
   },
@@ -633,7 +633,7 @@
   "@deletePackage": {
     "description": "Photographer dashboard"
   },
-  "deletePackageConfirm": "تبي تحذف هذه الباقة؟",
+  "deletePackageConfirm": "هل تريد حذف هذه الباقة؟",
   "@deletePackageConfirm": {
     "description": "Photographer dashboard"
   },
@@ -649,11 +649,11 @@
   "@errorPrice": {
     "description": "Photographer dashboard"
   },
-  "portfolioEmpty": "ما أضفت صور بعد",
+  "portfolioEmpty": "لم تُضف صوراً بعد",
   "@portfolioEmpty": {
     "description": "Portfolio / public photographer page"
   },
-  "portfolioEmptyMessage": "أضف أفضل أعمالك، فهي أول شيء يشوفه العميل.",
+  "portfolioEmptyMessage": "أضف أفضل أعمالك، فهي أول ما يراه العميل.",
   "@portfolioEmptyMessage": {
     "description": "Portfolio / public photographer page"
   },
@@ -661,7 +661,7 @@
   "@addPhotos": {
     "description": "Portfolio / public photographer page"
   },
-  "uploadingProgress": "جاري الرفع: {done} من {total}",
+  "uploadingProgress": "جارٍ الرفع: {done} من {total}",
   "@uploadingProgress": {
     "description": "Portfolio / public photographer page",
     "placeholders": {
@@ -685,7 +685,7 @@
       }
     }
   },
-  "deletePhotoConfirm": "تبي تحذف هذه الصورة؟",
+  "deletePhotoConfirm": "هل تريد حذف هذه الصورة؟",
   "@deletePhotoConfirm": {
     "description": "Portfolio / public photographer page"
   },
@@ -748,27 +748,27 @@
   "@newPhotographer": {
     "description": "Portfolio / public photographer page"
   },
-  "photographerNotFound": "هذا المصور غير متاح حالياً",
+  "photographerNotFound": "هذا المصوّر غير متاح حالياً",
   "@photographerNotFound": {
     "description": "Portfolio / public photographer page"
   },
-  "passwordLabel": "كلمة السر",
+  "passwordLabel": "كلمة المرور",
   "@passwordLabel": {
     "description": "Sign-in"
   },
-  "newPasswordLabel": "كلمة السر الجديدة",
+  "newPasswordLabel": "كلمة المرور الجديدة",
   "@newPasswordLabel": {
     "description": "Sign-in"
   },
-  "showPassword": "إظهار كلمة السر",
+  "showPassword": "إظهار كلمة المرور",
   "@showPassword": {
     "description": "Sign-in"
   },
-  "hidePassword": "إخفاء كلمة السر",
+  "hidePassword": "إخفاء كلمة المرور",
   "@hidePassword": {
     "description": "Sign-in"
   },
-  "forgotPassword": "نسيت كلمة السر؟",
+  "forgotPassword": "نسيت كلمة المرور؟",
   "@forgotPassword": {
     "description": "Sign-in"
   },
@@ -780,11 +780,11 @@
   "@createAccount": {
     "description": "Sign-in"
   },
-  "noAccountQuestion": "ما عندك حساب؟",
+  "noAccountQuestion": "ليس لديك حساب؟",
   "@noAccountQuestion": {
     "description": "Sign-in"
   },
-  "haveAccountQuestion": "عندك حساب؟",
+  "haveAccountQuestion": "لديك حساب؟",
   "@haveAccountQuestion": {
     "description": "Sign-in"
   },
@@ -813,35 +813,35 @@
   "@continueWithGoogle": {
     "description": "Sign-in"
   },
-  "providerComingSoon": "هذه الطريقة بتتوفر قريباً، استخدم الإيميل حالياً",
+  "providerComingSoon": "ستتوفر هذه الطريقة قريباً، استخدم البريد الإلكتروني حالياً",
   "@providerComingSoon": {
     "description": "Sign-in"
   },
-  "errorWeakPassword": "كلمة السر لازم تكون 8 أحرف على الأقل",
+  "errorWeakPassword": "يجب ألا تقل كلمة المرور عن 8 أحرف",
   "@errorWeakPassword": {
     "description": "Sign-in"
   },
-  "errorInvalidCredentials": "الإيميل أو كلمة السر غير صحيحة",
+  "errorInvalidCredentials": "البريد الإلكتروني أو كلمة المرور غير صحيحة",
   "@errorInvalidCredentials": {
     "description": "Sign-in"
   },
-  "errorEmailNotConfirmed": "أكّد إيميلك أولاً، أرسلنا لك رمزاً جديداً",
+  "errorEmailNotConfirmed": "أكّد بريدك الإلكتروني أولاً، وقد أرسلنا إليك رمزاً جديداً",
   "@errorEmailNotConfirmed": {
     "description": "Sign-in"
   },
-  "errorEmailInUse": "هذا الإيميل مسجّل من قبل، سجّل دخولك",
+  "errorEmailInUse": "هذا البريد الإلكتروني مسجّل مسبقاً، سجّل دخولك",
   "@errorEmailInUse": {
     "description": "Sign-in"
   },
-  "forgotPasswordTitle": "استعادة كلمة السر",
+  "forgotPasswordTitle": "استعادة كلمة المرور",
   "@forgotPasswordTitle": {
     "description": "Sign-in"
   },
-  "forgotPasswordHelp": "اكتب إيميلك وبنرسل لك رمزاً من 6 أرقام لتغيير كلمة السر.",
+  "forgotPasswordHelp": "اكتب بريدك الإلكتروني وسنرسل إليك رمزاً من 6 أرقام لتغيير كلمة المرور.",
   "@forgotPasswordHelp": {
     "description": "Sign-in"
   },
-  "resetCodeSent": "أرسلنا رمزاً إلى {email}. اكتبه واختر كلمة سر جديدة.",
+  "resetCodeSent": "أرسلنا رمزاً إلى {email}. اكتبه واختر كلمة مرور جديدة.",
   "@resetCodeSent": {
     "description": "Sign-in",
     "placeholders": {
@@ -850,7 +850,7 @@
       }
     }
   },
-  "saveNewPassword": "حفظ كلمة السر والدخول",
+  "saveNewPassword": "حفظ كلمة المرور وتسجيل الدخول",
   "@saveNewPassword": {
     "description": "Sign-in"
   },
@@ -906,7 +906,7 @@
   "@tabMyProfile": {
     "description": "Account / dashboard (F1)"
   },
-  "tabBookings": "الحجوزات",
+  "tabBookings": "إدارة حجوزاتي",
   "@tabBookings": {
     "description": "Account / dashboard (F1)"
   },
@@ -942,7 +942,7 @@
   "@statusDone": {
     "description": "Account / dashboard (F1)"
   },
-  "liveNow": "يشوفه العملاء الآن",
+  "liveNow": "يراه العملاء الآن",
   "@liveNow": {
     "description": "Account / dashboard (F1)"
   },
@@ -950,7 +950,7 @@
   "@readyToPublish": {
     "description": "Account / dashboard (F1)"
   },
-  "sectionsLeft": "{count, plural, =1{باقي قسم واحد ليظهر ملفك} =2{باقي قسمان ليظهر ملفك} few{باقي {count} أقسام ليظهر ملفك} other{باقي {count} قسماً ليظهر ملفك}}",
+  "sectionsLeft": "{count, plural, =1{يتبقّى قسم واحد ليظهر ملفك} =2{يتبقّى قسمان ليظهر ملفك} few{يتبقّى {count} أقسام ليظهر ملفك} other{يتبقّى {count} قسماً ليظهر ملفك}}",
   "@sectionsLeft": {
     "description": "Account / dashboard (F1)",
     "placeholders": {
@@ -959,12 +959,233 @@
       }
     }
   },
-  "noBookingRequests": "ما في طلبات حجز بعد",
+  "noBookingRequests": "لا توجد طلبات حجز بعد",
   "@noBookingRequests": {
     "description": "Account / dashboard (F1)"
   },
-  "noBookingRequestsMessage": "بتوصلك طلبات العملاء هنا أول ما يظهر ملفك.",
+  "noBookingRequestsMessage": "ستصلك طلبات العملاء هنا فور ظهور ملفك.",
   "@noBookingRequestsMessage": {
     "description": "Account / dashboard (F1)"
+  },
+  "monthNames": "يناير,فبراير,مارس,أبريل,مايو,يونيو,يوليو,أغسطس,سبتمبر,أكتوبر,نوفمبر,ديسمبر",
+  "@monthNames": {
+    "description": "Booking calendar and settings"
+  },
+  "weekdaysShort": "أحد,إثنين,ثلاثاء,أربعاء,خميس,جمعة,سبت",
+  "@weekdaysShort": {
+    "description": "Booking calendar and settings"
+  },
+  "weekdaysLong": "الأحد,الإثنين,الثلاثاء,الأربعاء,الخميس,الجمعة,السبت",
+  "@weekdaysLong": {
+    "description": "Booking calendar and settings"
+  },
+  "prevMonth": "الشهر السابق",
+  "@prevMonth": {
+    "description": "Booking calendar and settings"
+  },
+  "nextMonth": "الشهر التالي",
+  "@nextMonth": {
+    "description": "Booking calendar and settings"
+  },
+  "workSoloSummary": "مصوّر منفرد · حجز واحد في اليوم",
+  "@workSoloSummary": {
+    "description": "Booking calendar and settings"
+  },
+  "teamSummary": "{count, plural, =2{فريق من مصوّرَين · حجزان في اليوم} few{فريق من {count} مصورين · {count} حجوزات في اليوم} other{فريق من {count} مصوّراً · {count} حجزاً في اليوم}}",
+  "@teamSummary": {
+    "description": "Booking calendar and settings",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "teamBadge": "{count, plural, =2{فريق من مصوّرَين} few{فريق من {count} مصورين} other{فريق من {count} مصوّراً}}",
+  "@teamBadge": {
+    "description": "Booking calendar and settings",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ownerKeyLine": "الرقم = عدد المصورين المتاحين في اليوم",
+  "@ownerKeyLine": {
+    "description": "Booking calendar and settings"
+  },
+  "clientKeyLine": "الرقم تحت التاريخ = عدد المصورين المتاحين",
+  "@clientKeyLine": {
+    "description": "Booking calendar and settings"
+  },
+  "colorsMeaning": "معنى الألوان",
+  "@colorsMeaning": {
+    "description": "Booking calendar and settings"
+  },
+  "keyAllFree": "الفريق بأكمله متاح",
+  "@keyAllFree": {
+    "description": "Booking calendar and settings"
+  },
+  "keySoloFree": "متاح",
+  "@keySoloFree": {
+    "description": "Booking calendar and settings"
+  },
+  "keySome": "توجد حجوزات",
+  "@keySome": {
+    "description": "Booking calendar and settings"
+  },
+  "keyLimited": "أماكن محدودة",
+  "@keyLimited": {
+    "description": "Booking calendar and settings"
+  },
+  "keyLast": "آخر مصوّر متاح",
+  "@keyLast": {
+    "description": "Booking calendar and settings"
+  },
+  "keyFull": "مكتمل الحجز",
+  "@keyFull": {
+    "description": "Booking calendar and settings"
+  },
+  "keyClosed": "مغلق، أغلقته بنفسك",
+  "@keyClosed": {
+    "description": "Booking calendar and settings"
+  },
+  "keyUnavailable": "غير متاح",
+  "@keyUnavailable": {
+    "description": "Booking calendar and settings"
+  },
+  "dayStatus": "محجوز: {booked} · متاح: {available}",
+  "@dayStatus": {
+    "description": "Booking calendar and settings",
+    "placeholders": {
+      "booked": {
+        "type": "int"
+      },
+      "available": {
+        "type": "int"
+      }
+    }
+  },
+  "dayClosedNote": "هذا اليوم مغلق، ولا يمكن للعملاء حجزه.",
+  "@dayClosedNote": {
+    "description": "Booking calendar and settings"
+  },
+  "closeDay": "إغلاق اليوم",
+  "@closeDay": {
+    "description": "Booking calendar and settings"
+  },
+  "reopenDay": "فتح اليوم",
+  "@reopenDay": {
+    "description": "Booking calendar and settings"
+  },
+  "dayClosedDone": "أُغلق اليوم",
+  "@dayClosedDone": {
+    "description": "Booking calendar and settings"
+  },
+  "dayReopenedDone": "فُتح اليوم",
+  "@dayReopenedDone": {
+    "description": "Booking calendar and settings"
+  },
+  "photographerNumber": "المصوّر {n}",
+  "@photographerNumber": {
+    "description": "Booking calendar and settings",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "slotFree": "متاح",
+  "@slotFree": {
+    "description": "Booking calendar and settings"
+  },
+  "slotBooked": "محجوز",
+  "@slotBooked": {
+    "description": "Booking calendar and settings"
+  },
+  "specialtyTitle": "تخصصك الرئيسي",
+  "@specialtyTitle": {
+    "description": "Booking calendar and settings"
+  },
+  "specialtyHelp": "يظهر شارةً في ملفك، ويمكنك إضافة باقات في أي فئة.",
+  "@specialtyHelp": {
+    "description": "Booking calendar and settings"
+  },
+  "specialtyBadge": "متخصص في: {category}",
+  "@specialtyBadge": {
+    "description": "Booking calendar and settings",
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "workModeTitle": "طريقة العمل",
+  "@workModeTitle": {
+    "description": "Booking calendar and settings"
+  },
+  "workSoloTitle": "منفرد",
+  "@workSoloTitle": {
+    "description": "Booking calendar and settings"
+  },
+  "workSoloBody": "مصوّر واحد",
+  "@workSoloBody": {
+    "description": "Booking calendar and settings"
+  },
+  "workTeamTitle": "مع فريق",
+  "@workTeamTitle": {
+    "description": "Booking calendar and settings"
+  },
+  "workTeamBody": "أكثر من مصوّر",
+  "@workTeamBody": {
+    "description": "Booking calendar and settings"
+  },
+  "teamSizeTitle": "عدد المصورين",
+  "@teamSizeTitle": {
+    "description": "Booking calendar and settings"
+  },
+  "teamRule": "تُحسب الحجوزات على عدد الفريق",
+  "@teamRule": {
+    "description": "Booking calendar and settings"
+  },
+  "bookingsPerDay": "{count, plural, =1{= حجز واحد في اليوم} =2{= حجزان في اليوم} few{= {count} حجوزات في اليوم} other{= {count} حجزاً في اليوم}}",
+  "@bookingsPerDay": {
+    "description": "Booking calendar and settings",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "instantConfirmTitle": "تأكيد فوري",
+  "@instantConfirmTitle": {
+    "description": "Booking calendar and settings"
+  },
+  "instantConfirmBody": "عند إيقافه، توافق على كل طلب بنفسك.",
+  "@instantConfirmBody": {
+    "description": "Booking calendar and settings"
+  },
+  "advancedSettings": "إعدادات متقدمة",
+  "@advancedSettings": {
+    "description": "Booking calendar and settings"
+  },
+  "advancedSettingsBody": "مهلة الرد، والإشعار المسبق، والوقت الفاصل",
+  "@advancedSettingsBody": {
+    "description": "Booking calendar and settings"
+  },
+  "increase": "زيادة",
+  "@increase": {
+    "description": "Booking calendar and settings"
+  },
+  "decrease": "إنقاص",
+  "@decrease": {
+    "description": "Booking calendar and settings"
+  },
+  "publicAvailability": "التوفر",
+  "@publicAvailability": {
+    "description": "Booking calendar and settings"
+  },
+  "close": "إغلاق",
+  "@close": {
+    "description": "Booking calendar and settings"
   }
 }

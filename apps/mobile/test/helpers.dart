@@ -47,7 +47,7 @@ Future<void> signUp(
   await tester.pumpAndSettle();
 
   await tester.enterText(field('البريد الإلكتروني'), email);
-  await tester.enterText(field('كلمة السر'), password);
+  await tester.enterText(field('كلمة المرور'), password);
   await tester.tap(find.widgetWithText(FilledButton, 'إنشاء حساب'));
   await tester.pumpAndSettle();
 

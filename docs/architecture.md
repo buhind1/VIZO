@@ -57,12 +57,25 @@ Inside each app, code is organised **feature-first**:
 | Visual identity | **Warm direction, palette C9**: charcoal `#2B2B2E` + orange `#FF8A3D` on warm off-white `#FAF7F2`; Alexandria typeface (Arabic + Latin, bundled); logo "viz" + sun-and-lens "o"; generous rounded corners. Tokens live in `packages/vizo_ui`. Explorations: https://claude.ai/artifact/VYoqe1XLaJo1vJW8FK57kA |
 | Coverage | All seven emirates at launch. Photographers choose which emirates they serve, with an optional travel fee per emirate. |
 
-## Booking conflicts
+## Availability and booking conflicts
 
-Double booking is prevented by the database itself with an exclusion
-constraint on `(photographer_id, time_range)` for active statuses
-(`btree_gist`). Pending payments expire after a short hold (≈15 minutes) via
-`pg_cron`. Buffer time is added to the range before the check.
+Approved design (2026-12-05): a photographer works alone or with a team, and
+**each photographer in the team takes one booking a day**, so a day's
+capacity equals `team_size`. The calendar shows, for every day, the number of
+photographers still free, in colour: green (whole team free), orange (some
+booked), red (one left), charcoal ✖ (full), grey lock (closed by the
+photographer). Clients see the same numbers; a closed day looks the same as a
+full one ("unavailable"), and clients never see other clients' names.
+
+- `photographer_profiles.team_size` (1–50) and `specialty_category_id`
+  (a badge on the profile; packages may still be in any category).
+- `photographer_closed_days`: private to the photographer.
+- `photographer_availability(id, from, to)`: per-day capacity and free count
+  (≤ 63 days); hides closed days and days beyond the booking window from
+  others. Bookings will be subtracted here when the bookings table arrives.
+- Double booking will be prevented in the database: a booking may only be
+  created while `available > 0` for that day, checked inside one transaction
+  with a row lock on the photographer.
 
 ## Phases
 
@@ -71,7 +84,7 @@ constraint on `(photographer_id, time_range)` for active statuses
 | 0 — Foundation ✅ | Monorepo, Supabase foundation (profiles, roles, emirates, categories, RLS), design system, Arabic/English + RTL, settings, CI |
 | 1 — Accounts & photographers ✅ | Email-code sign-in, role onboarding, account page (edit, sign out, delete), photographer dashboard (profile, categories, service areas + travel fees, booking settings, packages), portfolio upload, public photographer page. **Pending owner accounts:** phone OTP (paid SMS provider), Apple and Google sign-in (developer accounts), hosted Supabase project. |
 | 2 — Discovery | Home, search & filters (category, price, emirate, distance, date), photographer page, favourites |
-| 3 — Booking | Availability rules & exceptions, calendar, instant/request flows, conflict prevention, notifications |
+| 3 — Booking | ✅ team size, specialty, closed days, availability calendar (owner and client). Next: bookings table, client booking flow, instant/request flows, conflict prevention, notifications |
 | 4 — Payments | Tap integration, split payments, refunds & cancellation policy, ledger. *Requires commission decision.* |
 | 5 — Reviews & admin | Reviews and replies, admin dashboard (verification, bookings, disputes, commission, reports) |
 | 6 — Launch | Testing, performance, privacy policy & terms, closed beta, App Store / Google Play release |

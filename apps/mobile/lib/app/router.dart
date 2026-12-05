@@ -13,6 +13,7 @@ import '../features/bookings/presentation/bookings_page.dart';
 import '../features/home/presentation/home_page.dart';
 import '../features/explore/presentation/explore_page.dart';
 import '../features/notifications/presentation/notifications_page.dart';
+import '../features/photographer/presentation/booking_setup_page.dart';
 import '../features/photographer/presentation/dashboard_page.dart';
 import '../features/photographer/presentation/editors.dart';
 import '../features/photographer/presentation/packages_pages.dart';
@@ -91,8 +92,14 @@ final routerProvider = Provider<GoRouter>((ref) {
                       ),
                       GoRoute(
                         path: 'booking',
-                        builder: (context, state) =>
-                            const BookingSettingsPage(),
+                        builder: (context, state) => const BookingSetupPage(),
+                        routes: [
+                          GoRoute(
+                            path: 'advanced',
+                            builder: (context, state) =>
+                                const BookingSettingsPage(),
+                          ),
+                        ],
                       ),
                       GoRoute(
                         path: 'portfolio',

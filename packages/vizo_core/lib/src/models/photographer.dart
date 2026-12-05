@@ -32,6 +32,8 @@ class PhotographerProfile {
     this.verification = VerificationStatus.pending,
     this.ratingAvg = 0,
     this.ratingCount = 0,
+    this.teamSize = 1,
+    this.specialtyCategoryId,
   });
 
   factory PhotographerProfile.fromJson(Map<String, dynamic> json) {
@@ -53,6 +55,8 @@ class PhotographerProfile {
           VerificationStatus.fromName(json['verification'] as String?),
       ratingAvg: (json['rating_avg'] as num?)?.toDouble() ?? 0,
       ratingCount: (json['rating_count'] as num?)?.toInt() ?? 0,
+      teamSize: (json['team_size'] as num?)?.toInt() ?? 1,
+      specialtyCategoryId: (json['specialty_category_id'] as num?)?.toInt(),
     );
   }
 
@@ -73,6 +77,14 @@ class PhotographerProfile {
   final double ratingAvg;
   final int ratingCount;
 
+  /// Number of photographers; also the number of bookings accepted per day.
+  final int teamSize;
+
+  /// Main specialty, shown as a badge. Packages may be in any category.
+  final int? specialtyCategoryId;
+
+  bool get worksAlone => teamSize <= 1;
+
   /// The columns a photographer is allowed to change.
   Map<String, dynamic> toUpdateJson() => {
         'display_name': displayName.trim(),
@@ -87,6 +99,8 @@ class PhotographerProfile {
         'max_advance_days': maxAdvanceDays,
         'buffer_minutes': bufferMinutes,
         'is_published': isPublished,
+        'team_size': teamSize,
+        'specialty_category_id': specialtyCategoryId,
       };
 
   PhotographerProfile copyWith({
@@ -102,6 +116,8 @@ class PhotographerProfile {
     int? maxAdvanceDays,
     int? bufferMinutes,
     bool? isPublished,
+    int? teamSize,
+    Object? specialtyCategoryId = _keep,
   }) {
     return PhotographerProfile(
       id: id,
@@ -120,8 +136,14 @@ class PhotographerProfile {
       verification: verification,
       ratingAvg: ratingAvg,
       ratingCount: ratingCount,
+      teamSize: teamSize ?? this.teamSize,
+      specialtyCategoryId: identical(specialtyCategoryId, _keep)
+          ? this.specialtyCategoryId
+          : specialtyCategoryId as int?,
     );
   }
+
+  static const _keep = Object();
 
   static String? _blankToNull(String? value) {
     final trimmed = value?.trim();

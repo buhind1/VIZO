@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:vizo_core/vizo_core.dart';
 
+import '../../availability/data/availability_repository.dart';
 import '../../photographer/data/photographer_repository.dart';
 import '../../portfolio/data/portfolio_repository.dart';
 import 'auth_repository.dart';
@@ -17,7 +18,8 @@ class DemoBackend
         AuthRepository,
         ProfileRepository,
         PhotographerRepository,
-        PortfolioRepository {
+        PortfolioRepository,
+        AvailabilityRepository {
   static const demoCode = '123456';
 
   final _changes = StreamController<AppUser?>.broadcast();
@@ -32,6 +34,7 @@ class DemoBackend
   var _nextPackageId = 1;
   final _portfolio = <String, List<PortfolioItem>>{};
   final _imageBytes = <String, PickedImage>{};
+  final _closedDays = <String, Set<DateTime>>{};
 
   AppUser? _current;
 
@@ -156,6 +159,7 @@ class DemoBackend
     _areas.remove(user.id);
     _packages.remove(user.id);
     _portfolio.remove(user.id);
+    _closedDays.remove(user.id);
     final email = user.email;
     if (email != null) {
       _passwords.remove(email);
@@ -285,6 +289,62 @@ class DemoBackend
       packages: [...?_packages[id]?.where((p) => p.isActive)],
       portfolio: [...?_portfolio[id]],
     );
+  }
+
+  /// Sample bookings so the calendar can be tried without a backend:
+  /// a repeating weekly pattern of busy days after today.
+  static int sampleBooked(DateTime day, int capacity) {
+    switch (day.day % 7) {
+      case 3:
+        return 1.clamp(0, capacity);
+      case 5:
+        return capacity;
+      case 6:
+        return (capacity - 1).clamp(0, capacity);
+      default:
+        return 0;
+    }
+  }
+
+  @override
+  Future<List<DayAvailability>> fetchAvailability(
+    String photographerId,
+    DateTime from,
+    DateTime to,
+  ) async {
+    final profile = _photographers[photographerId];
+    if (profile == null) return const [];
+    final isOwner = _current?.id == photographerId;
+    final today = dateOnly(DateTime.now());
+    final closed = _closedDays[photographerId] ?? const <DateTime>{};
+    final cap = profile.teamSize;
+    final out = <DayAvailability>[];
+    for (var d = dateOnly(from);
+        !d.isAfter(to) && out.length < 63;
+        d = DateTime(d.year, d.month, d.day + 1)) {
+      final isClosed = closed.contains(d);
+      final booked = d.isAfter(today) ? sampleBooked(d, cap) : 0;
+      final beyond = d.isAfter(
+        today.add(Duration(days: profile.maxAdvanceDays)),
+      );
+      out.add(DayAvailability(
+        day: d,
+        capacity: cap,
+        available: !isOwner && (isClosed || beyond) ? 0 : cap - booked,
+        closed: isOwner && isClosed,
+      ));
+    }
+    return out;
+  }
+
+  @override
+  Future<void> setDayClosed(DateTime day, {required bool closed}) async {
+    final days = _closedDays.putIfAbsent(_uid, () => <DateTime>{});
+    if (closed) {
+      days.add(dateOnly(day));
+    } else {
+      days.remove(dateOnly(day));
+    }
   }
 }
 

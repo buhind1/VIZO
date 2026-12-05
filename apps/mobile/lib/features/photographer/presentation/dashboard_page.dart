@@ -11,6 +11,7 @@ import '../../../l10n/app_localizations.dart';
 import '../../portfolio/application/portfolio_providers.dart';
 import '../application/photographer_providers.dart';
 import 'formatting.dart';
+import 'manage_bookings_tab.dart';
 
 const _missingColor = Color(0xFFB85A12);
 const _doneColor = VizoColors.success;
@@ -66,16 +67,7 @@ class _PhotographerDashboardPageState
                   switch (_tab) {
                     0 => _Overview(profile: profile),
                     1 => _MyProfile(profile: profile),
-                    _ => Padding(
-                        padding: const EdgeInsetsDirectional.only(
-                          top: VizoSpacing.xl,
-                        ),
-                        child: VizoEmptyState(
-                          icon: Icons.event_note_outlined,
-                          title: l10n.noBookingRequests,
-                          message: l10n.noBookingRequestsMessage,
-                        ),
-                      ),
+                    _ => ManageBookingsTab(profile: profile),
                   },
                 ],
               ),
