@@ -62,7 +62,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('إعدادات متقدمة'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('أقل مدة قبل الموعد'));
+    await tester.tap(find.text('أقل مدة قبل موعد الجلسة'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('يومان').last);
     await tester.pumpAndSettle();

@@ -87,7 +87,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('مهلة الرد على الطلبات'), findsNothing,
         reason: 'only request-mode photographers have a response window');
-    GoRouter.of(tester.element(find.text('أقل مدة قبل الموعد'))).pop();
+    GoRouter.of(tester.element(find.text('أقل مدة قبل موعد الجلسة'))).pop();
     await tester.pumpAndSettle();
     GoRouter.of(tester.element(find.text('تخصصك الرئيسي'))).pop();
     await tester.pumpAndSettle();
