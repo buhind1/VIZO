@@ -80,6 +80,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('كل $todayName'), findsOneWidget);
 
+    await drainSnackBars(tester); // the "Saved" message covers the button
     await tester.tap(find.text('حفظ')); // advanced settings
     await tester.pumpAndSettle();
     await tester.tap(find.text('حفظ')); // booking settings

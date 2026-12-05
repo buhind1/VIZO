@@ -54,7 +54,17 @@ class _SetupFormState extends ConsumerState<_SetupForm> {
   Future<void> _save() async {
     setState(() => _busy = true);
     await saveAndClose(context, () async {
-      await ref.read(photographerRepositoryProvider).updateMine(_p);
+      // Advanced settings and holidays save on their own pages; start from
+      // the saved profile and apply this page's choices.
+      final saved =
+          await ref.read(myPhotographerProfileProvider.future) ?? _p;
+      await ref.read(photographerRepositoryProvider).updateMine(
+            saved.copyWith(
+              teamSize: _p.teamSize,
+              specialtyCategoryId: _p.specialtyCategoryId,
+              bookingMode: _p.bookingMode,
+            ),
+          );
       ref
         ..invalidate(myPhotographerProfileProvider)
         ..invalidate(monthAvailabilityProvider);
@@ -66,17 +76,6 @@ class _SetupFormState extends ConsumerState<_SetupForm> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final lang = Localizations.localeOf(context).languageCode;
-
-    // Advanced settings save on their own page; keep this form's own
-    // choices and take everything else from the saved profile.
-    ref.listen(myPhotographerProfileProvider, (_, next) {
-      final saved = next.value;
-      if (saved == null) return;
-      setState(() => _p = saved.copyWith(
-            teamSize: _p.teamSize,
-            specialtyCategoryId: _p.specialtyCategoryId,
-          ));
-    });
 
     final categories = ref.watch(categoriesProvider).value ?? const [];
 
