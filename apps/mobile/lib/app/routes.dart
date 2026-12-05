@@ -13,6 +13,8 @@ abstract final class AppRoutes {
   static const dashboardBooking = '/account/dashboard/booking';
   static const dashboardBookingAdvanced =
       '/account/dashboard/booking/advanced';
+  static const dashboardHolidays =
+      '/account/dashboard/booking/advanced/holidays';
   static const dashboardPackages = '/account/dashboard/packages';
   static const dashboardPackageEditor = '/account/dashboard/packages/edit';
   static const dashboardPortfolio = '/account/dashboard/portfolio';

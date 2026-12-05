@@ -70,6 +70,9 @@ full one ("unavailable"), and clients never see other clients' names.
 - `photographer_profiles.team_size` (1–50) and `specialty_category_id`
   (a badge on the profile; packages may still be in any category).
 - `photographer_closed_days`: private to the photographer.
+- Recurring holidays: `holiday_mode` ('weekly' | 'monthly') and
+  `holiday_days` (0 = Sunday … 6 for weekly, 1–31 for monthly). Shown with a
+  sun in the owner's calendar and as unavailable to clients.
 - `photographer_availability(id, from, to)`: per-day capacity and free count
   (≤ 63 days); hides closed days and days beyond the booking window from
   others. Bookings will be subtracted here when the bookings table arrives.
@@ -84,7 +87,7 @@ full one ("unavailable"), and clients never see other clients' names.
 | 0 — Foundation ✅ | Monorepo, Supabase foundation (profiles, roles, emirates, categories, RLS), design system, Arabic/English + RTL, settings, CI |
 | 1 — Accounts & photographers ✅ | Email-code sign-in, role onboarding, account page (edit, sign out, delete), photographer dashboard (profile, categories, service areas + travel fees, booking settings, packages), portfolio upload, public photographer page. **Pending owner accounts:** phone OTP (paid SMS provider), Apple and Google sign-in (developer accounts), hosted Supabase project. |
 | 2 — Discovery | Home, search & filters (category, price, emirate, distance, date), photographer page, favourites |
-| 3 — Booking | ✅ team size, specialty, closed days, availability calendar (owner and client). Next: bookings table, client booking flow, instant/request flows, conflict prevention, notifications |
+| 3 — Booking | ✅ team size, specialty, closed days, recurring holidays, advanced settings (K1), availability calendar (owner and client). Next: bookings table, client booking flow, instant/request flows, conflict prevention, notifications |
 | 4 — Payments | Tap integration, split payments, refunds & cancellation policy, ledger. *Requires commission decision.* |
 | 5 — Reviews & admin | Reviews and replies, admin dashboard (verification, bookings, disputes, commission, reports) |
 | 6 — Launch | Testing, performance, privacy policy & terms, closed beta, App Store / Google Play release |

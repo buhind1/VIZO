@@ -54,6 +54,38 @@ void main() {
     await tester.tap(find.text('فتح اليوم'));
     await tester.pumpAndSettle();
     expect(find.text('إغلاق اليوم'), findsOneWidget);
+    await drainSnackBars(tester);
+
+    // Advanced settings: choose from a sheet, then make today's weekday a
+    // weekly holiday.
+    await tester.tap(find.byTooltip('إعدادات الحجز'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('إعدادات متقدمة'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('أقل مدة قبل موعد الجلسة'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('يومان').last);
+    await tester.pumpAndSettle();
+    expect(find.text('يومان'), findsOneWidget);
+
+    await tester.tap(find.text('الإجازات الثابتة'));
+    await tester.pumpAndSettle();
+    const names = ['أحد', 'إثنين', 'ثلاثاء', 'أربعاء', 'خميس', 'جمعة', 'سبت'];
+    final todayName = names[DateTime.now().weekday % 7];
+    await tester.tap(find.text(todayName).first);
+    await tester.pump();
+    expect(find.text('لن تستقبل حجوزات يوم $todayName من كل أسبوع.'),
+        findsOneWidget);
+    await tester.tap(find.text('حفظ'));
+    await tester.pumpAndSettle();
+    expect(find.text('كل $todayName'), findsOneWidget);
+
+    await drainSnackBars(tester); // the "Saved" message covers the button
+    await tester.tap(find.text('حفظ')); // advanced settings
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('حفظ')); // booking settings
+    await tester.pumpAndSettle();
+    expect(find.text('هذا اليوم من إجازاتك الثابتة.'), findsOneWidget);
 
     await drainSnackBars(tester);
   });

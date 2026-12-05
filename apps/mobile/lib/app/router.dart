@@ -16,6 +16,7 @@ import '../features/notifications/presentation/notifications_page.dart';
 import '../features/photographer/presentation/booking_setup_page.dart';
 import '../features/photographer/presentation/dashboard_page.dart';
 import '../features/photographer/presentation/editors.dart';
+import '../features/photographer/presentation/holidays_page.dart';
 import '../features/photographer/presentation/packages_pages.dart';
 import '../features/photographer_public/presentation/public_photographer_page.dart';
 import '../features/portfolio/presentation/portfolio_manager_page.dart';
@@ -98,6 +99,13 @@ final routerProvider = Provider<GoRouter>((ref) {
                             path: 'advanced',
                             builder: (context, state) =>
                                 const BookingSettingsPage(),
+                            routes: [
+                              GoRoute(
+                                path: 'holidays',
+                                builder: (context, state) =>
+                                    const HolidaysPage(),
+                              ),
+                            ],
                           ),
                         ],
                       ),
