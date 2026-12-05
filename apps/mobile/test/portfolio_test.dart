@@ -87,9 +87,16 @@ void main() {
     expect(find.byType(PublicPhotographerPage), findsOneWidget);
     expect(find.text('عدسة نورة'), findsWidgets);
     expect(find.text('جديد'), findsOneWidget);
+    expect(find.text('الأعمال'), findsOneWidget);
+    expect(find.text('لم يُضف المصوّر أعمالاً بعد'), findsNothing,
+        reason: 'the work tab opens first and shows the photos');
+    await tester.tap(find.byTooltip('الباقات'));
+    await tester.pumpAndSettle();
     expect(find.text('جلسة عائلية'), findsOneWidget);
     expect(find.text('600 د.إ'), findsOneWidget);
-    expect(find.text('الأعمال'), findsOneWidget);
+    await tester.tap(find.byTooltip('التوفر'));
+    await tester.pumpAndSettle();
+    expect(find.text('الرقم تحت التاريخ = عدد المصورين المتاحين'), findsOneWidget);
 
     for (var i = 0; i < 4; i++) {
       await tester.pump(const Duration(seconds: 5));
