@@ -28,7 +28,7 @@ class VizoLogo extends StatelessWidget {
             Text(
               'viz',
               style: TextStyle(
-                fontFamily: VizoTypography.fontFamily,
+                fontFamily: VizoTypography.brandFontFamily,
                 fontSize: size,
                 height: 1,
                 fontWeight: FontWeight.w700,

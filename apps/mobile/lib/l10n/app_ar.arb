@@ -857,5 +857,114 @@
   "finishAccount": "أكمل حسابك",
   "@finishAccount": {
     "description": "Sign-in"
+  },
+  "quickDashboard": "لوحتي",
+  "@quickDashboard": {
+    "description": "Account / dashboard (F1)"
+  },
+  "quickEdit": "تعديل",
+  "@quickEdit": {
+    "description": "Account / dashboard (F1)"
+  },
+  "quickShare": "مشاركة",
+  "@quickShare": {
+    "description": "Account / dashboard (F1)"
+  },
+  "quickPreview": "معاينة",
+  "@quickPreview": {
+    "description": "Account / dashboard (F1)"
+  },
+  "linkCopied": "تم نسخ رابط ملفك",
+  "@linkCopied": {
+    "description": "Account / dashboard (F1)"
+  },
+  "sectionAccount": "الحساب",
+  "@sectionAccount": {
+    "description": "Account / dashboard (F1)"
+  },
+  "sectionSupport": "الدعم",
+  "@sectionSupport": {
+    "description": "Account / dashboard (F1)"
+  },
+  "personalInfo": "البيانات الشخصية",
+  "@personalInfo": {
+    "description": "Account / dashboard (F1)"
+  },
+  "helpCenter": "المساعدة",
+  "@helpCenter": {
+    "description": "Account / dashboard (F1)"
+  },
+  "privacyAndTerms": "الخصوصية والشروط",
+  "@privacyAndTerms": {
+    "description": "Account / dashboard (F1)"
+  },
+  "tabOverview": "نظرة عامة",
+  "@tabOverview": {
+    "description": "Account / dashboard (F1)"
+  },
+  "tabMyProfile": "ملفي",
+  "@tabMyProfile": {
+    "description": "Account / dashboard (F1)"
+  },
+  "tabBookings": "الحجوزات",
+  "@tabBookings": {
+    "description": "Account / dashboard (F1)"
+  },
+  "kpiPackages": "الباقات",
+  "@kpiPackages": {
+    "description": "Account / dashboard (F1)"
+  },
+  "kpiPhotos": "صور الأعمال",
+  "@kpiPhotos": {
+    "description": "Account / dashboard (F1)"
+  },
+  "kpiRating": "التقييم",
+  "@kpiRating": {
+    "description": "Account / dashboard (F1)"
+  },
+  "sectionToComplete": "أكمل ملفك · {done} من {total}",
+  "@sectionToComplete": {
+    "description": "Account / dashboard (F1)",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "statusMissing": "ناقص",
+  "@statusMissing": {
+    "description": "Account / dashboard (F1)"
+  },
+  "statusDone": "مكتمل",
+  "@statusDone": {
+    "description": "Account / dashboard (F1)"
+  },
+  "liveNow": "يشوفه العملاء الآن",
+  "@liveNow": {
+    "description": "Account / dashboard (F1)"
+  },
+  "readyToPublish": "ملفك جاهز، فعّل الظهور",
+  "@readyToPublish": {
+    "description": "Account / dashboard (F1)"
+  },
+  "sectionsLeft": "{count, plural, =1{باقي قسم واحد ليظهر ملفك} =2{باقي قسمان ليظهر ملفك} few{باقي {count} أقسام ليظهر ملفك} other{باقي {count} قسماً ليظهر ملفك}}",
+  "@sectionsLeft": {
+    "description": "Account / dashboard (F1)",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "noBookingRequests": "ما في طلبات حجز بعد",
+  "@noBookingRequests": {
+    "description": "Account / dashboard (F1)"
+  },
+  "noBookingRequestsMessage": "بتوصلك طلبات العملاء هنا أول ما يظهر ملفك.",
+  "@noBookingRequestsMessage": {
+    "description": "Account / dashboard (F1)"
   }
 }

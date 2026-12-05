@@ -49,7 +49,7 @@ void main() {
 
     await tester.tap(find.text('حسابي'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('الإعدادات'));
+    await tester.tap(find.text('اللغة'));
     await tester.pumpAndSettle();
     expect(find.byType(SettingsPage), findsOneWidget);
 
@@ -58,7 +58,7 @@ void main() {
 
     expect(_directionOf(tester, SettingsPage), TextDirection.ltr);
     expect(find.text('Settings'), findsOneWidget);
-    expect(find.text('Account'), findsOneWidget);
+    expect(find.text('Language'), findsOneWidget);
     expect(storage.getString(SettingsKeys.locale), 'en');
   });
 

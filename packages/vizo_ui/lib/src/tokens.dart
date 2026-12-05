@@ -33,10 +33,13 @@ abstract final class VizoColors {
   static const Color danger = Color(0xFFB3261E);
 }
 
-/// Brand typeface. Alexandria covers Arabic and Latin, so both languages
-/// share one voice. Bundled in this package (SIL Open Font License).
+/// Typefaces, bundled in this package (SIL Open Font License).
 abstract final class VizoTypography {
-  static const String fontFamily = 'packages/vizo_ui/Alexandria';
+  /// All app text: Noto Sans Arabic (covers Arabic and Latin).
+  static const String fontFamily = 'packages/vizo_ui/NotoSansArabic';
+
+  /// The VIZO wordmark only.
+  static const String brandFontFamily = 'packages/vizo_ui/Alexandria';
 }
 
 /// 4-pt spacing scale.

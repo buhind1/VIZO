@@ -35,11 +35,10 @@ void main() {
     await tester.pumpAndSettle();
     await _signUpAsPhotographer(tester);
 
-    await tester.tap(find.text('لوحة المصور'));
+    await tester.tap(find.text('لوحتي'));
     await tester.pumpAndSettle();
     expect(find.byType(PhotographerDashboardPage), findsOneWidget);
     expect(find.text('ملفك مخفي عن العملاء'), findsOneWidget);
-    expect(find.text('فئة تصوير واحدة على الأقل'), findsOneWidget);
     expect(tester.widget<Switch>(find.byType(Switch)).onChanged, isNull,
         reason: 'cannot go live with missing information');
 
@@ -51,7 +50,7 @@ void main() {
     await tester.pump();
     await tester.tap(find.text('حفظ'));
     await tester.pumpAndSettle();
-    expect(find.text('المحدد: 2'), findsOneWidget);
+    expect(find.text('أكمل ملفك · 1 من 5'), findsOneWidget);
 
     // Service areas, with a travel fee for Sharjah
     await tester.tap(find.text('الإمارات التي أغطيها'));
@@ -62,10 +61,11 @@ void main() {
     await tester.enterText(find.byType(TextField).last, '100');
     await tester.tap(find.text('حفظ'));
     await tester.pumpAndSettle();
-    expect(find.text('فئة تصوير واحدة على الأقل'), findsNothing);
-    expect(find.text('إمارة واحدة على الأقل تغطيها'), findsNothing);
+    expect(find.text('أكمل ملفك · 2 من 5'), findsOneWidget);
 
-    // Booking settings: switch to instant booking
+    // Booking settings (in the "My profile" tab): switch to instant booking
+    await tester.tap(find.text('ملفي'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('إعدادات الحجز'));
     await tester.pumpAndSettle();
     expect(find.text('مهلة الرد على الطلبات'), findsOneWidget);
@@ -101,7 +101,9 @@ void main() {
     GoRouter.of(tester.element(find.byType(PackagesPage))).pop();
     await tester.pumpAndSettle();
     expect(find.text('حجز فوري'), findsOneWidget);
-    expect(find.text('باقة واحدة متاحة على الأقل'), findsNothing);
+    await tester.tap(find.text('نظرة عامة'));
+    await tester.pumpAndSettle();
+    expect(tester.widget<Switch>(find.byType(Switch)).onChanged, isNotNull);
     await tester.tap(find.byType(Switch));
     await tester.pumpAndSettle();
     expect(find.text('ملفك ظاهر للعملاء'), findsOneWidget);
@@ -117,7 +119,7 @@ void main() {
     await tester.pumpWidget(demoApp());
     await tester.pumpAndSettle();
     await _signUpAsPhotographer(tester);
-    await tester.tap(find.text('لوحة المصور'));
+    await tester.tap(find.text('لوحتي'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('الباقات والأسعار'));
     await tester.pumpAndSettle();

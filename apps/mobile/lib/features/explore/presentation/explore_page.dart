@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../../core/layout.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:vizo_core/vizo_core.dart';
 import 'package:vizo_ui/vizo_ui.dart';
@@ -122,7 +123,12 @@ class _ExplorePageState extends ConsumerState<ExplorePage> {
             ),
           ),
           SliverPadding(
-            padding: const EdgeInsetsDirectional.all(VizoSpacing.md + 4),
+            padding: EdgeInsetsDirectional.fromSTEB(
+              VizoSpacing.md + 4,
+              VizoSpacing.md + 4,
+              VizoSpacing.md + 4,
+              bottomClearance(context),
+            ),
             sliver: SliverGrid.builder(
               gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                 crossAxisCount: 2,

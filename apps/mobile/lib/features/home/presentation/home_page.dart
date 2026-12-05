@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../../core/layout.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:vizo_ui/vizo_ui.dart';
@@ -32,7 +33,7 @@ class HomePage extends ConsumerWidget {
         ],
       ),
       body: ListView(
-        padding: const EdgeInsetsDirectional.only(bottom: VizoSpacing.xl),
+        padding: EdgeInsetsDirectional.only(bottom: bottomClearance(context)),
         children: [
           Padding(
             padding: const EdgeInsetsDirectional.fromSTEB(

@@ -42,7 +42,7 @@ void main() {
       name: 'عدسة نورة',
       photographer: true,
     );
-    await tester.tap(find.text('لوحة المصور'));
+    await tester.tap(find.text('لوحتي'));
     await tester.pumpAndSettle();
 
     // Add a package so the public page has something to book.
@@ -80,6 +80,8 @@ void main() {
     await tester.pumpAndSettle();
 
     // The public page shows the profile, package and work.
+    await tester.tap(find.text('ملفي'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('عرض ملفي كما يراه العملاء'));
     await tester.pumpAndSettle();
     expect(find.byType(PublicPhotographerPage), findsOneWidget);

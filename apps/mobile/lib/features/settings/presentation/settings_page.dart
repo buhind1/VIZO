@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../../core/layout.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:vizo_ui/vizo_ui.dart';
 
@@ -18,7 +19,7 @@ class SettingsPage extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(title: Text(l10n.settingsTitle)),
       body: ListView(
-        padding: const EdgeInsetsDirectional.all(VizoSpacing.md),
+        padding: pageInsets(context, all: VizoSpacing.md),
         children: [
           Text(l10n.settingsLanguage, style: theme.textTheme.titleMedium),
           const VizoGap(VizoSpacing.sm),
