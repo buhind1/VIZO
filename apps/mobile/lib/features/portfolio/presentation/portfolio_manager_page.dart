@@ -144,7 +144,7 @@ class _PortfolioManagerPageState extends ConsumerState<PortfolioManagerPage> {
                   ),
                 ),
                 SliverPadding(
-                  padding: const EdgeInsetsDirectional.fromSTEB(
+                  padding: EdgeInsetsDirectional.fromSTEB(
                     VizoSpacing.md,
                     0,
                     VizoSpacing.md,

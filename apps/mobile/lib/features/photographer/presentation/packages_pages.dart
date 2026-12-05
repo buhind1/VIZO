@@ -40,7 +40,7 @@ class PackagesPage extends ConsumerWidget {
                 message: l10n.packagesEmptyMessage,
               )
             : ListView.separated(
-                padding: const EdgeInsetsDirectional.fromSTEB(
+                padding: EdgeInsetsDirectional.fromSTEB(
                   VizoSpacing.md + 4,
                   VizoSpacing.md,
                   VizoSpacing.md + 4,
