@@ -61,7 +61,7 @@ void main() {
     // Portfolio: upload two photos, then delete one.
     await tester.tap(find.text('معرض الأعمال'));
     await tester.pumpAndSettle();
-    expect(find.text('ما أضفت صور بعد'), findsOneWidget);
+    expect(find.text('لم تُضف صوراً بعد'), findsOneWidget);
     // Let the "Saved" message clear so it doesn't cover the button.
     await tester.pump(const Duration(seconds: 5));
     await tester.pumpAndSettle();

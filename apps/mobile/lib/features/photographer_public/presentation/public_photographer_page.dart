@@ -4,6 +4,7 @@ import 'package:vizo_core/vizo_core.dart';
 import 'package:vizo_ui/vizo_ui.dart';
 
 import '../../../l10n/app_localizations.dart';
+import '../../availability/presentation/public_availability.dart';
 import '../../catalog/data/categories_repository.dart';
 import '../../catalog/data/emirates_repository.dart';
 import '../../catalog/presentation/category_icon.dart';
@@ -63,6 +64,10 @@ class _PublicBody extends ConsumerWidget {
         e.code: e,
     };
     final repo = ref.watch(portfolioRepositoryProvider);
+
+    final specialty = categories
+        .where((c) => c.id == profile.specialtyCategoryId)
+        .firstOrNull;
 
     String emirateName(String? code) =>
         code == null ? '' : emirates[code]?.name.resolve(lang) ?? code;
@@ -132,6 +137,18 @@ class _PublicBody extends ConsumerWidget {
                                     : Icons.how_to_reg_outlined,
                                 text: bookingModeLabel(l10n, profile.bookingMode),
                               ),
+                              if (specialty != null)
+                                _Badge(
+                                  icon: Icons.workspace_premium_outlined,
+                                  text: l10n.specialtyBadge(
+                                    specialty.name.resolve(lang),
+                                  ),
+                                ),
+                              if (!profile.worksAlone)
+                                _Badge(
+                                  icon: Icons.groups_outlined,
+                                  text: l10n.teamBadge(profile.teamSize),
+                                ),
                             ],
                           ),
                         ],
@@ -185,6 +202,8 @@ class _PublicBody extends ConsumerWidget {
                       child: _PackageCard(package: p, onBook: comingSoon),
                     ),
                 ],
+                _Heading(l10n.publicAvailability),
+                PublicAvailability(profile: profile),
                 if (data.portfolio.isNotEmpty) _Heading(l10n.publicWork),
               ],
             ),

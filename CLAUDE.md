@@ -3,6 +3,11 @@
 The owner (non-technical, Arabic-speaking) agreed on 2026-12-04 to the
 "middle way" for approvals. Talk to the owner in Gulf-friendly Arabic.
 
+**App wording (owner's rule, 2026-12-05):** every Arabic text inside the app
+is written in clear Modern Standard Arabic (الفصحى), professional in tone,
+even when the owner phrases a request in dialect. Rewrite his wording into
+Fusha; only the chat with the owner stays in Gulf Arabic.
+
 ## Merge without asking (after CI is green)
 
 Work on a branch, open a PR, wait for **CI** and **Web preview** to pass, then

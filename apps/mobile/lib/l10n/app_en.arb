@@ -203,7 +203,7 @@
   "privacyAndTerms": "Privacy & terms",
   "tabOverview": "Overview",
   "tabMyProfile": "My profile",
-  "tabBookings": "Bookings",
+  "tabBookings": "Manage bookings",
   "kpiPackages": "Packages",
   "kpiPhotos": "Photos",
   "kpiRating": "Rating",
@@ -214,5 +214,226 @@
   "readyToPublish": "Ready — switch it on",
   "sectionsLeft": "{count, plural, =1{1 section left before you go live} other{{count} sections left before you go live}}",
   "noBookingRequests": "No booking requests yet",
-  "noBookingRequestsMessage": "Clients' requests will arrive here once your profile is live."
+  "noBookingRequestsMessage": "Clients' requests will arrive here once your profile is live.",
+  "monthNames": "January,February,March,April,May,June,July,August,September,October,November,December",
+  "@monthNames": {
+    "description": "Booking calendar and settings"
+  },
+  "weekdaysShort": "Sun,Mon,Tue,Wed,Thu,Fri,Sat",
+  "@weekdaysShort": {
+    "description": "Booking calendar and settings"
+  },
+  "weekdaysLong": "Sunday,Monday,Tuesday,Wednesday,Thursday,Friday,Saturday",
+  "@weekdaysLong": {
+    "description": "Booking calendar and settings"
+  },
+  "prevMonth": "Previous month",
+  "@prevMonth": {
+    "description": "Booking calendar and settings"
+  },
+  "nextMonth": "Next month",
+  "@nextMonth": {
+    "description": "Booking calendar and settings"
+  },
+  "workSoloSummary": "Works alone · one booking a day",
+  "@workSoloSummary": {
+    "description": "Booking calendar and settings"
+  },
+  "teamSummary": "Team of {count} photographers · {count} bookings a day",
+  "@teamSummary": {
+    "description": "Booking calendar and settings",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "teamBadge": "Team of {count} photographers",
+  "@teamBadge": {
+    "description": "Booking calendar and settings",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ownerKeyLine": "The number = photographers free that day",
+  "@ownerKeyLine": {
+    "description": "Booking calendar and settings"
+  },
+  "clientKeyLine": "The number under a date = photographers free",
+  "@clientKeyLine": {
+    "description": "Booking calendar and settings"
+  },
+  "colorsMeaning": "What the colours mean",
+  "@colorsMeaning": {
+    "description": "Booking calendar and settings"
+  },
+  "keyAllFree": "Whole team free",
+  "@keyAllFree": {
+    "description": "Booking calendar and settings"
+  },
+  "keySoloFree": "Free",
+  "@keySoloFree": {
+    "description": "Booking calendar and settings"
+  },
+  "keySome": "Some bookings",
+  "@keySome": {
+    "description": "Booking calendar and settings"
+  },
+  "keyLimited": "Few places left",
+  "@keyLimited": {
+    "description": "Booking calendar and settings"
+  },
+  "keyLast": "Last photographer free",
+  "@keyLast": {
+    "description": "Booking calendar and settings"
+  },
+  "keyFull": "Fully booked",
+  "@keyFull": {
+    "description": "Booking calendar and settings"
+  },
+  "keyClosed": "Closed by you",
+  "@keyClosed": {
+    "description": "Booking calendar and settings"
+  },
+  "keyUnavailable": "Unavailable",
+  "@keyUnavailable": {
+    "description": "Booking calendar and settings"
+  },
+  "dayStatus": "Booked: {booked} · Free: {available}",
+  "@dayStatus": {
+    "description": "Booking calendar and settings",
+    "placeholders": {
+      "booked": {
+        "type": "int"
+      },
+      "available": {
+        "type": "int"
+      }
+    }
+  },
+  "dayClosedNote": "This day is closed and clients cannot book it.",
+  "@dayClosedNote": {
+    "description": "Booking calendar and settings"
+  },
+  "closeDay": "Close day",
+  "@closeDay": {
+    "description": "Booking calendar and settings"
+  },
+  "reopenDay": "Reopen day",
+  "@reopenDay": {
+    "description": "Booking calendar and settings"
+  },
+  "dayClosedDone": "Day closed",
+  "@dayClosedDone": {
+    "description": "Booking calendar and settings"
+  },
+  "dayReopenedDone": "Day reopened",
+  "@dayReopenedDone": {
+    "description": "Booking calendar and settings"
+  },
+  "photographerNumber": "Photographer {n}",
+  "@photographerNumber": {
+    "description": "Booking calendar and settings",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "slotFree": "Free",
+  "@slotFree": {
+    "description": "Booking calendar and settings"
+  },
+  "slotBooked": "Booked",
+  "@slotBooked": {
+    "description": "Booking calendar and settings"
+  },
+  "specialtyTitle": "Your main specialty",
+  "@specialtyTitle": {
+    "description": "Booking calendar and settings"
+  },
+  "specialtyHelp": "Shown as a badge on your profile. Packages can be in any category.",
+  "@specialtyHelp": {
+    "description": "Booking calendar and settings"
+  },
+  "specialtyBadge": "Specialist in {category}",
+  "@specialtyBadge": {
+    "description": "Booking calendar and settings",
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "workModeTitle": "How do you work?",
+  "@workModeTitle": {
+    "description": "Booking calendar and settings"
+  },
+  "workSoloTitle": "Alone",
+  "@workSoloTitle": {
+    "description": "Booking calendar and settings"
+  },
+  "workSoloBody": "One photographer",
+  "@workSoloBody": {
+    "description": "Booking calendar and settings"
+  },
+  "workTeamTitle": "With a team",
+  "@workTeamTitle": {
+    "description": "Booking calendar and settings"
+  },
+  "workTeamBody": "More than one",
+  "@workTeamBody": {
+    "description": "Booking calendar and settings"
+  },
+  "teamSizeTitle": "Number of photographers",
+  "@teamSizeTitle": {
+    "description": "Booking calendar and settings"
+  },
+  "teamRule": "Bookings follow the team size",
+  "@teamRule": {
+    "description": "Booking calendar and settings"
+  },
+  "bookingsPerDay": "= {count} bookings a day",
+  "@bookingsPerDay": {
+    "description": "Booking calendar and settings",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "instantConfirmTitle": "Instant confirmation",
+  "@instantConfirmTitle": {
+    "description": "Booking calendar and settings"
+  },
+  "instantConfirmBody": "When off, you approve each request yourself.",
+  "@instantConfirmBody": {
+    "description": "Booking calendar and settings"
+  },
+  "advancedSettings": "Advanced settings",
+  "@advancedSettings": {
+    "description": "Booking calendar and settings"
+  },
+  "advancedSettingsBody": "Response time, notice and buffer",
+  "@advancedSettingsBody": {
+    "description": "Booking calendar and settings"
+  },
+  "increase": "Increase",
+  "@increase": {
+    "description": "Booking calendar and settings"
+  },
+  "decrease": "Decrease",
+  "@decrease": {
+    "description": "Booking calendar and settings"
+  },
+  "publicAvailability": "Availability",
+  "@publicAvailability": {
+    "description": "Booking calendar and settings"
+  },
+  "close": "Close",
+  "@close": {
+    "description": "Booking calendar and settings"
+  }
 }

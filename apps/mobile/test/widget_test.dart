@@ -36,7 +36,7 @@ void main() {
 
     expect(_directionOf(tester, HomePage), TextDirection.rtl);
     expect(find.text('الرئيسية'), findsOneWidget);
-    expect(find.text('وش تبي تصوّر اليوم؟'), findsOneWidget);
+    expect(find.text('ماذا تريد أن تصوّر اليوم؟'), findsOneWidget);
     expect(find.text('أعراس'), findsOneWidget);
     expect(find.text('مناسبات'), findsOneWidget);
   });
@@ -116,7 +116,7 @@ void main() {
     await tester.pumpWidget(_app(InMemorySettingsStorage()));
     await tester.pumpAndSettle();
 
-    expect(find.text('الاكسبلور'), findsOneWidget);
+    expect(find.text('استكشف'), findsOneWidget);
     expect(find.text('البحث'), findsNothing);
   });
 
@@ -124,7 +124,7 @@ void main() {
     await tester.pumpWidget(_app(InMemorySettingsStorage()));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('الاكسبلور'));
+    await tester.tap(find.text('استكشف'));
     await tester.pumpAndSettle();
     expect(find.byType(ExplorePage), findsOneWidget);
     // Weddings appear as a chip and as tiles at the top of the feed.

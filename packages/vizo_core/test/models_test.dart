@@ -143,4 +143,50 @@ void main() {
     expect(AppConfig.parseProviders(''), isEmpty);
     expect(AppConfig.parseProviders('Google, apple,'), {'google', 'apple'});
   });
+
+  group('dayTone', () {
+    final today = DateTime(2026, 12, 5);
+    DayAvailability day(int d, int available, {bool closed = false}) =>
+        DayAvailability(
+          day: DateTime(2026, 12, d),
+          capacity: 3,
+          available: available,
+          closed: closed,
+        );
+
+    test('follows the colour rules', () {
+      expect(dayTone(day(4, 3), today), DayTone.past);
+      expect(dayTone(day(6, 3, closed: true), today), DayTone.closed);
+      expect(dayTone(day(6, 0), today), DayTone.full);
+      expect(dayTone(day(6, 1), today), DayTone.last);
+      expect(dayTone(day(6, 2), today), DayTone.some);
+      expect(dayTone(day(5, 3), today), DayTone.allFree);
+      expect(day(6, 1).booked, 2);
+    });
+
+    test('reads the database row', () {
+      final d = DayAvailability.fromJson(const {
+        'day': '2026-12-20',
+        'capacity': 8,
+        'available': 3,
+        'closed': false,
+      });
+      expect(d.day, DateTime(2026, 12, 20));
+      expect(d.booked, 5);
+    });
+  });
+
+  test('team size and specialty round-trip through JSON', () {
+    final p = PhotographerProfile.fromJson(const {
+      'id': 'x',
+      'display_name': 'استوديو',
+      'team_size': 4,
+      'specialty_category_id': 1,
+    });
+    expect(p.teamSize, 4);
+    expect(p.worksAlone, isFalse);
+    expect(p.toUpdateJson()['team_size'], 4);
+    expect(p.copyWith(specialtyCategoryId: null).specialtyCategoryId, isNull);
+    expect(p.copyWith(teamSize: 2).specialtyCategoryId, 1);
+  });
 }

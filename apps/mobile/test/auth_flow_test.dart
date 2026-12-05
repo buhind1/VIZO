@@ -17,7 +17,7 @@ Future<void> _openSignIn(WidgetTester tester) async {
 
 Future<void> _signIn(WidgetTester tester, String email, String password) async {
   await tester.enterText(field('البريد الإلكتروني'), email);
-  await tester.enterText(field('كلمة السر'), password);
+  await tester.enterText(field('كلمة المرور'), password);
   await tester.tap(find.widgetWithText(FilledButton, 'تسجيل الدخول'));
   await tester.pumpAndSettle();
 }
@@ -32,8 +32,8 @@ void main() {
 
     expect(find.byType(SignInPage), findsOneWidget);
     expect(field('البريد الإلكتروني'), findsOneWidget);
-    expect(field('كلمة السر'), findsOneWidget);
-    expect(find.text('نسيت كلمة السر؟'), findsOneWidget);
+    expect(field('كلمة المرور'), findsOneWidget);
+    expect(find.text('نسيت كلمة المرور؟'), findsOneWidget);
     expect(find.text('المتابعة باستخدام Apple'), findsOneWidget);
     expect(find.text('المتابعة باستخدام Google'), findsOneWidget);
   });
@@ -51,12 +51,12 @@ void main() {
 
     // A short password is refused.
     await tester.enterText(field('البريد الإلكتروني'), 'Maryam@Example.com');
-    await tester.enterText(field('كلمة السر'), '123');
+    await tester.enterText(field('كلمة المرور'), '123');
     await tester.tap(find.widgetWithText(FilledButton, 'إنشاء حساب'));
     await tester.pumpAndSettle();
-    expect(find.text('كلمة السر لازم تكون 8 أحرف على الأقل'), findsOneWidget);
+    expect(find.text('يجب ألا تقل كلمة المرور عن 8 أحرف'), findsOneWidget);
 
-    await tester.enterText(field('كلمة السر'), 'vizo2026!');
+    await tester.enterText(field('كلمة المرور'), 'vizo2026!');
     await tester.tap(find.widgetWithText(FilledButton, 'إنشاء حساب'));
     await tester.pumpAndSettle();
     expect(find.byType(VerifyCodePage), findsOneWidget);
@@ -92,7 +92,7 @@ void main() {
     await tester.tap(find.text('تسجيل الدخول أو إنشاء حساب'));
     await tester.pumpAndSettle();
     await _signIn(tester, 'maryam@example.com', 'wrong-pass');
-    expect(find.text('الإيميل أو كلمة السر غير صحيحة'), findsOneWidget);
+    expect(find.text('البريد الإلكتروني أو كلمة المرور غير صحيحة'), findsOneWidget);
     await _signIn(tester, 'maryam@example.com', 'vizo2026!');
     expect(find.byType(OnboardingPage), findsNothing);
     expect(find.text('مريم'), findsOneWidget);
@@ -109,7 +109,7 @@ void main() {
 
     await tester.tap(find.text('تسجيل الدخول أو إنشاء حساب'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('نسيت كلمة السر؟'));
+    await tester.tap(find.text('نسيت كلمة المرور؟'));
     await tester.pumpAndSettle();
     expect(find.byType(ForgotPasswordPage), findsOneWidget);
 
@@ -117,8 +117,8 @@ void main() {
     await tester.tap(find.text('أرسل الرمز'));
     await tester.pumpAndSettle();
     await tester.enterText(field('الرمز'), '123456');
-    await tester.enterText(field('كلمة السر الجديدة'), 'newpass99');
-    await tester.tap(find.text('حفظ كلمة السر والدخول'));
+    await tester.enterText(field('كلمة المرور الجديدة'), 'newpass99');
+    await tester.tap(find.text('حفظ كلمة المرور وتسجيل الدخول'));
     await tester.pumpAndSettle();
     expect(find.text('سارة'), findsOneWidget);
 

@@ -68,6 +68,9 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('إعدادات الحجز'));
     await tester.pumpAndSettle();
+    expect(find.text('تخصصك الرئيسي'), findsOneWidget);
+    await tester.tap(find.text('إعدادات متقدمة'));
+    await tester.pumpAndSettle();
     expect(find.text('مهلة الرد على الطلبات'), findsOneWidget);
     await tester.tap(find.text('حجز فوري'));
     await tester.pump();
@@ -76,11 +79,19 @@ void main() {
     await tester.tap(find.text('ساعتان'));
     await tester.tap(find.text('حفظ'));
     await tester.pumpAndSettle();
+    // Back on the main booking settings, which picked up the change.
+    expect(
+      tester.widget<Switch>(find.byType(Switch)).value,
+      isTrue,
+      reason: 'instant confirmation is now on',
+    );
+    await tester.tap(find.text('حفظ'));
+    await tester.pumpAndSettle();
 
     // Packages: a bad price is refused, then a package is added
     await tester.tap(find.text('الباقات والأسعار'));
     await tester.pumpAndSettle();
-    expect(find.text('ما عندك باقات بعد'), findsOneWidget);
+    expect(find.text('لا توجد لديك باقات بعد'), findsOneWidget);
     await _drainSnackBars(tester); // the "Saved" message would cover the button
     await tester.tap(find.text('إضافة باقة'));
     await tester.pumpAndSettle();
@@ -145,7 +156,7 @@ void main() {
     await tester.tap(find.text('حذف'));
     await tester.pumpAndSettle();
     expect(find.text('جلسة منتجات'), findsNothing);
-    expect(find.text('ما عندك باقات بعد'), findsOneWidget);
+    expect(find.text('لا توجد لديك باقات بعد'), findsOneWidget);
 
     await _drainSnackBars(tester);
   });
