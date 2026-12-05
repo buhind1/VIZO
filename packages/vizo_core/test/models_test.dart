@@ -189,4 +189,35 @@ void main() {
     expect(p.copyWith(specialtyCategoryId: null).specialtyCategoryId, isNull);
     expect(p.copyWith(teamSize: 2).specialtyCategoryId, 1);
   });
+
+  test('recurring holidays', () {
+    final friday = PhotographerProfile.fromJson(const {
+      'id': 'x',
+      'display_name': 'استوديو',
+      'holiday_mode': 'weekly',
+      'holiday_days': [5],
+    });
+    expect(friday.isHoliday(DateTime(2026, 12, 11)), isTrue); // a Friday
+    expect(friday.isHoliday(DateTime(2026, 12, 12)), isFalse);
+    expect(friday.toUpdateJson()['holiday_mode'], 'weekly');
+
+    final monthly = friday.copyWith(
+      holidayMode: HolidayMode.monthly,
+      holidayDays: [1, 15],
+    );
+    expect(monthly.isHoliday(DateTime(2027, 1, 15)), isTrue);
+    expect(monthly.isHoliday(DateTime(2027, 1, 16)), isFalse);
+    expect(
+      dayTone(
+        DayAvailability(
+          day: DateTime(2026, 12, 11),
+          capacity: 1,
+          available: 1,
+          holiday: true,
+        ),
+        DateTime(2026, 12, 5),
+      ),
+      DayTone.holiday,
+    );
+  });
 }

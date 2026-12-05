@@ -71,21 +71,25 @@ void main() {
     expect(find.text('تخصصك الرئيسي'), findsOneWidget);
     await tester.tap(find.text('إعدادات متقدمة'));
     await tester.pumpAndSettle();
-    expect(find.text('مهلة الرد على الطلبات'), findsOneWidget);
-    await tester.tap(find.text('حجز فوري'));
+    expect(find.text('مهلة الرد على الطلبات'), findsOneWidget,
+        reason: 'request mode is the default');
+    GoRouter.of(tester.element(find.text('مهلة الرد على الطلبات'))).pop();
+    await tester.pumpAndSettle();
+    await tester.tap(find.byType(Switch)); // instant confirmation on
     await tester.pump();
-    expect(find.text('مهلة الرد على الطلبات'), findsNothing,
-        reason: 'only request-mode photographers have a response window');
-    await tester.tap(find.text('ساعتان'));
     await tester.tap(find.text('حفظ'));
     await tester.pumpAndSettle();
-    // Back on the main booking settings, which picked up the change.
-    expect(
-      tester.widget<Switch>(find.byType(Switch)).value,
-      isTrue,
-      reason: 'instant confirmation is now on',
-    );
-    await tester.tap(find.text('حفظ'));
+    expect(find.text('حجز فوري'), findsOneWidget);
+
+    await tester.tap(find.text('إعدادات الحجز'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('إعدادات متقدمة'));
+    await tester.pumpAndSettle();
+    expect(find.text('مهلة الرد على الطلبات'), findsNothing,
+        reason: 'only request-mode photographers have a response window');
+    GoRouter.of(tester.element(find.text('أقل مدة قبل الموعد'))).pop();
+    await tester.pumpAndSettle();
+    GoRouter.of(tester.element(find.text('تخصصك الرئيسي'))).pop();
     await tester.pumpAndSettle();
 
     // Packages: a bad price is refused, then a package is added

@@ -34,6 +34,8 @@ class PhotographerProfile {
     this.ratingCount = 0,
     this.teamSize = 1,
     this.specialtyCategoryId,
+    this.holidayMode = HolidayMode.weekly,
+    this.holidayDays = const [],
   });
 
   factory PhotographerProfile.fromJson(Map<String, dynamic> json) {
@@ -57,6 +59,11 @@ class PhotographerProfile {
       ratingCount: (json['rating_count'] as num?)?.toInt() ?? 0,
       teamSize: (json['team_size'] as num?)?.toInt() ?? 1,
       specialtyCategoryId: (json['specialty_category_id'] as num?)?.toInt(),
+      holidayMode: HolidayMode.fromName(json['holiday_mode'] as String?),
+      holidayDays: [
+        for (final d in json['holiday_days'] as List<dynamic>? ?? const [])
+          (d as num).toInt(),
+      ]..sort(),
     );
   }
 
@@ -85,6 +92,17 @@ class PhotographerProfile {
 
   bool get worksAlone => teamSize <= 1;
 
+  /// Holidays repeat every week or every month.
+  final HolidayMode holidayMode;
+
+  /// Weekly: 0 = Sunday … 6 = Saturday. Monthly: 1–31.
+  final List<int> holidayDays;
+
+  /// Whether [day] is one of the recurring holidays.
+  bool isHoliday(DateTime day) => holidayMode == HolidayMode.weekly
+      ? holidayDays.contains(day.weekday % 7)
+      : holidayDays.contains(day.day);
+
   /// The columns a photographer is allowed to change.
   Map<String, dynamic> toUpdateJson() => {
         'display_name': displayName.trim(),
@@ -101,6 +119,8 @@ class PhotographerProfile {
         'is_published': isPublished,
         'team_size': teamSize,
         'specialty_category_id': specialtyCategoryId,
+        'holiday_mode': holidayMode.name,
+        'holiday_days': holidayDays,
       };
 
   PhotographerProfile copyWith({
@@ -118,6 +138,8 @@ class PhotographerProfile {
     bool? isPublished,
     int? teamSize,
     Object? specialtyCategoryId = _keep,
+    HolidayMode? holidayMode,
+    List<int>? holidayDays,
   }) {
     return PhotographerProfile(
       id: id,
@@ -140,6 +162,8 @@ class PhotographerProfile {
       specialtyCategoryId: identical(specialtyCategoryId, _keep)
           ? this.specialtyCategoryId
           : specialtyCategoryId as int?,
+      holidayMode: holidayMode ?? this.holidayMode,
+      holidayDays: holidayDays ?? this.holidayDays,
     );
   }
 
@@ -242,6 +266,14 @@ class PhotoPackage {
 }
 
 /// What a photographer still needs before their profile can go public.
+enum HolidayMode {
+  weekly,
+  monthly;
+
+  static HolidayMode fromName(String? name) =>
+      name == 'monthly' ? HolidayMode.monthly : HolidayMode.weekly;
+}
+
 enum PublishRequirement { categories, serviceAreas, activePackage }
 
 Set<PublishRequirement> missingForPublish({

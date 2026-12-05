@@ -6,7 +6,10 @@ import 'package:material_ui/material_ui.dart';
 import 'package:vizo_core/vizo_core.dart';
 import 'package:vizo_ui/vizo_ui.dart';
 
+import '../../../app/routes.dart';
+import '../../../core/widgets/plain_rows.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../availability/application/availability_providers.dart';
 import '../../catalog/data/categories_repository.dart';
 import '../../catalog/data/emirates_repository.dart';
 import '../../catalog/presentation/category_icon.dart';
@@ -71,59 +74,6 @@ Future<void> saveAndClose(
   }
 }
 
-class _OptionChips<T> extends StatelessWidget {
-  const _OptionChips({
-    required this.options,
-    required this.selected,
-    required this.label,
-    required this.onSelected,
-  });
-
-  final List<T> options;
-  final T selected;
-  final String Function(T) label;
-  final ValueChanged<T> onSelected;
-
-  @override
-  Widget build(BuildContext context) {
-    return Wrap(
-      spacing: VizoSpacing.xs,
-      runSpacing: VizoSpacing.xs,
-      children: [
-        for (final option in options)
-          ChoiceChip(
-            label: Text(label(option)),
-            selected: option == selected,
-            showCheckmark: false,
-            onSelected: (_) => onSelected(option),
-          ),
-      ],
-    );
-  }
-}
-
-class _FieldTitle extends StatelessWidget {
-  const _FieldTitle(this.text);
-
-  final String text;
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsetsDirectional.only(
-        top: VizoSpacing.lg,
-        bottom: VizoSpacing.xs,
-      ),
-      child: Text(
-        text,
-        style: Theme.of(context)
-            .textTheme
-            .titleSmall
-            ?.copyWith(fontWeight: FontWeight.w600),
-      ),
-    );
-  }
-}
 
 // -----------------------------------------------------------------------------
 // Professional profile
@@ -503,6 +453,9 @@ class _AreasFormState extends ConsumerState<_AreasForm> {
 // Booking settings
 // -----------------------------------------------------------------------------
 
+/// Advanced booking settings (design K1): one row per setting with its
+/// current value; tapping a row opens a sheet to choose. Booking mode lives
+/// on the main booking settings page.
 class BookingSettingsPage extends ConsumerWidget {
   const BookingSettingsPage({super.key});
 
@@ -510,7 +463,7 @@ class BookingSettingsPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.sectionBooking)),
+      appBar: AppBar(title: Text(l10n.advancedSettings)),
       body: whenLoaded(
         context,
         ref.watch(myPhotographerProfileProvider),
@@ -538,80 +491,233 @@ class _BookingFormState extends ConsumerState<_BookingForm> {
   Future<void> _save() async {
     setState(() => _busy = true);
     await saveAndClose(context, () async {
-      await ref.read(photographerRepositoryProvider).updateMine(_p);
-      ref.invalidate(myPhotographerProfileProvider);
+      // Holidays are saved on their own page; start from the saved profile.
+      final saved =
+          await ref.read(myPhotographerProfileProvider.future) ?? _p;
+      await ref.read(photographerRepositoryProvider).updateMine(
+            saved.copyWith(
+              responseWindowHours: _p.responseWindowHours,
+              minNoticeHours: _p.minNoticeHours,
+              maxAdvanceDays: _p.maxAdvanceDays,
+              bufferMinutes: _p.bufferMinutes,
+            ),
+          );
+      ref
+        ..invalidate(myPhotographerProfileProvider)
+        ..invalidate(monthAvailabilityProvider);
     });
     if (mounted) setState(() => _busy = false);
+  }
+
+  Future<void> _choose({
+    required String title,
+    required String help,
+    required List<int> options,
+    required int selected,
+    required String Function(int) label,
+    required ValueChanged<int> onChosen,
+  }) async {
+    final picked = await showModalBottomSheet<int>(
+      context: context,
+      showDragHandle: true,
+      isScrollControlled: true,
+      builder: (context) =>
+          _ChoiceSheet(
+            title: title,
+            help: help,
+            options: options,
+            selected: selected,
+            label: label,
+          ),
+    );
+    if (picked != null) setState(() => onChosen(picked));
   }
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final saved = ref.watch(myPhotographerProfileProvider).value ?? _p;
+    final muted = Theme.of(context).colorScheme.onSurfaceVariant;
 
-    return ListView(
-      padding: pageInsets(context),
+    return Column(
       children: [
-        Text(
-          l10n.bookingModeLabel,
-          style: Theme.of(context)
-              .textTheme
-              .titleSmall
-              ?.copyWith(fontWeight: FontWeight.w600),
-        ),
-        const VizoGap(VizoSpacing.xs),
-        for (final mode in BookingMode.values)
-          ListTile(
-            contentPadding: EdgeInsets.zero,
-            selected: _p.bookingMode == mode,
-            selectedColor: Theme.of(context).colorScheme.onSurface,
-            leading: Icon(
-              _p.bookingMode == mode
-                  ? Icons.radio_button_checked
-                  : Icons.radio_button_unchecked,
+        Expanded(
+          child: ListView(
+            padding: EdgeInsetsDirectional.only(
+              bottom: bottomClearance(context),
             ),
-            title: Text(bookingModeLabel(l10n, mode)),
-            subtitle: Text(
-              mode == BookingMode.instant
-                  ? l10n.bookingModeInstantBody
-                  : l10n.bookingModeRequestBody,
-            ),
-            onTap: () =>
-                setState(() => _p = _p.copyWith(bookingMode: mode)),
+            children: [
+              Padding(
+                padding: const EdgeInsetsDirectional.fromSTEB(
+                  VizoSpacing.lg,
+                  0,
+                  VizoSpacing.lg,
+                  VizoSpacing.xs,
+                ),
+                child: Text(
+                  l10n.advancedIntro,
+                  style: TextStyle(fontSize: 13, color: muted),
+                ),
+              ),
+              if (_p.bookingMode == BookingMode.request) ...[
+                PlainSectionTitle(l10n.sectionRequests),
+                PlainRow(
+                  icon: Icons.schedule_outlined,
+                  label: l10n.responseWindowLabel,
+                  subtitle: l10n.responseWindowSub,
+                  value: l10n.hoursCount(_p.responseWindowHours),
+                  onTap: () => _choose(
+                    title: l10n.responseWindowLabel,
+                    help: l10n.responseSheetHelp,
+                    options: PhotographerOptions.responseWindowHours,
+                    selected: _p.responseWindowHours,
+                    label: (h) => l10n.hoursCount(h),
+                    onChosen: (h) =>
+                        _p = _p.copyWith(responseWindowHours: h),
+                  ),
+                ),
+              ],
+              PlainSectionTitle(l10n.sectionTimes),
+              PlainRow(
+                icon: Icons.hourglass_empty_rounded,
+                label: l10n.minNoticeLabel,
+                subtitle: l10n.minNoticeSub,
+                value: formatNoticeHours(l10n, _p.minNoticeHours),
+                onTap: () => _choose(
+                  title: l10n.minNoticeLabel,
+                  help: l10n.minNoticeSheetHelp,
+                  options: PhotographerOptions.minNoticeHours,
+                  selected: _p.minNoticeHours,
+                  label: (h) => formatNoticeHours(l10n, h),
+                  onChosen: (h) => _p = _p.copyWith(minNoticeHours: h),
+                ),
+              ),
+              const PlainDivider(),
+              PlainRow(
+                icon: Icons.date_range_outlined,
+                label: l10n.maxAdvanceLabel,
+                value: formatAdvanceDays(l10n, _p.maxAdvanceDays),
+                onTap: () => _choose(
+                  title: l10n.maxAdvanceLabel,
+                  help: l10n.maxAdvanceSheetHelp,
+                  options: PhotographerOptions.maxAdvanceDays,
+                  selected: _p.maxAdvanceDays,
+                  label: (d) => formatAdvanceDays(l10n, d),
+                  onChosen: (d) => _p = _p.copyWith(maxAdvanceDays: d),
+                ),
+              ),
+              const PlainDivider(),
+              PlainRow(
+                icon: Icons.pause_circle_outline,
+                label: l10n.bufferLabel,
+                value: formatMinutes(l10n, _p.bufferMinutes),
+                onTap: () => _choose(
+                  title: l10n.bufferLabel,
+                  help: l10n.bufferSheetHelp,
+                  options: PhotographerOptions.bufferMinutes,
+                  selected: _p.bufferMinutes,
+                  label: (m) => formatMinutes(l10n, m),
+                  onChosen: (m) => _p = _p.copyWith(bufferMinutes: m),
+                ),
+              ),
+              PlainSectionTitle(l10n.sectionHolidays),
+              PlainRow(
+                icon: Icons.wb_sunny_outlined,
+                label: l10n.recurringHolidays,
+                subtitle: l10n.recurringHolidaysSub,
+                value: holidaysValue(l10n, saved),
+                onTap: () => context.go(AppRoutes.dashboardHolidays),
+              ),
+            ],
           ),
-        if (_p.bookingMode == BookingMode.request) ...[
-          _FieldTitle(l10n.responseWindowLabel),
-          _OptionChips<int>(
-            options: PhotographerOptions.responseWindowHours,
-            selected: _p.responseWindowHours,
-            label: (h) => l10n.hoursCount(h),
-            onSelected: (h) =>
-                setState(() => _p = _p.copyWith(responseWindowHours: h)),
+        ),
+        Padding(
+          padding: EdgeInsetsDirectional.fromSTEB(
+            VizoSpacing.lg,
+            VizoSpacing.sm,
+            VizoSpacing.lg,
+            bottomClearance(context, extra: VizoSpacing.md),
           ),
-        ],
-        _FieldTitle(l10n.minNoticeLabel),
-        _OptionChips<int>(
-          options: PhotographerOptions.minNoticeHours,
-          selected: _p.minNoticeHours,
-          label: (h) => formatNoticeHours(l10n, h),
-          onSelected: (h) => setState(() => _p = _p.copyWith(minNoticeHours: h)),
+          child: SaveButton(busy: _busy, onPressed: _save),
         ),
-        _FieldTitle(l10n.maxAdvanceLabel),
-        _OptionChips<int>(
-          options: PhotographerOptions.maxAdvanceDays,
-          selected: _p.maxAdvanceDays,
-          label: (d) => formatAdvanceDays(l10n, d),
-          onSelected: (d) => setState(() => _p = _p.copyWith(maxAdvanceDays: d)),
-        ),
-        _FieldTitle(l10n.bufferLabel),
-        _OptionChips<int>(
-          options: PhotographerOptions.bufferMinutes,
-          selected: _p.bufferMinutes,
-          label: (m) => formatMinutes(l10n, m),
-          onSelected: (m) => setState(() => _p = _p.copyWith(bufferMinutes: m)),
-        ),
-        const VizoGap(VizoSpacing.xl),
-        SaveButton(busy: _busy, onPressed: _save),
       ],
+    );
+  }
+}
+
+/// "كل جمعة وسبت", "كل شهر: 1، 15" or "لا توجد".
+String holidaysValue(AppLocalizations l10n, PhotographerProfile p) {
+  if (p.holidayDays.isEmpty) return l10n.holidaysNone;
+  if (p.holidayMode == HolidayMode.weekly) {
+    final names = l10n.weekdaysShort.split(',');
+    return l10n.holidaysEveryWeek(
+      p.holidayDays.map((d) => names[d]).join(l10n.wordAnd),
+    );
+  }
+  return l10n.holidaysEveryMonth(p.holidayDays.join('، '));
+}
+
+class _ChoiceSheet extends StatelessWidget {
+  const _ChoiceSheet({
+    required this.title,
+    required this.help,
+    required this.options,
+    required this.selected,
+    required this.label,
+  });
+
+  final String title;
+  final String help;
+  final List<int> options;
+  final int selected;
+  final String Function(int) label;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final scheme = Theme.of(context).colorScheme;
+    return SafeArea(
+      child: Padding(
+        padding: const EdgeInsetsDirectional.fromSTEB(
+          VizoSpacing.lg,
+          0,
+          VizoSpacing.lg,
+          VizoSpacing.md,
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
+              title,
+              style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w700),
+            ),
+            const VizoGap(VizoSpacing.xxs),
+            Text(
+              help,
+              style: TextStyle(fontSize: 13, color: scheme.onSurfaceVariant),
+            ),
+            const VizoGap(VizoSpacing.sm),
+            for (final o in options)
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                leading: Icon(
+                  o == selected
+                      ? Icons.radio_button_checked
+                      : Icons.radio_button_unchecked,
+                  color: o == selected ? scheme.onSurface : null,
+                ),
+                title: Text(label(o)),
+                onTap: () => Navigator.of(context).pop(o),
+              ),
+            const VizoGap(VizoSpacing.sm),
+            FilledButton(
+              onPressed: () => Navigator.of(context).pop(),
+              child: Text(l10n.done),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

@@ -327,11 +327,14 @@ class DemoBackend
       final beyond = d.isAfter(
         today.add(Duration(days: profile.maxAdvanceDays)),
       );
+      final isHoliday = profile.isHoliday(d);
       out.add(DayAvailability(
         day: d,
         capacity: cap,
-        available: !isOwner && (isClosed || beyond) ? 0 : cap - booked,
+        available:
+            !isOwner && (isClosed || isHoliday || beyond) ? 0 : cap - booked,
         closed: isOwner && isClosed,
+        holiday: isOwner && isHoliday,
       ));
     }
     return out;

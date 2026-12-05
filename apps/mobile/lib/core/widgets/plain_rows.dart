@@ -7,6 +7,7 @@ class PlainRow extends StatelessWidget {
     required this.icon,
     required this.label,
     this.value,
+    this.subtitle,
     this.valueColor,
     this.onTap,
     this.danger = false,
@@ -16,6 +17,7 @@ class PlainRow extends StatelessWidget {
   final IconData icon;
   final String label;
   final String? value;
+  final String? subtitle;
   final Color? valueColor;
   final VoidCallback? onTap;
   final bool danger;
@@ -39,9 +41,21 @@ class PlainRow extends StatelessWidget {
               Icon(icon, size: 22, color: color),
               const VizoGap(VizoSpacing.md),
               Expanded(
-                child: Text(
-                  label,
-                  style: theme.textTheme.bodyLarge?.copyWith(color: color),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      label,
+                      style: theme.textTheme.bodyLarge?.copyWith(color: color),
+                    ),
+                    if (subtitle != null)
+                      Text(
+                        subtitle!,
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: theme.colorScheme.onSurfaceVariant,
+                        ),
+                      ),
+                  ],
                 ),
               ),
               if (value != null) ...[

@@ -221,13 +221,15 @@ class _OwnerDay extends StatelessWidget {
 
     final Color fill = switch (tone) {
       DayTone.full => VizoColors.charcoal,
-      DayTone.closed => scheme.onSurface.withValues(alpha: 0.06),
+      DayTone.closed ||
+      DayTone.holiday =>
+        scheme.onSurface.withValues(alpha: 0.06),
       _ => Colors.transparent,
     };
     final Color dateColor = switch (tone) {
       DayTone.past => ToneColors.muted,
       DayTone.full => Colors.white,
-      DayTone.closed => scheme.onSurfaceVariant,
+      DayTone.closed || DayTone.holiday => scheme.onSurfaceVariant,
       _ => scheme.onSurface,
     };
     final Widget mark = switch (tone) {
@@ -236,6 +238,8 @@ class _OwnerDay extends StatelessWidget {
         const Icon(Icons.close_rounded, size: 16, color: VizoColors.orange),
       DayTone.closed =>
         Icon(Icons.lock_outline, size: 15, color: scheme.onSurfaceVariant),
+      DayTone.holiday =>
+        Icon(Icons.wb_sunny_outlined, size: 15, color: scheme.onSurfaceVariant),
       _ => Container(
           constraints: const BoxConstraints(minWidth: 24),
           height: 20,
@@ -259,7 +263,10 @@ class _OwnerDay extends StatelessWidget {
 
     final border = selected
         ? Border.all(color: scheme.onSurface, width: 2)
-        : tone == DayTone.past || tone == DayTone.full || tone == DayTone.closed
+        : tone == DayTone.past ||
+                tone == DayTone.full ||
+                tone == DayTone.closed ||
+                tone == DayTone.holiday
             ? null
             : Border.all(color: scheme.outlineVariant);
 
@@ -321,7 +328,9 @@ class _ClientDay extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    final unavailable = tone == DayTone.full || tone == DayTone.closed;
+    final unavailable = tone == DayTone.full ||
+        tone == DayTone.closed ||
+        tone == DayTone.holiday;
     final (fg, _) = ToneColors.of(tone);
     final showCount = !unavailable && tone != DayTone.past;
 
@@ -525,6 +534,20 @@ Widget fullMark() => Container(
         borderRadius: BorderRadius.circular(7),
       ),
       child: const Icon(Icons.close_rounded, size: 13, color: VizoColors.orange),
+    );
+
+Widget holidayMark(BuildContext context) => Container(
+      width: 24,
+      height: 20,
+      decoration: BoxDecoration(
+        color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.06),
+        borderRadius: BorderRadius.circular(7),
+      ),
+      child: Icon(
+        Icons.wb_sunny_outlined,
+        size: 13,
+        color: Theme.of(context).colorScheme.onSurfaceVariant,
+      ),
     );
 
 Widget closedMark(BuildContext context) => Container(

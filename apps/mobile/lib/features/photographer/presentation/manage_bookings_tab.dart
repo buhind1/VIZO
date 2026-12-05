@@ -156,6 +156,7 @@ class _ManageBookingsTabState extends ConsumerState<ManageBookingsTab> {
                   ],
                   (fullMark(), l10n.keyFull),
                   (closedMark(context), l10n.keyClosed),
+                  (holidayMark(context), l10n.keyHoliday),
                 ],
               ),
             ),
@@ -213,15 +214,24 @@ class _DayDetails extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      day.closed
-                          ? l10n.dayClosedNote
-                          : l10n.dayStatus(day.booked, day.available),
+                      day.holiday
+                          ? l10n.dayHolidayNote
+                          : day.closed
+                              ? l10n.dayClosedNote
+                              : l10n.dayStatus(day.booked, day.available),
                       style: TextStyle(fontSize: 12.5, color: muted),
                     ),
                   ],
                 ),
               ),
               const VizoGap(VizoSpacing.xs),
+              if (day.holiday)
+                TextButton(
+                  style: TextButton.styleFrom(minimumSize: const Size(0, 44)),
+                  onPressed: () => context.go(AppRoutes.dashboardHolidays),
+                  child: Text(l10n.editHolidays),
+                )
+              else
               OutlinedButton.icon(
                 // The theme makes buttons full width; this one sits in a row.
                 style: OutlinedButton.styleFrom(

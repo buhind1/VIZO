@@ -1,6 +1,6 @@
 -- Run with: supabase test db
 begin;
-select plan(12);
+select plan(17);
 
 insert into auth.users (id, email, raw_user_meta_data) values
   ('bbbbbbbb-0000-0000-0000-000000000001', 'team@test.vizo', '{}'),
@@ -48,6 +48,29 @@ select is(
      'bbbbbbbb-0000-0000-0000-000000000001', current_date, current_date + 400)),
   63, 'at most 63 days are returned');
 
+select lives_ok($$
+  update public.photographer_profiles
+  set holiday_mode = 'weekly',
+      holiday_days = array[extract(dow from current_date + 4)::smallint]
+  where id = 'bbbbbbbb-0000-0000-0000-000000000001'
+$$, 'a photographer picks a weekly holiday');
+
+select ok(
+  (select holiday from public.photographer_availability(
+     'bbbbbbbb-0000-0000-0000-000000000001', current_date + 4, current_date + 4)),
+  'the owner sees the weekly holiday');
+
+select ok(
+  (select holiday from public.photographer_availability(
+     'bbbbbbbb-0000-0000-0000-000000000001', current_date + 11, current_date + 11)),
+  'the holiday repeats the next week');
+
+select throws_ok($$
+  update public.photographer_profiles
+  set holiday_mode = 'weekly', holiday_days = '{7}'
+  where id = 'bbbbbbbb-0000-0000-0000-000000000001'
+$$, '23514', null, 'a weekly holiday is a day of the week');
+
 -- A client --------------------------------------------------------------------------------
 reset role;
 update public.photographer_profiles set is_published = true
@@ -78,6 +101,11 @@ select is(
   (select available from public.photographer_availability(
      'bbbbbbbb-0000-0000-0000-000000000001', current_date + 1, current_date + 1)),
   3, 'an open day shows the whole team as available');
+
+select is(
+  (select available from public.photographer_availability(
+     'bbbbbbbb-0000-0000-0000-000000000001', current_date + 4, current_date + 4)),
+  0, 'a holiday shows as unavailable to clients');
 
 select * from finish();
 rollback;

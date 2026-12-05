@@ -1187,5 +1187,146 @@
   "close": "إغلاق",
   "@close": {
     "description": "Booking calendar and settings"
+  },
+  "keyHoliday": "إجازة ثابتة",
+  "@keyHoliday": {
+    "description": "Advanced booking settings and holidays"
+  },
+  "dayHolidayNote": "هذا اليوم من إجازاتك الثابتة.",
+  "@dayHolidayNote": {
+    "description": "Advanced booking settings and holidays"
+  },
+  "editHolidays": "تعديل الإجازات",
+  "@editHolidays": {
+    "description": "Advanced booking settings and holidays"
+  },
+  "advancedIntro": "تتحكم هذه الإعدادات في متى وكيف يحجز العملاء.",
+  "@advancedIntro": {
+    "description": "Advanced booking settings and holidays"
+  },
+  "sectionRequests": "الطلبات",
+  "@sectionRequests": {
+    "description": "Advanced booking settings and holidays"
+  },
+  "sectionTimes": "المواعيد",
+  "@sectionTimes": {
+    "description": "Advanced booking settings and holidays"
+  },
+  "sectionHolidays": "الإجازات",
+  "@sectionHolidays": {
+    "description": "Advanced booking settings and holidays"
+  },
+  "responseWindowSub": "يُلغى الطلب تلقائياً إن لم ترد",
+  "@responseWindowSub": {
+    "description": "Advanced booking settings and holidays"
+  },
+  "responseSheetHelp": "إن لم ترد على الطلب خلال هذه المدة، يُلغى تلقائياً.",
+  "@responseSheetHelp": {
+    "description": "Advanced booking settings and holidays"
+  },
+  "minNoticeSub": "لا تُقبل الحجوزات في اللحظة الأخيرة",
+  "@minNoticeSub": {
+    "description": "Advanced booking settings and holidays"
+  },
+  "minNoticeSheetHelp": "أقل وقت يجب أن يفصل بين لحظة الحجز وموعد الجلسة.",
+  "@minNoticeSheetHelp": {
+    "description": "Advanced booking settings and holidays"
+  },
+  "maxAdvanceSheetHelp": "إلى أي مدى يمكن للعملاء الحجز مسبقاً.",
+  "@maxAdvanceSheetHelp": {
+    "description": "Advanced booking settings and holidays"
+  },
+  "bufferSheetHelp": "وقت للراحة والتنقل بين جلسة وأخرى.",
+  "@bufferSheetHelp": {
+    "description": "Advanced booking settings and holidays"
+  },
+  "done": "تم",
+  "@done": {
+    "description": "Advanced booking settings and holidays"
+  },
+  "recurringHolidays": "الإجازات الثابتة",
+  "@recurringHolidays": {
+    "description": "Advanced booking settings and holidays"
+  },
+  "recurringHolidaysSub": "أيام لا تستقبل فيها حجوزات",
+  "@recurringHolidaysSub": {
+    "description": "Advanced booking settings and holidays"
+  },
+  "holidaysWeekly": "أسبوعية",
+  "@holidaysWeekly": {
+    "description": "Advanced booking settings and holidays"
+  },
+  "holidaysMonthly": "شهرية",
+  "@holidaysMonthly": {
+    "description": "Advanced booking settings and holidays"
+  },
+  "holidaysWeeklyHint": "اختر أيام الإجازة التي تتكرر كل أسبوع.",
+  "@holidaysWeeklyHint": {
+    "description": "Advanced booking settings and holidays"
+  },
+  "holidaysMonthlyHint": "اختر أيام الإجازة التي تتكرر كل شهر.",
+  "@holidaysMonthlyHint": {
+    "description": "Advanced booking settings and holidays"
+  },
+  "holidaysNone": "لا توجد",
+  "@holidaysNone": {
+    "description": "Advanced booking settings and holidays"
+  },
+  "holidaysNoneSummary": "لم تختر أيام إجازة بعد.",
+  "@holidaysNoneSummary": {
+    "description": "Advanced booking settings and holidays"
+  },
+  "holidaysEveryWeek": "كل {days}",
+  "@holidaysEveryWeek": {
+    "description": "Advanced booking settings and holidays",
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "holidaysEveryMonth": "كل شهر: {days}",
+  "@holidaysEveryMonth": {
+    "description": "Advanced booking settings and holidays",
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "holidaysWeeklySummary": "لن تستقبل حجوزات يوم {days} من كل أسبوع.",
+  "@holidaysWeeklySummary": {
+    "description": "Advanced booking settings and holidays",
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "holidaysMonthlySummary": "لن تستقبل حجوزات في الأيام {days} من كل شهر. إذا لم يكن اليوم موجوداً في الشهر، مثل 31، يُتخطّى.",
+  "@holidaysMonthlySummary": {
+    "description": "Advanced booking settings and holidays",
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "wordAnd": " و",
+  "@wordAnd": {
+    "description": "Advanced booking settings and holidays"
+  },
+  "previewMonth": "معاينة: {month}",
+  "@previewMonth": {
+    "description": "Advanced booking settings and holidays",
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "holidaySelected": "يوم إجازة",
+  "@holidaySelected": {
+    "description": "Advanced booking settings and holidays"
   }
 }
