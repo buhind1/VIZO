@@ -1,5 +1,4 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:vizo_mobile/features/auth/data/demo_backend.dart';
 
 import 'helpers.dart';

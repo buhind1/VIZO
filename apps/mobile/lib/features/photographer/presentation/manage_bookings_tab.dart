@@ -223,6 +223,11 @@ class _DayDetails extends StatelessWidget {
               ),
               const VizoGap(VizoSpacing.xs),
               OutlinedButton.icon(
+                // The theme makes buttons full width; this one sits in a row.
+                style: OutlinedButton.styleFrom(
+                  minimumSize: const Size(0, 44),
+                  padding: const EdgeInsets.symmetric(horizontal: 14),
+                ),
                 onPressed: busy ? null : onToggleClosed,
                 icon: Icon(
                   day.closed ? Icons.lock_open_outlined : Icons.lock_outline,
