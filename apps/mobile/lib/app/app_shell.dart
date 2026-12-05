@@ -8,13 +8,27 @@ import '../l10n/app_localizations.dart';
 /// The four main tabs, with a floating, frosted-glass navigation bar that
 /// pages scroll underneath.
 class AppShell extends StatelessWidget {
-  const AppShell({required this.navigationShell, super.key});
+  const AppShell({
+    required this.navigationShell,
+    required this.location,
+    super.key,
+  });
 
   final StatefulNavigationShell navigationShell;
+
+  /// Current path; the bar shows only on the four main tabs, not on inner
+  /// pages (which have their own back button and actions at the bottom).
+  final String location;
+
+  static const _tabRoots = {'/', '/explore', '/bookings', '/account'};
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+
+    if (!_tabRoots.contains(location)) {
+      return Scaffold(body: navigationShell);
+    }
 
     return Scaffold(
       extendBody: true,
