@@ -152,11 +152,14 @@ void main() {
     await signUp(tester, email: 'client@example.com', name: 'خالد');
 
     expect(find.text('عميل'), findsOneWidget);
+    // Deleting lives in Personal info.
+    await tester.tap(find.text('البيانات الشخصية'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('حذف الحساب'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('إلغاء'));
     await tester.pumpAndSettle();
-    expect(find.text('خالد'), findsOneWidget);
+    expect(find.byType(AlertDialog), findsNothing);
 
     await tester.tap(find.text('حذف الحساب'));
     await tester.pumpAndSettle();

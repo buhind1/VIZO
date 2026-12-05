@@ -49,7 +49,7 @@ void main() {
 
     await tester.tap(find.text('حسابي'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('الإعدادات'));
+    await tester.tap(find.text('اللغة'));
     await tester.pumpAndSettle();
     expect(find.byType(SettingsPage), findsOneWidget);
 

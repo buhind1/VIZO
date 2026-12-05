@@ -55,8 +55,42 @@ abstract final class VizoTheme {
       borderRadius: BorderRadius.circular(VizoRadii.md),
     );
 
+    final base = ThemeData(
+      useMaterial3: true,
+      colorScheme: scheme,
+      fontFamily: VizoTypography.fontFamily,
+    ).textTheme;
+    // A calmer, more compact scale than Material's defaults.
+    final textTheme = base.copyWith(
+      headlineMedium: base.headlineMedium?.copyWith(
+        fontSize: 26,
+        fontWeight: FontWeight.w700,
+      ),
+      headlineSmall: base.headlineSmall?.copyWith(
+        fontSize: 22,
+        fontWeight: FontWeight.w700,
+      ),
+      titleLarge: base.titleLarge?.copyWith(
+        fontSize: 19,
+        fontWeight: FontWeight.w700,
+      ),
+      titleMedium: base.titleMedium?.copyWith(
+        fontSize: 15,
+        fontWeight: FontWeight.w600,
+      ),
+      titleSmall: base.titleSmall?.copyWith(
+        fontSize: 14,
+        fontWeight: FontWeight.w600,
+      ),
+      bodyLarge: base.bodyLarge?.copyWith(fontSize: 15),
+      bodyMedium: base.bodyMedium?.copyWith(fontSize: 14),
+      bodySmall: base.bodySmall?.copyWith(fontSize: 12.5),
+      labelLarge: base.labelLarge?.copyWith(fontSize: 14),
+    );
+
     return ThemeData(
       useMaterial3: true,
+      textTheme: textTheme,
       colorScheme: scheme,
       fontFamily: VizoTypography.fontFamily,
       scaffoldBackgroundColor: scheme.surface,
@@ -66,6 +100,19 @@ abstract final class VizoTheme {
         foregroundColor: scheme.onSurface,
         elevation: 0,
         scrolledUnderElevation: 0,
+        titleTextStyle: textTheme.titleLarge?.copyWith(color: scheme.onSurface),
+      ),
+      listTileTheme: ListTileThemeData(
+        titleTextStyle: textTheme.bodyLarge?.copyWith(color: scheme.onSurface),
+        subtitleTextStyle:
+            textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
+        iconColor: scheme.onSurface,
+        minVerticalPadding: 10,
+      ),
+      dividerTheme: DividerThemeData(
+        color: scheme.outlineVariant,
+        thickness: 1,
+        space: 1,
       ),
       cardTheme: CardThemeData(
         elevation: 0,

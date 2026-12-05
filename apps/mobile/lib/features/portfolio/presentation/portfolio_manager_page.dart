@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../../core/layout.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:vizo_core/vizo_core.dart';
 import 'package:vizo_ui/vizo_ui.dart';
@@ -147,7 +148,7 @@ class _PortfolioManagerPageState extends ConsumerState<PortfolioManagerPage> {
                     VizoSpacing.md,
                     0,
                     VizoSpacing.md,
-                    96,
+                    bottomClearance(context, extra: 96),
                   ),
                   sliver: SliverGrid.builder(
                     gridDelegate:

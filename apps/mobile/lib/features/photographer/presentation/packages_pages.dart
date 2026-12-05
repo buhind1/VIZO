@@ -1,4 +1,5 @@
 import 'package:flutter/services.dart';
+import '../../../core/layout.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -43,7 +44,7 @@ class PackagesPage extends ConsumerWidget {
                   VizoSpacing.md + 4,
                   VizoSpacing.md,
                   VizoSpacing.md + 4,
-                  96,
+                  bottomClearance(context, extra: 96),
                 ),
                 itemCount: packages.length,
                 separatorBuilder: (_, _) => const VizoGap(VizoSpacing.sm),
@@ -206,7 +207,7 @@ class _PackageEditorPageState extends ConsumerState<PackageEditorPage> {
         ],
       ),
       body: ListView(
-        padding: const EdgeInsetsDirectional.all(VizoSpacing.lg),
+        padding: pageInsets(context),
         children: [
           TextField(
             controller: _title,
