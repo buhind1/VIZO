@@ -855,5 +855,13 @@
   "aedShort": "AED",
   "@aedShort": {
     "description": "Currency suffix in price fields"
+  },
+  "homeNoPhotographersYet": "Photographers will appear here once they publish.",
+  "@homeNoPhotographersYet": {
+    "description": "Home"
+  },
+  "homeNoRatingsYet": "No ratings yet; the best-rated photographers will appear here.",
+  "@homeNoRatingsYet": {
+    "description": "Home"
   }
 }
