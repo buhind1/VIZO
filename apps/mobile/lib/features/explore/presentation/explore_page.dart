@@ -132,7 +132,11 @@ class _ExplorePageState extends ConsumerState<ExplorePage> {
         body: Stack(
           children: [
             Positioned.fill(child: content),
-            SafeArea(
+            PositionedDirectional(
+              top: 0,
+              start: 0,
+              end: 0,
+              child: SafeArea(
               child: Padding(
                 padding: const EdgeInsetsDirectional.fromSTEB(
                   VizoSpacing.md,
@@ -171,6 +175,7 @@ class _ExplorePageState extends ConsumerState<ExplorePage> {
                     ),
                   ],
                 ),
+              ),
               ),
             ),
           ],
