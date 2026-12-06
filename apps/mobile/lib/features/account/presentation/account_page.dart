@@ -387,6 +387,11 @@ class _SettingsRows extends ConsumerWidget {
             onTap: () => context.go(AppRoutes.editProfile),
           ),
           PlainRow(
+            icon: Icons.favorite_border_rounded,
+            label: l10n.favoritesTitle,
+            onTap: () => context.push(AppRoutes.favorites),
+          ),
+          PlainRow(
             icon: Icons.notifications_none_rounded,
             label: l10n.notificationsTitle,
             onTap: () => context.push(AppRoutes.notifications),

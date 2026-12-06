@@ -623,5 +623,237 @@
   "noPackagesYet": "No packages yet",
   "@noPackagesYet": {
     "description": "Public photographer page"
+  },
+  "searchTooltip": "Search",
+  "@searchTooltip": {
+    "description": "Explore, search and favourites"
+  },
+  "feedAll": "All",
+  "@feedAll": {
+    "description": "Explore, search and favourites"
+  },
+  "feedSave": "Save",
+  "@feedSave": {
+    "description": "Explore, search and favourites"
+  },
+  "feedShare": "Share",
+  "@feedShare": {
+    "description": "Explore, search and favourites"
+  },
+  "feedWork": "Work",
+  "@feedWork": {
+    "description": "Explore, search and favourites"
+  },
+  "feedProfile": "Profile",
+  "@feedProfile": {
+    "description": "Explore, search and favourites"
+  },
+  "bookFrom": "Book · from {price}",
+  "@bookFrom": {
+    "description": "Explore, search and favourites",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "feedEmpty": "No work to show yet",
+  "@feedEmpty": {
+    "description": "Explore, search and favourites"
+  },
+  "feedEmptyBody": "When photographers publish their work, it will appear here.",
+  "@feedEmptyBody": {
+    "description": "Explore, search and favourites"
+  },
+  "savedToFavorites": "Saved to favourites",
+  "@savedToFavorites": {
+    "description": "Explore, search and favourites"
+  },
+  "removedFromFavorites": "Removed from favourites",
+  "@removedFromFavorites": {
+    "description": "Explore, search and favourites"
+  },
+  "signInToSave": "Sign in to save photographers",
+  "@signInToSave": {
+    "description": "Explore, search and favourites"
+  },
+  "recentSearches": "Recent searches",
+  "@recentSearches": {
+    "description": "Explore, search and favourites"
+  },
+  "browseByType": "Browse by type",
+  "@browseByType": {
+    "description": "Explore, search and favourites"
+  },
+  "quickSearch": "Quick search",
+  "@quickSearch": {
+    "description": "Explore, search and favourites"
+  },
+  "anyDay": "Any day",
+  "@anyDay": {
+    "description": "Explore, search and favourites"
+  },
+  "allEmirates": "All emirates",
+  "@allEmirates": {
+    "description": "Explore, search and favourites"
+  },
+  "priceAndSort": "Price and order",
+  "@priceAndSort": {
+    "description": "Explore, search and favourites"
+  },
+  "suggestionCategory": "Type",
+  "@suggestionCategory": {
+    "description": "Explore, search and favourites"
+  },
+  "suggestionEmirate": "Emirate",
+  "@suggestionEmirate": {
+    "description": "Explore, search and favourites"
+  },
+  "searchFor": "Search for “{query}”",
+  "@searchFor": {
+    "description": "Explore, search and favourites",
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "resultsCount": "{count, plural, =0{No results} =1{1 photographer} other{{count} photographers}}",
+  "@resultsCount": {
+    "description": "Explore, search and favourites",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sortLabel": "Order",
+  "@sortLabel": {
+    "description": "Explore, search and favourites"
+  },
+  "sortBest": "Best match",
+  "@sortBest": {
+    "description": "Explore, search and favourites"
+  },
+  "sortRating": "Top rated",
+  "@sortRating": {
+    "description": "Explore, search and favourites"
+  },
+  "sortPrice": "Lowest price",
+  "@sortPrice": {
+    "description": "Explore, search and favourites"
+  },
+  "sortNewest": "Newest",
+  "@sortNewest": {
+    "description": "Explore, search and favourites"
+  },
+  "filtersTitle": "Filters",
+  "@filtersTitle": {
+    "description": "Explore, search and favourites"
+  },
+  "filterDate": "Date",
+  "@filterDate": {
+    "description": "Explore, search and favourites"
+  },
+  "filterEmirates": "Emirate",
+  "@filterEmirates": {
+    "description": "Explore, search and favourites"
+  },
+  "filterCategory": "Type",
+  "@filterCategory": {
+    "description": "Explore, search and favourites"
+  },
+  "filterPrice": "Price (lowest package)",
+  "@filterPrice": {
+    "description": "Explore, search and favourites"
+  },
+  "priceFrom": "From",
+  "@priceFrom": {
+    "description": "Explore, search and favourites"
+  },
+  "priceTo": "To",
+  "@priceTo": {
+    "description": "Explore, search and favourites"
+  },
+  "otherOptions": "More options",
+  "@otherOptions": {
+    "description": "Explore, search and favourites"
+  },
+  "instantOnly": "Instant confirmation only",
+  "@instantOnly": {
+    "description": "Explore, search and favourites"
+  },
+  "instantOnlyBody": "Photographers who confirm at once",
+  "@instantOnlyBody": {
+    "description": "Explore, search and favourites"
+  },
+  "clearAll": "Clear all",
+  "@clearAll": {
+    "description": "Explore, search and favourites"
+  },
+  "showResults": "Show results",
+  "@showResults": {
+    "description": "Explore, search and favourites"
+  },
+  "chooseDate": "Choose a date",
+  "@chooseDate": {
+    "description": "Explore, search and favourites"
+  },
+  "dateFilterNote": "Only photographers free on this day are shown.",
+  "@dateFilterNote": {
+    "description": "Explore, search and favourites"
+  },
+  "availableOn": "{count} free on {date}",
+  "@availableOn": {
+    "description": "Explore, search and favourites",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "fromPrice": "From {price}",
+  "@fromPrice": {
+    "description": "Explore, search and favourites",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "noResults": "No matching results",
+  "@noResults": {
+    "description": "Explore, search and favourites"
+  },
+  "noResultsBody": "Try another word or fewer filters.",
+  "@noResultsBody": {
+    "description": "Explore, search and favourites"
+  },
+  "favoritesTitle": "Favourites",
+  "@favoritesTitle": {
+    "description": "Explore, search and favourites"
+  },
+  "favoritesEmpty": "Save the photographers you like",
+  "@favoritesEmpty": {
+    "description": "Explore, search and favourites"
+  },
+  "favoritesEmptyBody": "Tap the heart in Explore to find them here later.",
+  "@favoritesEmptyBody": {
+    "description": "Explore, search and favourites"
+  },
+  "anyType": "All types",
+  "@anyType": {
+    "description": "Explore, search and favourites"
+  },
+  "photographerLabel": "Photographer",
+  "@photographerLabel": {
+    "description": "Search suggestion kind"
+  },
+  "aedShort": "AED",
+  "@aedShort": {
+    "description": "Currency suffix in price fields"
   }
 }

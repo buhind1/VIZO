@@ -25,6 +25,11 @@ class HomePage extends ConsumerWidget {
         titleSpacing: VizoSpacing.md + 4,
         actions: [
           IconButton(
+            tooltip: l10n.searchTooltip,
+            icon: const Icon(Icons.search_rounded),
+            onPressed: () => context.push(AppRoutes.search),
+          ),
+          IconButton(
             tooltip: l10n.notificationsTitle,
             icon: const Icon(Icons.notifications_none_rounded),
             onPressed: () => context.push(AppRoutes.notifications),
@@ -51,7 +56,7 @@ class HomePage extends ConsumerWidget {
                 const VizoGap(VizoSpacing.md),
                 _SearchEntry(
                   hint: l10n.searchHint,
-                  onTap: () => context.go(AppRoutes.explore),
+                  onTap: () => context.push(AppRoutes.search),
                 ),
                 if (!hasBackend) ...[
                   const VizoGap(VizoSpacing.md),
@@ -159,7 +164,7 @@ class _HeroCard extends StatelessWidget {
   }
 }
 
-/// Looks like a search field; opens the search tab.
+/// Looks like a search field; opens the search page.
 class _SearchEntry extends StatelessWidget {
   const _SearchEntry({required this.hint, required this.onTap});
 

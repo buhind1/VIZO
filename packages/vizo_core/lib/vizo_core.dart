@@ -3,6 +3,7 @@ library;
 
 export 'src/config/app_config.dart';
 export 'src/models/availability.dart';
+export 'src/models/discovery.dart';
 export 'src/models/booking_mode.dart';
 export 'src/models/emirate.dart';
 export 'src/models/localized_text.dart';

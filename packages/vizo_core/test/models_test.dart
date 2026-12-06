@@ -220,4 +220,51 @@ void main() {
       DayTone.holiday,
     );
   });
+
+  group('discovery', () {
+    test('search filters build the RPC parameters', () {
+      final f = const SearchFilters(query: ' لمسة ').copyWith(
+        categoryId: 1,
+        emirates: {'DXB'},
+        date: DateTime(2026, 12, 20),
+        sort: SearchSort.price,
+      );
+      final p = f.toRpc(limit: 10, offset: 20);
+      expect(p['p_query'], 'لمسة');
+      expect(p['p_emirates'], ['DXB']);
+      expect(p['p_date'], '2026-12-20');
+      expect(p['p_sort'], 'price');
+      expect(p['p_offset'], 20);
+      expect(f.activeCount, 3);
+      expect(f.copyWith(date: null).date, isNull);
+      expect(f, f.copyWith());
+    });
+
+    test('results read the database rows', () {
+      final s = PhotographerSummary.fromJson(const {
+        'photographer_id': 'p',
+        'display_name': 'استوديو لمسة',
+        'rating_avg': 4.9,
+        'rating_count': 32,
+        'min_price_fils': 90000,
+        'team_size': 3,
+        'booking_mode': 'instant',
+        'available': 2,
+        'covers': ['p/a.jpg'],
+      });
+      expect(s.instant, isTrue);
+      expect(s.available, 2);
+      expect(s.covers.single, 'p/a.jpg');
+      final i = FeedItem.fromJson(const {
+        'item_id': 'i',
+        'storage_path': 'p/a.jpg',
+        'photographer_id': 'p',
+        'display_name': 'استوديو لمسة',
+        'rating_avg': 0,
+        'rating_count': 0,
+      });
+      expect(i.minPriceFils, isNull);
+      expect(SearchSort.fromName('nope'), SearchSort.best);
+    });
+  });
 }
