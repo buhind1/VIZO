@@ -28,7 +28,7 @@
   "@homeSubtitle": {
     "description": "Home screen sub-headline"
   },
-  "searchHint": "ابحث عن مصور أو فئة",
+  "searchHint": "ابحث عن مصوّر أو نوع تصوير",
   "@searchHint": {
     "description": "Placeholder of the search box on the home screen"
   },
@@ -1375,5 +1375,237 @@
   "noPackagesYet": "لا توجد باقات بعد",
   "@noPackagesYet": {
     "description": "Public photographer page"
+  },
+  "searchTooltip": "بحث",
+  "@searchTooltip": {
+    "description": "Explore, search and favourites"
+  },
+  "feedAll": "الكل",
+  "@feedAll": {
+    "description": "Explore, search and favourites"
+  },
+  "feedSave": "حفظ",
+  "@feedSave": {
+    "description": "Explore, search and favourites"
+  },
+  "feedShare": "مشاركة",
+  "@feedShare": {
+    "description": "Explore, search and favourites"
+  },
+  "feedWork": "أعماله",
+  "@feedWork": {
+    "description": "Explore, search and favourites"
+  },
+  "feedProfile": "الملف",
+  "@feedProfile": {
+    "description": "Explore, search and favourites"
+  },
+  "bookFrom": "احجز · من {price}",
+  "@bookFrom": {
+    "description": "Explore, search and favourites",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "feedEmpty": "لا توجد أعمال لعرضها بعد",
+  "@feedEmpty": {
+    "description": "Explore, search and favourites"
+  },
+  "feedEmptyBody": "عندما ينشر المصورون أعمالهم ستظهر هنا.",
+  "@feedEmptyBody": {
+    "description": "Explore, search and favourites"
+  },
+  "savedToFavorites": "أُضيف إلى المفضلة",
+  "@savedToFavorites": {
+    "description": "Explore, search and favourites"
+  },
+  "removedFromFavorites": "أُزيل من المفضلة",
+  "@removedFromFavorites": {
+    "description": "Explore, search and favourites"
+  },
+  "signInToSave": "سجّل الدخول لحفظ المصورين",
+  "@signInToSave": {
+    "description": "Explore, search and favourites"
+  },
+  "recentSearches": "عمليات البحث الأخيرة",
+  "@recentSearches": {
+    "description": "Explore, search and favourites"
+  },
+  "browseByType": "تصفّح حسب النوع",
+  "@browseByType": {
+    "description": "Explore, search and favourites"
+  },
+  "quickSearch": "ابحث بسرعة",
+  "@quickSearch": {
+    "description": "Explore, search and favourites"
+  },
+  "anyDay": "أي يوم",
+  "@anyDay": {
+    "description": "Explore, search and favourites"
+  },
+  "allEmirates": "كل الإمارات",
+  "@allEmirates": {
+    "description": "Explore, search and favourites"
+  },
+  "priceAndSort": "السعر والترتيب",
+  "@priceAndSort": {
+    "description": "Explore, search and favourites"
+  },
+  "suggestionCategory": "نوع تصوير",
+  "@suggestionCategory": {
+    "description": "Explore, search and favourites"
+  },
+  "suggestionEmirate": "إمارة",
+  "@suggestionEmirate": {
+    "description": "Explore, search and favourites"
+  },
+  "searchFor": "ابحث عن «{query}»",
+  "@searchFor": {
+    "description": "Explore, search and favourites",
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "resultsCount": "{count, plural, =0{لا توجد نتائج} =1{مصوّر واحد} =2{مصوّران} few{{count} مصورين} other{{count} مصوّراً}}",
+  "@resultsCount": {
+    "description": "Explore, search and favourites",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sortLabel": "الترتيب",
+  "@sortLabel": {
+    "description": "Explore, search and favourites"
+  },
+  "sortBest": "الأنسب",
+  "@sortBest": {
+    "description": "Explore, search and favourites"
+  },
+  "sortRating": "الأعلى تقييماً",
+  "@sortRating": {
+    "description": "Explore, search and favourites"
+  },
+  "sortPrice": "الأقل سعراً",
+  "@sortPrice": {
+    "description": "Explore, search and favourites"
+  },
+  "sortNewest": "الأحدث",
+  "@sortNewest": {
+    "description": "Explore, search and favourites"
+  },
+  "filtersTitle": "الفلاتر",
+  "@filtersTitle": {
+    "description": "Explore, search and favourites"
+  },
+  "filterDate": "التاريخ",
+  "@filterDate": {
+    "description": "Explore, search and favourites"
+  },
+  "filterEmirates": "الإمارة",
+  "@filterEmirates": {
+    "description": "Explore, search and favourites"
+  },
+  "filterCategory": "نوع التصوير",
+  "@filterCategory": {
+    "description": "Explore, search and favourites"
+  },
+  "filterPrice": "السعر (أقل باقة)",
+  "@filterPrice": {
+    "description": "Explore, search and favourites"
+  },
+  "priceFrom": "من",
+  "@priceFrom": {
+    "description": "Explore, search and favourites"
+  },
+  "priceTo": "إلى",
+  "@priceTo": {
+    "description": "Explore, search and favourites"
+  },
+  "otherOptions": "خيارات أخرى",
+  "@otherOptions": {
+    "description": "Explore, search and favourites"
+  },
+  "instantOnly": "تأكيد فوري فقط",
+  "@instantOnly": {
+    "description": "Explore, search and favourites"
+  },
+  "instantOnlyBody": "مصورون يؤكّدون الحجز مباشرة",
+  "@instantOnlyBody": {
+    "description": "Explore, search and favourites"
+  },
+  "clearAll": "مسح الكل",
+  "@clearAll": {
+    "description": "Explore, search and favourites"
+  },
+  "showResults": "عرض النتائج",
+  "@showResults": {
+    "description": "Explore, search and favourites"
+  },
+  "chooseDate": "اختر تاريخاً",
+  "@chooseDate": {
+    "description": "Explore, search and favourites"
+  },
+  "dateFilterNote": "نعرض المصورين المتاحين في هذا اليوم فقط.",
+  "@dateFilterNote": {
+    "description": "Explore, search and favourites"
+  },
+  "availableOn": "{count} متاح في {date}",
+  "@availableOn": {
+    "description": "Explore, search and favourites",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "fromPrice": "من {price}",
+  "@fromPrice": {
+    "description": "Explore, search and favourites",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "noResults": "لا توجد نتائج مطابقة",
+  "@noResults": {
+    "description": "Explore, search and favourites"
+  },
+  "noResultsBody": "جرّب كلمة أخرى أو خفّف الفلاتر.",
+  "@noResultsBody": {
+    "description": "Explore, search and favourites"
+  },
+  "favoritesTitle": "المفضلة",
+  "@favoritesTitle": {
+    "description": "Explore, search and favourites"
+  },
+  "favoritesEmpty": "احفظ المصورين الذين يعجبونك",
+  "@favoritesEmpty": {
+    "description": "Explore, search and favourites"
+  },
+  "favoritesEmptyBody": "اضغط على القلب في صفحة استكشف لتجدهم هنا لاحقاً.",
+  "@favoritesEmptyBody": {
+    "description": "Explore, search and favourites"
+  },
+  "anyType": "كل الأنواع",
+  "@anyType": {
+    "description": "Explore, search and favourites"
+  },
+  "photographerLabel": "مصوّر",
+  "@photographerLabel": {
+    "description": "Search suggestion kind"
+  },
+  "aedShort": "د.إ",
+  "@aedShort": {
+    "description": "Currency suffix in price fields"
   }
 }

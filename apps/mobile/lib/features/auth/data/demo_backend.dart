@@ -6,6 +6,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:vizo_core/vizo_core.dart';
 
 import '../../availability/data/availability_repository.dart';
+import '../../catalog/data/categories_repository.dart';
+import '../../catalog/data/emirates_repository.dart';
+import '../../discovery/data/discovery_repository.dart';
 import '../../photographer/data/photographer_repository.dart';
 import '../../portfolio/data/portfolio_repository.dart';
 import 'auth_repository.dart';
@@ -19,7 +22,8 @@ class DemoBackend
         ProfileRepository,
         PhotographerRepository,
         PortfolioRepository,
-        AvailabilityRepository {
+        AvailabilityRepository,
+        DiscoveryRepository {
   static const demoCode = '123456';
 
   final _changes = StreamController<AppUser?>.broadcast();
@@ -35,6 +39,7 @@ class DemoBackend
   final _portfolio = <String, List<PortfolioItem>>{};
   final _imageBytes = <String, PickedImage>{};
   final _closedDays = <String, Set<DateTime>>{};
+  final _favorites = <String, List<String>>{};
 
   AppUser? _current;
 
@@ -160,6 +165,10 @@ class DemoBackend
     _packages.remove(user.id);
     _portfolio.remove(user.id);
     _closedDays.remove(user.id);
+    _favorites.remove(user.id);
+    for (final saved in _favorites.values) {
+      saved.remove(user.id);
+    }
     final email = user.email;
     if (email != null) {
       _passwords.remove(email);
@@ -348,6 +357,185 @@ class DemoBackend
     } else {
       days.remove(dateOnly(day));
     }
+  }
+
+  // ---------------------------------------------------------------------------
+  // Discovery
+  // ---------------------------------------------------------------------------
+
+  Iterable<PhotographerProfile> get _published =>
+      _photographers.values.where((p) => p.isPublished);
+
+  int? _minPrice(String id) {
+    final prices = [
+      for (final p in _packages[id] ?? const <PhotoPackage>[])
+        if (p.isActive) p.priceFils,
+    ];
+    return prices.isEmpty ? null : prices.reduce((a, b) => a < b ? a : b);
+  }
+
+  @override
+  Future<List<FeedItem>> fetchFeed({
+    required String seed,
+    int? categoryId,
+    int limit = 20,
+    int offset = 0,
+  }) async {
+    int order(String id) => Object.hash(seed, id);
+    final queues = <(PhotographerProfile, List<PortfolioItem>)>[];
+    final photographers = _published.toList()
+      ..sort((a, b) => order(a.id).compareTo(order(b.id)));
+    for (final p in photographers) {
+      final items = [
+        for (final i in _portfolio[p.id] ?? const <PortfolioItem>[])
+          if (categoryId == null ||
+              i.categoryId == categoryId ||
+              (i.categoryId == null &&
+                  (_categories[p.id]?.contains(categoryId) ?? false)))
+            i,
+      ]..sort((a, b) => order(a.id).compareTo(order(b.id)));
+      if (items.isNotEmpty) queues.add((p, items));
+    }
+    // Every photographer gets a turn before anyone appears twice.
+    final feed = <FeedItem>[];
+    for (var turn = 0; queues.any((q) => q.$2.length > turn); turn++) {
+      for (final (p, items) in queues) {
+        if (items.length <= turn) continue;
+        final item = items[turn];
+        feed.add(FeedItem(
+          itemId: item.id,
+          storagePath: item.storagePath,
+          caption: item.caption,
+          photographerId: p.id,
+          displayName: p.displayName,
+          specialtyCategoryId: p.specialtyCategoryId,
+          baseEmirate: p.baseEmirate,
+          ratingAvg: p.ratingAvg,
+          ratingCount: p.ratingCount,
+          minPriceFils: _minPrice(p.id),
+        ));
+      }
+    }
+    return feed.skip(offset).take(limit).toList();
+  }
+
+  @override
+  Future<List<PhotographerSummary>> search(
+    SearchFilters filters, {
+    int limit = 20,
+    int offset = 0,
+    Set<String>? ids,
+  }) async {
+    final q = filters.query.trim().toLowerCase();
+    bool matches(PhotographerProfile p) {
+      if (q.isEmpty) return true;
+      if (p.displayName.toLowerCase().contains(q)) return true;
+      final cats = _categories[p.id] ?? const <int>{};
+      for (final c in sampleCategories) {
+        if (cats.contains(c.id) &&
+            (c.name.ar.contains(q) || c.name.en.toLowerCase().contains(q))) {
+          return true;
+        }
+      }
+      final areas = {for (final a in _areas[p.id] ?? const []) a.emirateCode};
+      for (final e in sampleEmirates) {
+        if (areas.contains(e.code) &&
+            (e.name.ar.contains(q) || e.name.en.toLowerCase().contains(q))) {
+          return true;
+        }
+      }
+      return false;
+    }
+
+    final out = <PhotographerSummary>[];
+    for (final p in _published.toList().reversed) {
+      if (ids != null && !ids.contains(p.id)) continue;
+      if (!matches(p)) continue;
+      if (filters.categoryId case final c?
+          when !(_categories[p.id]?.contains(c) ?? false)) {
+        continue;
+      }
+      if (filters.emirates.isNotEmpty &&
+          !(_areas[p.id] ?? const []).any(
+            (a) => filters.emirates.contains(a.emirateCode),
+          )) {
+        continue;
+      }
+      final price = _minPrice(p.id);
+      if (filters.minPriceFils case final min?
+          when price == null || price < min) {
+        continue;
+      }
+      if (filters.maxPriceFils case final max?
+          when price == null || price > max) {
+        continue;
+      }
+      if (filters.instantOnly && p.bookingMode != BookingMode.instant) continue;
+      int? available;
+      if (filters.date case final d?) {
+        final day = dateOnly(d);
+        final today = dateOnly(DateTime.now());
+        final closed = _closedDays[p.id]?.contains(day) ?? false;
+        available = day.isBefore(today) ||
+                closed ||
+                p.isHoliday(day) ||
+                day.isAfter(today.add(Duration(days: p.maxAdvanceDays)))
+            ? 0
+            : p.teamSize - (day.isAfter(today) ? sampleBooked(day, p.teamSize) : 0);
+        if (available <= 0) continue;
+      }
+      out.add(PhotographerSummary(
+        id: p.id,
+        displayName: p.displayName,
+        specialtyCategoryId: p.specialtyCategoryId,
+        baseEmirate: p.baseEmirate,
+        ratingAvg: p.ratingAvg,
+        ratingCount: p.ratingCount,
+        minPriceFils: price,
+        teamSize: p.teamSize,
+        instant: p.bookingMode == BookingMode.instant,
+        available: available,
+        covers: [
+          for (final i in (_portfolio[p.id] ?? const <PortfolioItem>[]).take(3))
+            i.storagePath,
+        ],
+      ));
+    }
+    switch (filters.sort) {
+      case SearchSort.rating:
+        out.sort((a, b) => b.ratingAvg.compareTo(a.ratingAvg));
+      case SearchSort.price:
+        out.sort((a, b) =>
+            (a.minPriceFils ?? 1 << 40).compareTo(b.minPriceFils ?? 1 << 40));
+      case SearchSort.newest:
+      case SearchSort.best:
+        break;
+    }
+    return out.skip(offset).take(limit).toList();
+  }
+
+  @override
+  Future<Set<String>> fetchFavoriteIds() async =>
+      {...?_favorites[_current?.id]};
+
+  @override
+  Future<List<PhotographerSummary>> fetchFavorites() async {
+    final saved = _favorites[_current?.id] ?? const <String>[];
+    if (saved.isEmpty) return const [];
+    final found = await search(
+      const SearchFilters(),
+      limit: 50,
+      ids: saved.toSet(),
+    );
+    final byId = {for (final s in found) s.id: s};
+    return [for (final id in saved.reversed) ?byId[id]];
+  }
+
+  @override
+  Future<void> setFavorite(String photographerId, {required bool saved}) async {
+    final list = _favorites.putIfAbsent(_uid, () => []);
+    list.remove(photographerId);
+    if (saved) list.add(photographerId);
   }
 }
 

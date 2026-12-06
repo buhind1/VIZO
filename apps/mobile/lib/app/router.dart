@@ -11,6 +11,9 @@ import '../features/auth/presentation/sign_up_page.dart';
 import '../features/auth/presentation/verify_code_page.dart';
 import '../features/bookings/presentation/bookings_page.dart';
 import '../features/home/presentation/home_page.dart';
+import '../features/discovery/presentation/favorites_page.dart';
+import '../features/discovery/presentation/search_page.dart';
+import '../features/discovery/presentation/search_results_page.dart';
 import '../features/explore/presentation/explore_page.dart';
 import '../features/notifications/presentation/notifications_page.dart';
 import '../features/photographer/presentation/booking_setup_page.dart';
@@ -138,6 +141,24 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: AppRoutes.notifications,
         builder: (context, state) => const NotificationsPage(),
+      ),
+      GoRoute(
+        path: AppRoutes.search,
+        builder: (context, state) => const SearchPage(),
+        routes: [
+          GoRoute(
+            path: 'results',
+            builder: (context, state) => SearchResultsPage(
+              request: state.extra is SearchRequest
+                  ? state.extra! as SearchRequest
+                  : const SearchRequest(SearchFilters()),
+            ),
+          ),
+        ],
+      ),
+      GoRoute(
+        path: AppRoutes.favorites,
+        builder: (context, state) => const FavoritesPage(),
       ),
       GoRoute(
         path: AppRoutes.signIn,

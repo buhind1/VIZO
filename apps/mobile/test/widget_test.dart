@@ -105,10 +105,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byType(ExplorePage), findsOneWidget);
-    final chip = tester.widget<ChoiceChip>(
-      find.widgetWithText(ChoiceChip, 'منتجات'),
-    );
-    expect(chip.selected, isTrue);
+    expect(find.text('لا توجد أعمال لعرضها بعد'), findsOneWidget);
   });
 
   testWidgets('bottom navigation has Explore instead of Search',
@@ -120,20 +117,20 @@ void main() {
     expect(find.text('البحث'), findsNothing);
   });
 
-  testWidgets('explore filters the feed by category', (tester) async {
+  testWidgets('explore is a full-screen feed with search on top',
+      (tester) async {
     await tester.pumpWidget(_app(InMemorySettingsStorage()));
     await tester.pumpAndSettle();
 
     await tester.tap(find.text('استكشف'));
     await tester.pumpAndSettle();
     expect(find.byType(ExplorePage), findsOneWidget);
-    // Weddings appear as a chip and as tiles at the top of the feed.
-    expect(find.text('أعراس'), findsAtLeastNWidgets(2));
+    expect(find.text('الكل'), findsOneWidget);
+    expect(find.text('لا توجد أعمال لعرضها بعد'), findsOneWidget);
 
-    await tester.tap(find.widgetWithText(ChoiceChip, 'منتجات'));
+    await tester.tap(find.byTooltip('بحث'));
     await tester.pumpAndSettle();
-    expect(find.text('أعراس'), findsOneWidget); // only the chip remains
-    expect(find.text('منتجات'), findsAtLeastNWidgets(2));
+    expect(find.text('تصفّح حسب النوع'), findsOneWidget);
   });
 
   testWidgets('the bell opens notifications with a messages section',
