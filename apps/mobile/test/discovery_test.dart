@@ -128,4 +128,25 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('لا توجد نتائج مطابقة'), findsOneWidget);
   });
+
+  testWidgets('home lists real photographers', (tester) async {
+    useTallScreen(tester);
+    final demo = await _seeded();
+    await tester.pumpWidget(
+      demoApp(overrides: [demoBackendProvider.overrideWithValue(demo)]),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.scrollUntilVisible(
+      find.text('استوديو لمسة'),
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(find.text('استوديو لمسة'), findsOneWidget);
+    await tester.tap(find.text('استوديو لمسة'));
+    await tester.pumpAndSettle();
+    expect(find.text('باقة الزفاف'), findsNothing,
+        reason: 'the profile opens on the work tab');
+    expect(find.text('الأعمال'), findsOneWidget);
+  });
 }

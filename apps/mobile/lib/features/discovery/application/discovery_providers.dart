@@ -74,3 +74,17 @@ class RecentSearches extends Notifier<List<String>> {
 
 final recentSearchesProvider =
     NotifierProvider<RecentSearches, List<String>>(RecentSearches.new);
+
+/// Home: the best matches among published photographers.
+final homeFeaturedProvider = FutureProvider<List<PhotographerSummary>>(
+  (ref) => ref
+      .watch(discoveryRepositoryProvider)
+      .search(const SearchFilters(), limit: 10),
+);
+
+/// Home: photographers by rating, highest first.
+final homeTopRatedProvider = FutureProvider<List<PhotographerSummary>>(
+  (ref) => ref
+      .watch(discoveryRepositoryProvider)
+      .search(const SearchFilters(sort: SearchSort.rating), limit: 10),
+);

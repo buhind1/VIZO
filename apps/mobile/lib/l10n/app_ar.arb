@@ -1607,5 +1607,13 @@
   "aedShort": "د.إ",
   "@aedShort": {
     "description": "Currency suffix in price fields"
+  },
+  "homeNoPhotographersYet": "سيظهر المصورون هنا عندما ينشرون ملفاتهم.",
+  "@homeNoPhotographersYet": {
+    "description": "Home"
+  },
+  "homeNoRatingsYet": "لا توجد تقييمات بعد، وستظهر هنا أعلى المصورين تقييماً.",
+  "@homeNoRatingsYet": {
+    "description": "Home"
   }
 }

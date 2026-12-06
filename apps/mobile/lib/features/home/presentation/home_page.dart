@@ -2,12 +2,15 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/layout.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:vizo_core/vizo_core.dart';
 import 'package:vizo_ui/vizo_ui.dart';
 
 import '../../../app/routes.dart';
 import '../../../core/providers.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../catalog/data/categories_repository.dart';
+import '../../discovery/application/discovery_providers.dart';
+import '../../discovery/presentation/search_page.dart';
 import 'home_sections.dart';
 
 class HomePage extends ConsumerWidget {
@@ -37,7 +40,14 @@ class HomePage extends ConsumerWidget {
           const VizoGap(VizoSpacing.xs),
         ],
       ),
-      body: ListView(
+      body: RefreshIndicator(
+        onRefresh: () async {
+          ref
+            ..invalidate(homeFeaturedProvider)
+            ..invalidate(homeTopRatedProvider);
+          await ref.read(homeFeaturedProvider.future);
+        },
+        child: ListView(
         padding: EdgeInsetsDirectional.only(bottom: bottomClearance(context)),
         children: [
           Padding(
@@ -88,7 +98,10 @@ class HomePage extends ConsumerWidget {
           const OffersCarousel(),
           SectionHeader(
             title: l10n.homeFeaturedTitle,
-            onSeeAll: () => context.go(AppRoutes.explore),
+            onSeeAll: () => context.push(
+              AppRoutes.searchResults,
+              extra: const SearchRequest(SearchFilters()),
+            ),
           ),
           const FeaturedPhotographersRow(),
           SectionHeader(title: l10n.homeHowItWorksTitle),
@@ -96,6 +109,7 @@ class HomePage extends ConsumerWidget {
           SectionHeader(title: l10n.homeTopRatedTitle),
           const TopRatedList(),
         ],
+      ),
       ),
     );
   }

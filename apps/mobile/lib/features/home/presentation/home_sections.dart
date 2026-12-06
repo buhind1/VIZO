@@ -1,3 +1,4 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:vizo_core/vizo_core.dart';
@@ -6,6 +7,8 @@ import 'package:vizo_ui/vizo_ui.dart';
 import '../../../app/routes.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../catalog/presentation/category_icon.dart';
+import '../../discovery/application/discovery_providers.dart';
+import '../../discovery/presentation/discovery_widgets.dart';
 import '../data/home_samples.dart';
 
 const _sidePadding = VizoSpacing.md + 4;
@@ -252,6 +255,7 @@ class _Rating extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final muted = Theme.of(context).colorScheme.onSurfaceVariant;
     return Row(
       mainAxisSize: MainAxisSize.min,
@@ -259,25 +263,66 @@ class _Rating extends StatelessWidget {
         const Icon(Icons.star_rounded, size: 16, color: VizoColors.orange),
         const VizoGap(2),
         Text(
-          rating.toStringAsFixed(1),
+          reviews == 0 ? l10n.newPhotographer : rating.toStringAsFixed(1),
           style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
         ),
-        const VizoGap(2),
-        Text('($reviews)', style: TextStyle(fontSize: 12, color: muted)),
+        if (reviews > 0) ...[
+          const VizoGap(2),
+          Text('($reviews)', style: TextStyle(fontSize: 12, color: muted)),
+        ],
       ],
     );
   }
 }
 
-/// Horizontal row of featured photographer cards.
-class FeaturedPhotographersRow extends StatelessWidget {
-  const FeaturedPhotographersRow({super.key});
+/// A quiet card shown while a section has nothing to list yet.
+class _SectionEmpty extends StatelessWidget {
+  const _SectionEmpty({required this.text});
+
+  final String text;
 
   @override
   Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Padding(
+      padding: const EdgeInsetsDirectional.symmetric(horizontal: _sidePadding),
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: scheme.onSurface.withValues(alpha: 0.04),
+          borderRadius: BorderRadius.circular(VizoRadii.md),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.all(VizoSpacing.md),
+          child: Text(
+            text,
+            textAlign: TextAlign.center,
+            style: TextStyle(fontSize: 13, color: scheme.onSurfaceVariant),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Horizontal row of featured photographers: the best matches among the
+/// published ones.
+class FeaturedPhotographersRow extends ConsumerWidget {
+  const FeaturedPhotographersRow({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final scheme = Theme.of(context).colorScheme;
-    final languageCode = _lang(context);
+    final featured = ref.watch(homeFeaturedProvider);
+    final items = featured.value ?? const <PhotographerSummary>[];
+
+    if (featured.isLoading && items.isEmpty) {
+      return const SizedBox(
+        height: 120,
+        child: Center(child: CircularProgressIndicator()),
+      );
+    }
+    if (items.isEmpty) return _SectionEmpty(text: l10n.homeNoPhotographersYet);
 
     return SizedBox(
       height: 226,
@@ -286,75 +331,81 @@ class FeaturedPhotographersRow extends StatelessWidget {
         padding: const EdgeInsetsDirectional.symmetric(
           horizontal: _sidePadding,
         ),
-        itemCount: samplePhotographers.length,
+        itemCount: items.length,
         separatorBuilder: (_, _) => const VizoGap(VizoSpacing.sm),
         itemBuilder: (context, i) {
-          final p = samplePhotographers[i];
-          final dark = i.isOdd;
+          final p = items[i];
           return SizedBox(
             width: 196,
             child: Card(
               clipBehavior: Clip.antiAlias,
               child: InkWell(
-                onTap: () => _comingSoon(context),
+                onTap: () => context.push(AppRoutes.photographer(p.id)),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     SizedBox(
                       height: 128,
                       width: double.infinity,
-                      child: ColoredBox(
-                        color: dark ? VizoColors.charcoal : VizoColors.peach,
-                        child: Stack(
-                          children: [
-                            Center(
-                              child: CategoryIcon(
-                                p.categoryIcon,
-                                size: 40,
-                                color: dark
-                                    ? VizoColors.orange
-                                    : VizoColors.charcoal,
+                      child: Stack(
+                        fit: StackFit.expand,
+                        children: [
+                          if (p.covers.isNotEmpty)
+                            Image(
+                              image: storageImage(ref, p.covers.first),
+                              fit: BoxFit.cover,
+                              errorBuilder: (_, _, _) =>
+                                  const ColoredBox(color: VizoColors.peach),
+                            )
+                          else
+                            const ColoredBox(
+                              color: VizoColors.charcoal,
+                              child: Center(
+                                child: Icon(
+                                  Icons.photo_camera_outlined,
+                                  size: 36,
+                                  color: VizoColors.orange,
+                                ),
                               ),
                             ),
-                            if (p.instantBooking)
-                              PositionedDirectional(
-                                top: VizoSpacing.xs,
-                                start: VizoSpacing.xs,
-                                child: DecoratedBox(
-                                  decoration: BoxDecoration(
-                                    color: VizoColors.surface,
-                                    borderRadius:
-                                        BorderRadius.circular(VizoRadii.pill),
+                          if (p.instant)
+                            PositionedDirectional(
+                              top: VizoSpacing.xs,
+                              start: VizoSpacing.xs,
+                              child: DecoratedBox(
+                                decoration: BoxDecoration(
+                                  color: VizoColors.surface,
+                                  borderRadius:
+                                      BorderRadius.circular(VizoRadii.pill),
+                                ),
+                                child: Padding(
+                                  padding:
+                                      const EdgeInsetsDirectional.symmetric(
+                                    horizontal: VizoSpacing.xs,
+                                    vertical: 3,
                                   ),
-                                  child: Padding(
-                                    padding:
-                                        const EdgeInsetsDirectional.symmetric(
-                                      horizontal: VizoSpacing.xs,
-                                      vertical: 3,
-                                    ),
-                                    child: Row(
-                                      mainAxisSize: MainAxisSize.min,
-                                      children: [
-                                        const Icon(
-                                          Icons.bolt_rounded,
-                                          size: 14,
-                                          color: VizoColors.orange,
+                                  child: Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      const Icon(
+                                        Icons.bolt_rounded,
+                                        size: 14,
+                                        color: VizoColors.orange,
+                                      ),
+                                      Text(
+                                        l10n.instantBooking,
+                                        style: const TextStyle(
+                                          fontSize: 11,
+                                          fontWeight: FontWeight.w600,
+                                          color: VizoColors.text,
                                         ),
-                                        Text(
-                                          l10n.instantBooking,
-                                          style: const TextStyle(
-                                            fontSize: 11,
-                                            fontWeight: FontWeight.w600,
-                                            color: VizoColors.text,
-                                          ),
-                                        ),
-                                      ],
-                                    ),
+                                      ),
+                                    ],
                                   ),
                                 ),
                               ),
-                          ],
-                        ),
+                            ),
+                        ],
                       ),
                     ),
                     Padding(
@@ -363,7 +414,7 @@ class FeaturedPhotographersRow extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            p.name.resolve(languageCode),
+                            p.displayName,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: const TextStyle(
@@ -373,8 +424,12 @@ class FeaturedPhotographersRow extends StatelessWidget {
                           ),
                           const VizoGap(2),
                           Text(
-                            '${p.specialty.resolve(languageCode)} · '
-                            '${p.emirate.resolve(languageCode)}',
+                            specialtyLine(
+                              ref,
+                              context,
+                              p.specialtyCategoryId,
+                              p.baseEmirate,
+                            ),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
@@ -383,7 +438,7 @@ class FeaturedPhotographersRow extends StatelessWidget {
                             ),
                           ),
                           const VizoGap(VizoSpacing.xxs),
-                          _Rating(rating: p.rating, reviews: p.reviews),
+                          _Rating(rating: p.ratingAvg, reviews: p.ratingCount),
                         ],
                       ),
                     ),
@@ -470,16 +525,19 @@ class HowItWorks extends StatelessWidget {
   }
 }
 
-/// Vertical list of the best-rated photographers.
-class TopRatedList extends StatelessWidget {
+/// Vertical list of the best-rated photographers (rated ones only).
+class TopRatedList extends ConsumerWidget {
   const TopRatedList({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
     final scheme = Theme.of(context).colorScheme;
-    final languageCode = _lang(context);
-    final top = [...samplePhotographers]
-      ..sort((a, b) => b.rating.compareTo(a.rating));
+    final top = (ref.watch(homeTopRatedProvider).value ?? const [])
+        .where((p) => p.ratingCount > 0)
+        .take(3)
+        .toList();
+    if (top.isEmpty) return _SectionEmpty(text: l10n.homeNoRatingsYet);
 
     return Padding(
       padding: const EdgeInsetsDirectional.symmetric(horizontal: _sidePadding),
@@ -487,33 +545,39 @@ class TopRatedList extends StatelessWidget {
         clipBehavior: Clip.antiAlias,
         child: Column(
           children: [
-            for (var i = 0; i < 3 && i < top.length; i++) ...[
+            for (var i = 0; i < top.length; i++) ...[
               if (i > 0) Divider(height: 1, color: scheme.outlineVariant),
               ListTile(
-                onTap: () => _comingSoon(context),
+                onTap: () => context.push(AppRoutes.photographer(top[i].id)),
                 leading: CircleAvatar(
-                  backgroundColor: VizoColors.peach,
-                  child: CategoryIcon(
-                    top[i].categoryIcon,
-                    size: 20,
-                    color: VizoColors.charcoal,
+                  backgroundColor: VizoColors.charcoal,
+                  child: Text(
+                    top[i].displayName.characters.first,
+                    style: const TextStyle(
+                      color: VizoColors.orange,
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
                 ),
                 title: Text(
-                  top[i].name.resolve(languageCode),
+                  top[i].displayName,
                   style: const TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
                 subtitle: Text(
-                  '${top[i].specialty.resolve(languageCode)} · '
-                  '${top[i].emirate.resolve(languageCode)}',
+                  specialtyLine(
+                    ref,
+                    context,
+                    top[i].specialtyCategoryId,
+                    top[i].baseEmirate,
+                  ),
                   style: const TextStyle(fontSize: 12),
                 ),
                 trailing: _Rating(
-                  rating: top[i].rating,
-                  reviews: top[i].reviews,
+                  rating: top[i].ratingAvg,
+                  reviews: top[i].ratingCount,
                 ),
               ),
             ],
