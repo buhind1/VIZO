@@ -28,6 +28,14 @@ Future<DemoBackend> _seeded() async {
   await demo.addToMyPortfolio(
     PickedImage(bytes: kTransparentPixel, contentType: 'image/png'),
   );
+  // Clips stay out of the feed and the search covers.
+  await demo.addVideoToMyPortfolio(
+    PickedVideo(
+      bytes: kTransparentPixel,
+      contentType: 'video/mp4',
+      durationSeconds: 24,
+    ),
+  );
   final mine = await demo.fetchMine();
   await demo.updateMine(mine!.copyWith(isPublished: true, teamSize: 3));
   await demo.signOut();
@@ -145,8 +153,12 @@ void main() {
     expect(find.text('استوديو لمسة'), findsOneWidget);
     await tester.tap(find.text('استوديو لمسة'));
     await tester.pumpAndSettle();
-    expect(find.text('باقة الزفاف'), findsNothing,
-        reason: 'the profile opens on the work tab');
+    expect(find.text('باقة الزفاف'), findsOneWidget,
+        reason: 'packages show on the profile without a tab');
     expect(find.text('الأعمال'), findsOneWidget);
+
+    await tester.tap(find.text('الكل'));
+    await tester.pumpAndSettle();
+    expect(find.text('الكل 3'), findsOneWidget);
   });
 }

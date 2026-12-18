@@ -24,6 +24,19 @@ abstract final class AppRoutes {
 
   /// A photographer's public page.
   static String photographer(String id) => '/photographer/$id';
+
+  /// All of a photographer's photos and clips.
+  static String photographerWork(String id) => '/photographer/$id/work';
+
+  /// One photo or clip, full screen. [filter] keeps swiping to photos or
+  /// clips only.
+  static String photographerWorkItem(
+    String id,
+    String itemId, {
+    String filter = 'all',
+  }) =>
+      '/photographer/$id/work/${Uri.encodeComponent(itemId)}?filter=$filter';
+
   static const signIn = '/sign-in';
   static const verifyCode = '/sign-in/verify';
   static const signUp = '/sign-up';

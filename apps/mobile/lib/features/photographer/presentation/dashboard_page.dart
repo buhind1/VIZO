@@ -214,7 +214,11 @@ class _Overview extends ConsumerWidget {
     final categories = ref.watch(myCategoryIdsProvider).value ?? const <int>{};
     final areas = ref.watch(myServiceAreasProvider).value ?? const [];
     final packages = ref.watch(myPackagesProvider).value ?? const [];
-    final photos = ref.watch(myPortfolioProvider).value ?? const [];
+    final photos = [
+      for (final item in ref.watch(myPortfolioProvider).value ??
+          const <PortfolioItem>[])
+        if (!item.isVideo) item,
+    ];
     final activePackages = packages.where((p) => p.isActive).length;
 
     final parts = _parts(
@@ -412,7 +416,11 @@ class _MyProfile extends ConsumerWidget {
     final categories = ref.watch(myCategoryIdsProvider).value ?? const <int>{};
     final areas = ref.watch(myServiceAreasProvider).value ?? const [];
     final packages = ref.watch(myPackagesProvider).value ?? const [];
-    final photos = ref.watch(myPortfolioProvider).value ?? const [];
+    final photos = [
+      for (final item in ref.watch(myPortfolioProvider).value ??
+          const <PortfolioItem>[])
+        if (!item.isVideo) item,
+    ];
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
