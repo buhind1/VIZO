@@ -69,9 +69,11 @@ void main() {
       await demo.search(const SearchFilters(maxPriceFils: 50000)),
       isEmpty,
     );
-    final dated = await demo.search(
-      SearchFilters(date: DateTime.now().add(const Duration(days: 1))),
-    );
+    // The demo's sample bookings fill some weekdays, so look for a free one.
+    final freeDay = [
+      for (var i = 1; i <= 7; i++) DateTime.now().add(Duration(days: i)),
+    ].firstWhere((d) => DemoBackend.sampleBooked(d, 3) < 3);
+    final dated = await demo.search(SearchFilters(date: freeDay));
     expect(dated.single.available, isNotNull);
 
     final id = feed.first.photographerId;
