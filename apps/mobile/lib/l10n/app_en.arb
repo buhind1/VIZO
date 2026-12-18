@@ -863,5 +863,32 @@
   "homeNoRatingsYet": "No ratings yet; the best-rated photographers will appear here.",
   "@homeNoRatingsYet": {
     "description": "Home"
-  }
+  },
+  "publicYears": "Years",
+  "publicTeam": "Team",
+  "allWorkShort": "All",
+  "allWorkLabel": "All work",
+  "workOf": "{name}'s work",
+  "clipsCount": "{count, plural, =0{no clips} =1{1 clip} other{{count} clips}}",
+  "filterAllCount": "All {count}",
+  "filterPhotosCount": "Photos {count}",
+  "filterClipsCount": "Videos {count}",
+  "noPhotosYet": "No photos added yet",
+  "noClipsYet": "No videos added yet",
+  "bookStartsFrom": "From {price}",
+  "bookLikeThis": "Book one like this",
+  "workPhoto": "Photo {n}",
+  "workClip": "Video {n}",
+  "playClip": "Play",
+  "pauseClip": "Pause",
+  "clipUnavailable": "This video can't be played",
+  "addClip": "Add video",
+  "clipsUsed": "{count} of {max} videos",
+  "clipRules": "Videos can be up to one minute and 50 MB.",
+  "clipTooLong": "This video is longer than one minute",
+  "clipTooLarge": "This video is larger than 50 MB",
+  "clipUnreadable": "This video can't be read. Try an MP4 file.",
+  "clipUploadFailed": "The video couldn't be uploaded. Please try again.",
+  "uploadingClip": "Uploading the video…",
+  "deleteClipConfirm": "Delete this video?"
 }

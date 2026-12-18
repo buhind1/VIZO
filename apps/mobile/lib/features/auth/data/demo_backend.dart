@@ -275,6 +275,26 @@ class DemoBackend
         );
   }
 
+  /// The demo lists clips but has nowhere to play them from.
+  @override
+  Future<void> addVideoToMyPortfolio(PickedVideo video) async {
+    final uid = _uid;
+    final path = '$uid/${newImageName(video.extension)}';
+    _portfolio.putIfAbsent(uid, () => []).insert(
+          0,
+          PortfolioItem(
+            id: path,
+            storagePath: path,
+            isVideo: true,
+            durationSeconds: video.durationSeconds,
+          ),
+        );
+  }
+
+  @override
+  Uri videoUrlFor(PortfolioItem item) =>
+      Uri.parse('https://demo.vizo.invalid/${item.storagePath}');
+
   @override
   Future<void> deleteFromMyPortfolio(PortfolioItem item) async {
     _portfolio[_uid]?.removeWhere((i) => i.id == item.id);
@@ -388,10 +408,11 @@ class DemoBackend
     for (final p in photographers) {
       final items = [
         for (final i in _portfolio[p.id] ?? const <PortfolioItem>[])
-          if (categoryId == null ||
-              i.categoryId == categoryId ||
-              (i.categoryId == null &&
-                  (_categories[p.id]?.contains(categoryId) ?? false)))
+          if (!i.isVideo &&
+              (categoryId == null ||
+                  i.categoryId == categoryId ||
+                  (i.categoryId == null &&
+                      (_categories[p.id]?.contains(categoryId) ?? false))))
             i,
       ]..sort((a, b) => order(a.id).compareTo(order(b.id)));
       if (items.isNotEmpty) queues.add((p, items));
@@ -496,7 +517,9 @@ class DemoBackend
         instant: p.bookingMode == BookingMode.instant,
         available: available,
         covers: [
-          for (final i in (_portfolio[p.id] ?? const <PortfolioItem>[]).take(3))
+          for (final i in (_portfolio[p.id] ?? const <PortfolioItem>[])
+              .where((i) => !i.isVideo)
+              .take(3))
             i.storagePath,
         ],
       ));

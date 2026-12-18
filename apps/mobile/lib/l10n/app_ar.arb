@@ -1615,5 +1615,161 @@
   "homeNoRatingsYet": "لا توجد تقييمات بعد، وستظهر هنا أعلى المصورين تقييماً.",
   "@homeNoRatingsYet": {
     "description": "Home"
+  },
+  "publicYears": "سنوات الخبرة",
+  "@publicYears": {
+    "description": "Photographer page, work and clips"
+  },
+  "publicTeam": "المصورون",
+  "@publicTeam": {
+    "description": "Photographer page, work and clips"
+  },
+  "allWorkShort": "الكل",
+  "@allWorkShort": {
+    "description": "Photographer page, work and clips"
+  },
+  "allWorkLabel": "كل الأعمال",
+  "@allWorkLabel": {
+    "description": "Photographer page, work and clips"
+  },
+  "workOf": "أعمال {name}",
+  "@workOf": {
+    "description": "Photographer page, work and clips",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "clipsCount": "{count, plural, =0{لا مقاطع} =1{مقطع واحد} =2{مقطعان} few{{count} مقاطع} other{{count} مقطعاً}}",
+  "@clipsCount": {
+    "description": "Photographer page, work and clips",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "filterAllCount": "الكل {count}",
+  "@filterAllCount": {
+    "description": "Photographer page, work and clips",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "filterPhotosCount": "صور {count}",
+  "@filterPhotosCount": {
+    "description": "Photographer page, work and clips",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "filterClipsCount": "فيديو {count}",
+  "@filterClipsCount": {
+    "description": "Photographer page, work and clips",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "noPhotosYet": "لم يُضف المصوّر صوراً بعد",
+  "@noPhotosYet": {
+    "description": "Photographer page, work and clips"
+  },
+  "noClipsYet": "لم يُضف المصوّر مقاطع فيديو بعد",
+  "@noClipsYet": {
+    "description": "Photographer page, work and clips"
+  },
+  "bookStartsFrom": "يبدأ من {price}",
+  "@bookStartsFrom": {
+    "description": "Photographer page, work and clips",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "bookLikeThis": "احجز جلسة مماثلة",
+  "@bookLikeThis": {
+    "description": "Photographer page, work and clips"
+  },
+  "workPhoto": "صورة {n}",
+  "@workPhoto": {
+    "description": "Photographer page, work and clips",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "workClip": "مقطع فيديو {n}",
+  "@workClip": {
+    "description": "Photographer page, work and clips",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "playClip": "تشغيل",
+  "@playClip": {
+    "description": "Photographer page, work and clips"
+  },
+  "pauseClip": "إيقاف مؤقت",
+  "@pauseClip": {
+    "description": "Photographer page, work and clips"
+  },
+  "clipUnavailable": "تعذّر تشغيل المقطع",
+  "@clipUnavailable": {
+    "description": "Photographer page, work and clips"
+  },
+  "addClip": "إضافة مقطع",
+  "@addClip": {
+    "description": "Photographer page, work and clips"
+  },
+  "clipsUsed": "{count} من {max} مقاطع",
+  "@clipsUsed": {
+    "description": "Photographer page, work and clips",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "clipRules": "مدة المقطع حتى دقيقة واحدة، وحجمه حتى 50 ميغابايت.",
+  "@clipRules": {
+    "description": "Photographer page, work and clips"
+  },
+  "clipTooLong": "مدة المقطع أطول من دقيقة واحدة",
+  "@clipTooLong": {
+    "description": "Photographer page, work and clips"
+  },
+  "clipTooLarge": "حجم المقطع أكبر من 50 ميغابايت",
+  "@clipTooLarge": {
+    "description": "Photographer page, work and clips"
+  },
+  "clipUnreadable": "تعذّرت قراءة المقطع، جرّب مقطعاً بصيغة MP4",
+  "@clipUnreadable": {
+    "description": "Photographer page, work and clips"
+  },
+  "clipUploadFailed": "تعذّر رفع المقطع، حاول مرة أخرى",
+  "@clipUploadFailed": {
+    "description": "Photographer page, work and clips"
+  },
+  "uploadingClip": "جارٍ رفع المقطع…",
+  "@uploadingClip": {
+    "description": "Photographer page, work and clips"
+  },
+  "deleteClipConfirm": "هل تريد حذف هذا المقطع؟",
+  "@deleteClipConfirm": {
+    "description": "Photographer page, work and clips"
   }
 }

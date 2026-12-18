@@ -80,13 +80,28 @@ full one ("unavailable"), and clients never see other clients' names.
   created while `available > 0` for that day, checked inside one transaction
   with a row lock on the photographer.
 
+## Photographer page and work
+
+Approved design (2026-12-18): the photographer's page is **R6** (work through
+a large lens, small lenses to switch it, and "All" for everything), the work
+page is **S1** (grid with an All / Photos / Videos filter), and a photo or
+clip opens in a full-screen viewer. Designs are on the canvas linked above,
+page "R6 المعتمد + صفحة الأعمال".
+
+- Clips are `portfolio_items` rows with `media_type = 'video'` and a
+  `duration_seconds`; files live in the public `portfolio-videos` bucket.
+- Limits: 5 clips per photographer (app), 60 seconds (database) and 50 MB
+  (bucket). Clips are served from Supabase Storage as uploaded, without
+  transcoding; heavy viewing may need a larger Supabase plan or a video
+  service (owner decision).
+
 ## Phases
 
 | Phase | Scope |
 |---|---|
 | 0 — Foundation ✅ | Monorepo, Supabase foundation (profiles, roles, emirates, categories, RLS), design system, Arabic/English + RTL, settings, CI |
 | 1 — Accounts & photographers ✅ | Email-code sign-in, role onboarding, account page (edit, sign out, delete), photographer dashboard (profile, categories, service areas + travel fees, booking settings, packages), portfolio upload, public photographer page. **Pending owner accounts:** phone OTP (paid SMS provider), Apple and Google sign-in (developer accounts), hosted Supabase project. |
-| 2 — Discovery | ✅ Explore as a full-screen feed of work (design P1, fair shuffle), a separate search page with suggestions, results with filters (type, emirates, date, price, instant, order), favourites. Photos only; videos need a paid video service (owner decision). Home lists real featured and top-rated photographers. Deferred: videos, distance filter (needs location permission), offers (money decision). |
+| 2 — Discovery | ✅ Explore as a full-screen feed of work (design P1, fair shuffle), a separate search page with suggestions, results with filters (type, emirates, date, price, instant, order), favourites. The explore feed shows photos only. Home lists real featured and top-rated photographers. Deferred: videos in the feed, distance filter (needs location permission), offers (money decision). |
 | 3 — Booking | ✅ team size, specialty, closed days, recurring holidays, advanced settings (K1), availability calendar (owner and client). Next: bookings table, client booking flow, instant/request flows, conflict prevention, notifications |
 | 4 — Payments | Tap integration, split payments, refunds & cancellation policy, ledger. *Requires commission decision.* |
 | 5 — Reviews & admin | Reviews and replies, admin dashboard (verification, bookings, disputes, commission, reports) |

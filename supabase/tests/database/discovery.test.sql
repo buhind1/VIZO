@@ -1,6 +1,6 @@
 -- Run with: supabase test db
 begin;
-select plan(14);
+select plan(18);
 
 insert into auth.users (id, email, raw_user_meta_data) values
   ('cccccccc-0000-0000-0000-000000000001', 'luma@test.vizo', '{}'),
@@ -30,6 +30,19 @@ insert into public.portfolio_items (photographer_id, storage_path) values
 -- The hidden photographer has work but is not published.
 insert into public.portfolio_items (photographer_id, storage_path) values
   ('cccccccc-0000-0000-0000-000000000002', 'cccccccc-0000-0000-0000-000000000002/x.jpg');
+-- Luma also has a clip, listed first.
+insert into public.portfolio_items (photographer_id, storage_path, media_type, duration_seconds, sort_order) values
+  ('cccccccc-0000-0000-0000-000000000001', 'cccccccc-0000-0000-0000-000000000001/c.mp4', 'video', 24, -1);
+
+select throws_ok($$
+  insert into public.portfolio_items (photographer_id, storage_path, media_type, duration_seconds)
+  values ('cccccccc-0000-0000-0000-000000000001', 'cccccccc-0000-0000-0000-000000000001/d.mp4', 'video', 61)
+$$, '23514', null, 'clips are at most a minute long');
+select throws_ok($$
+  insert into public.portfolio_items (photographer_id, storage_path, media_type)
+  values ('cccccccc-0000-0000-0000-000000000001', 'cccccccc-0000-0000-0000-000000000001/d.mp4', 'video')
+$$, '23514', null, 'a clip needs its duration');
+
 insert into public.photographer_closed_days (photographer_id, day)
   values ('cccccccc-0000-0000-0000-000000000001', current_date + 3);
 
@@ -48,9 +61,14 @@ select results_eq(
   $$ select item_id from public.explore_feed('seed') $$,
   'the same seed gives the same order');
 
+select is((select count(*)::int from public.explore_feed('seed') where storage_path like '%.mp4'), 0,
+  'the feed shows photos only');
+
 -- Search ---------------------------------------------------------------------------------
 select is((select count(*)::int from public.search_photographers()), 1,
   'search lists published photographers only');
+select is((select cardinality(covers) from public.search_photographers()), 2,
+  'search covers are photos only');
 select is((select count(*)::int from public.search_photographers('لمسة')), 1,
   'search matches the name');
 select is((select count(*)::int from public.search_photographers('أعراس')), 1,

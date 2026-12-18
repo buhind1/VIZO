@@ -306,8 +306,9 @@ String formatFilsAsAed(int fils) {
   return rest == 0 ? '$whole' : '$whole.${rest.toString().padLeft(2, '0')}';
 }
 
-/// One image in a photographer's portfolio (`public.portfolio_items`).
-/// The file lives in the `portfolio` storage bucket at [storagePath].
+/// One photo or short clip in a photographer's portfolio
+/// (`public.portfolio_items`). Photos live in the `portfolio` storage bucket
+/// and clips in `portfolio-videos`, at [storagePath].
 class PortfolioItem {
   const PortfolioItem({
     required this.id,
@@ -315,6 +316,8 @@ class PortfolioItem {
     this.categoryId,
     this.caption,
     this.sortOrder = 0,
+    this.isVideo = false,
+    this.durationSeconds,
   });
 
   factory PortfolioItem.fromJson(Map<String, dynamic> json) => PortfolioItem(
@@ -323,6 +326,8 @@ class PortfolioItem {
         categoryId: (json['category_id'] as num?)?.toInt(),
         caption: json['caption'] as String?,
         sortOrder: (json['sort_order'] as num?)?.toInt() ?? 0,
+        isVideo: json['media_type'] == 'video',
+        durationSeconds: (json['duration_seconds'] as num?)?.toInt(),
       );
 
   final String id;
@@ -330,6 +335,10 @@ class PortfolioItem {
   final int? categoryId;
   final String? caption;
   final int sortOrder;
+  final bool isVideo;
+
+  /// Length of a clip; null for photos.
+  final int? durationSeconds;
 }
 
 /// Everything a client sees on a photographer's public page.

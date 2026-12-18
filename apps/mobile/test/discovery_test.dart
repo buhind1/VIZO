@@ -28,6 +28,14 @@ Future<DemoBackend> _seeded() async {
   await demo.addToMyPortfolio(
     PickedImage(bytes: kTransparentPixel, contentType: 'image/png'),
   );
+  // Clips stay out of the feed and the search covers.
+  await demo.addVideoToMyPortfolio(
+    PickedVideo(
+      bytes: kTransparentPixel,
+      contentType: 'video/mp4',
+      durationSeconds: 24,
+    ),
+  );
   final mine = await demo.fetchMine();
   await demo.updateMine(mine!.copyWith(isPublished: true, teamSize: 3));
   await demo.signOut();
@@ -61,9 +69,11 @@ void main() {
       await demo.search(const SearchFilters(maxPriceFils: 50000)),
       isEmpty,
     );
-    final dated = await demo.search(
-      SearchFilters(date: DateTime.now().add(const Duration(days: 1))),
-    );
+    // The demo's sample bookings fill some weekdays, so look for a free one.
+    final freeDay = [
+      for (var i = 1; i <= 7; i++) DateTime.now().add(Duration(days: i)),
+    ].firstWhere((d) => DemoBackend.sampleBooked(d, 3) < 3);
+    final dated = await demo.search(SearchFilters(date: freeDay));
     expect(dated.single.available, isNotNull);
 
     final id = feed.first.photographerId;
@@ -145,8 +155,12 @@ void main() {
     expect(find.text('استوديو لمسة'), findsOneWidget);
     await tester.tap(find.text('استوديو لمسة'));
     await tester.pumpAndSettle();
-    expect(find.text('باقة الزفاف'), findsNothing,
-        reason: 'the profile opens on the work tab');
+    expect(find.text('باقة الزفاف'), findsOneWidget,
+        reason: 'packages show on the profile without a tab');
     expect(find.text('الأعمال'), findsOneWidget);
+
+    await tester.tap(find.text('الكل'));
+    await tester.pumpAndSettle();
+    expect(find.text('الكل 3'), findsOneWidget);
   });
 }

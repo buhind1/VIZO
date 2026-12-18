@@ -21,7 +21,10 @@ import '../features/photographer/presentation/dashboard_page.dart';
 import '../features/photographer/presentation/editors.dart';
 import '../features/photographer/presentation/holidays_page.dart';
 import '../features/photographer/presentation/packages_pages.dart';
+import '../features/photographer_public/presentation/photographer_work_page.dart';
 import '../features/photographer_public/presentation/public_photographer_page.dart';
+import '../features/photographer_public/presentation/work_filter.dart';
+import '../features/photographer_public/presentation/work_viewer_page.dart';
 import '../features/portfolio/presentation/portfolio_manager_page.dart';
 import '../features/settings/presentation/settings_page.dart';
 import 'app_shell.dart';
@@ -177,6 +180,26 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (context, state) => PublicPhotographerPage(
           photographerId: state.pathParameters['id']!,
         ),
+        routes: [
+          GoRoute(
+            path: 'work',
+            builder: (context, state) => PhotographerWorkPage(
+              photographerId: state.pathParameters['id']!,
+            ),
+            routes: [
+              GoRoute(
+                path: ':item',
+                builder: (context, state) => WorkViewerPage(
+                  photographerId: state.pathParameters['id']!,
+                  itemId: state.pathParameters['item']!,
+                  filter: WorkFilter.parse(
+                    state.uri.queryParameters['filter'],
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ],
       ),
       GoRoute(
         path: AppRoutes.signUp,

@@ -23,6 +23,10 @@ dependencies:
   supabase_flutter: ^2.18.0
   shared_preferences: ^2.5.0
   image_picker: ^1.2.0
+  # Short clips in portfolios; the interceptor lets taps reach Flutter
+  # controls drawn above a video on the web.
+  video_player: ^2.10.0
+  pointer_interceptor: ^0.10.1
 
   vizo_core:
     path: ../../packages/vizo_core
